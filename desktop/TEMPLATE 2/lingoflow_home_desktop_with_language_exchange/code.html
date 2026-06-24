@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>LingoFlow - Master Languages</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "tertiary-container": "#001a42",
+                      "on-surface": "#0b1c30",
+                      "on-secondary-fixed": "#002109",
+                      "on-tertiary-fixed-variant": "#004395",
+                      "on-error": "#ffffff",
+                      "tertiary": "#000000",
+                      "tertiary-fixed-dim": "#adc6ff",
+                      "on-primary-fixed-variant": "#3f465c",
+                      "outline-variant": "#c6c6cd",
+                      "surface": "#f8f9ff",
+                      "inverse-surface": "#213145",
+                      "surface-container-highest": "#d3e4fe",
+                      "on-primary": "#ffffff",
+                      "on-secondary-container": "#007432",
+                      "primary-fixed-dim": "#bec6e0",
+                      "error": "#ba1a1a",
+                      "tertiary-fixed": "#d8e2ff",
+                      "primary-container": "#131b2e",
+                      "on-secondary": "#ffffff",
+                      "on-tertiary-container": "#3980f4",
+                      "on-background": "#0b1c30",
+                      "background": "#f8f9ff",
+                      "secondary-fixed-dim": "#4ae176",
+                      "secondary": "#006e2f",
+                      "inverse-primary": "#bec6e0",
+                      "on-primary-container": "#7c839b",
+                      "surface-container-low": "#eff4ff",
+                      "on-error-container": "#93000a",
+                      "surface-tint": "#565e74",
+                      "surface-variant": "#d3e4fe",
+                      "outline": "#76777d",
+                      "on-surface-variant": "#45464d",
+                      "error-container": "#ffdad6",
+                      "surface-container-high": "#dce9ff",
+                      "surface-container-lowest": "#ffffff",
+                      "secondary-fixed": "#6bff8f",
+                      "surface-bright": "#f8f9ff",
+                      "on-tertiary-fixed": "#001a42",
+                      "surface-container": "#e5eeff",
+                      "on-primary-fixed": "#131b2e",
+                      "primary-fixed": "#dae2fd",
+                      "on-secondary-fixed-variant": "#005321",
+                      "secondary-container": "#6bff8f",
+                      "primary": "#000000",
+                      "inverse-on-surface": "#eaf1ff",
+                      "on-tertiary": "#ffffff",
+                      "surface-dim": "#cbdbf5"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "gutter": "24px",
+                      "stack-md": "24px",
+                      "base": "8px",
+                      "stack-sm": "12px",
+                      "margin-mobile": "16px",
+                      "stack-lg": "48px",
+                      "margin-desktop": "48px",
+                      "container-max": "1280px"
+              },
+              "fontFamily": {
+                      "headline-md": [
+                              "IBM Plex Sans"
+                      ],
+                      "headline-lg": [
+                              "IBM Plex Sans"
+                      ],
+                      "label-caps": [
+                              "IBM Plex Sans"
+                      ],
+                      "body-lg": [
+                              "IBM Plex Sans"
+                      ],
+                      "headline-lg-mobile": [
+                              "IBM Plex Sans"
+                      ],
+                      "code-mono": [
+                              "JetBrains Mono"
+                      ],
+                      "body-sm": [
+                              "IBM Plex Sans"
+                      ],
+                      "body-md": [
+                              "IBM Plex Sans"
+                      ]
+              },
+              "fontSize": {
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-caps": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "26px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "code-mono": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-sm": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+        .hero-gradient {
+            background: linear-gradient(135deg, theme('colors.surface-container-highest') 0%, theme('colors.surface-container-lowest') 100%);
+        }
+        .bento-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid theme('colors.outline-variant');
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .bento-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0px 8px 24px rgba(15, 23, 42, 0.08);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background antialiased selection:bg-secondary-container selection:text-on-secondary-container">
+<!-- TopNavBar Shell -->
+<nav class="bg-surface-container-lowest fixed top-0 w-full z-50 flex justify-between items-center px-gutter h-16 max-w-container-max mx-auto border-b border-outline-variant">
+<div class="flex items-center gap-stack-md">
+<a href="../lingoflow_welcome_language_selection/code.html" class="text-headline-md font-headline-md font-bold text-primary hover:opacity-80 transition-opacity">LingoFlow</a>
+<div class="hidden md:flex gap-base">
+<a class="text-on-surface-variant hover:text-primary px-3 py-2 text-label-caps font-label-caps hover:bg-surface-container-low transition-colors duration-200 rounded" href="../course_catalog_search_discovery/code.html">Courses</a>
+<a class="text-on-surface-variant hover:text-primary px-3 py-2 text-label-caps font-label-caps hover:bg-surface-container-low transition-colors duration-200 rounded" href="../lingoflow_welcome_language_selection/code.html">Languages</a>
+</div>
+</div>
+<div class="flex items-center gap-stack-sm">
+<div class="flex gap-2">
+<button onclick="window.location.href='../lingoflow_welcome_language_selection/code.html'" class="p-2 text-on-surface-variant hover:text-primary hover:bg-surface-container-low rounded-full transition-colors">
+<span class="material-symbols-outlined">language</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-primary hover:bg-surface-container-low rounded-full transition-colors">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+<button onclick="window.location.href='../course_catalog_search_discovery/code.html'" class="bg-primary text-on-primary px-6 py-2 rounded font-label-caps text-label-caps hover:bg-on-surface transition-colors">
+                Register
+            </button>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="pt-24 pb-32">
+<!-- Hero Section -->
+<section class="max-w-container-max mx-auto px-gutter mb-margin-desktop">
+<div class="hero-gradient rounded-xl p-8 md:p-16 flex flex-col md:flex-row items-center gap-stack-lg relative overflow-hidden">
+<div class="z-10 flex-1">
+<h1 class="text-headline-lg-mobile md:text-headline-lg font-headline-lg-mobile md:font-headline-lg text-primary mb-stack-sm">
+                        Master Languages with Cognitive Clarity.
+                    </h1>
+<p class="text-body-lg font-body-lg text-on-surface-variant mb-stack-md max-w-xl">
+                        Structured roadmaps, live expert sessions, and interactive environments designed for serious learners. Choose your path and achieve fluency.
+                    </p>
+<div class="flex gap-stack-sm">
+<button onclick="window.location.href='../course_catalog_search_discovery/code.html'" class="bg-primary text-on-primary px-8 py-3 rounded-lg font-label-caps text-label-caps hover:bg-on-surface transition-colors shadow-lg">
+                            Start Learning
+                        </button>
+<button onclick="window.location.href='../course_catalog_search_discovery/code.html'" class="bg-surface-container-lowest border border-outline-variant text-primary px-8 py-3 rounded-lg font-label-caps text-label-caps hover:bg-surface-container-low transition-colors">
+                            Explore Courses
+                        </button>
+</div>
+</div>
+<div class="flex-1 w-full relative h-[400px] rounded-xl overflow-hidden shadow-2xl z-10 border border-outline-variant bg-surface-container-lowest">
+<img alt="Students engaging in a focused, collaborative study session in a bright, modern learning environment. The scene is illuminated by natural light, emphasizing a clear, structured, and intellectual atmosphere. The participants appear mature and professional, surrounded by digital tools and notebooks. The color palette features clean whites, soft grays, and subtle accents of blue and green, reflecting a serious yet approachable academic setting." class="w-full h-full object-cover" data-alt="Students engaging in a focused, collaborative study session in a bright, modern learning environment. The scene is illuminated by natural light, emphasizing a clear, structured, and intellectual atmosphere. The participants appear mature and professional, surrounded by digital tools and notebooks. The color palette features clean whites, soft grays, and subtle accents of blue and green, reflecting a serious yet approachable academic setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDObKgyGMWWLsXP0_U47-4lNgxjG6FN5GnDg7YbFNl7tKmRuisXubzp01Jxtj4sCPr26Mij87D74WxJJ-GCMa_qWuPG20euCh7jngcDE_6P35Hc84n0LTK9R3yoEUjAGkKtcVDDRv2KFMJ7c3hCvtcLTliuAA2NYwpuW_15PfTxwM4XwyHDK4Aq--vaFsp98iExUqtknh-Y4z3JjEk_mF4LNNehLTVuFIxFMw2EMiaF4DPLUdukJ9IflkrKiPEKGkMrxTTVFV0lfxw"/>
+</div>
+</div>
+</section>
+<!-- Bento Grid: Language Paths -->
+<section class="max-w-container-max mx-auto px-gutter mb-margin-desktop">
+<div class="flex justify-between items-end mb-stack-md border-b border-outline-variant pb-4">
+<div>
+<h2 class="text-headline-md font-headline-md text-primary">Primary Paths</h2>
+<p class="text-body-md font-body-md text-on-surface-variant">Select a dedicated linguistic journey.</p>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-stack-sm">
+<!-- Arabic Card -->
+<div onclick="window.location.href='../course_catalog_search_discovery/code.html'" class="bento-card rounded-xl p-6 flex flex-col h-full cursor-pointer relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-6xl">mosque</span>
+</div>
+<div class="mb-auto relative z-10">
+<div class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full w-max text-label-caps font-label-caps mb-4">
+                            Immersive
+                        </div>
+<h3 class="text-headline-md font-headline-md text-primary mb-2">Learn Arabic</h3>
+<p class="text-body-md font-body-md text-on-surface-variant">Master Modern Standard Arabic with deep cultural context and script fluency.</p>
+</div>
+<div class="mt-stack-md flex justify-between items-center relative z-10 border-t border-outline-variant pt-4">
+<span class="text-label-caps font-label-caps text-on-surface-variant">Levels A1-C1</span>
+<span class="material-symbols-outlined text-primary group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</div>
+</div>
+<!-- English Card -->
+<div onclick="window.location.href='../course_catalog_search_discovery/code.html'" class="bento-card rounded-xl p-6 flex flex-col h-full cursor-pointer relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-6xl">public</span>
+</div>
+<div class="mb-auto relative z-10">
+<div class="bg-surface-container-high text-on-surface px-3 py-1 rounded-full w-max text-label-caps font-label-caps mb-4 border border-outline-variant">
+                            Professional
+                        </div>
+<h3 class="text-headline-md font-headline-md text-primary mb-2">Learn English</h3>
+<p class="text-body-md font-body-md text-on-surface-variant">Elevate your global communication skills with advanced grammar and business vocabulary.</p>
+</div>
+<div class="mt-stack-md flex justify-between items-center relative z-10 border-t border-outline-variant pt-4">
+<span class="text-label-caps font-label-caps text-on-surface-variant">Levels B1-C2</span>
+<span class="material-symbols-outlined text-primary group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</div>
+</div>
+<!-- French Card -->
+<div onclick="window.location.href='../course_catalog_search_discovery/code.html'" class="bento-card rounded-xl p-6 flex flex-col h-full cursor-pointer relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-6xl">tour</span>
+</div>
+<div class="mb-auto relative z-10">
+<div class="bg-tertiary-fixed text-on-tertiary-fixed px-3 py-1 rounded-full w-max text-label-caps font-label-caps mb-4">
+                            Expressive
+                        </div>
+<h3 class="text-headline-md font-headline-md text-primary mb-2">Learn French</h3>
+<p class="text-body-md font-body-md text-on-surface-variant">Develop conversational elegance and literary comprehension in a structured environment.</p>
+</div>
+<div class="mt-stack-md flex justify-between items-center relative z-10 border-t border-outline-variant pt-4">
+<span class="text-label-caps font-label-caps text-on-surface-variant">Levels A1-B2</span>
+<span class="material-symbols-outlined text-primary group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Value Proposition Section -->
+<section class="max-w-container-max mx-auto px-gutter">
+<div class="bg-inverse-surface text-inverse-on-surface rounded-xl p-8 md:p-12">
+<div class="text-center mb-stack-lg">
+<h2 class="text-headline-md font-headline-md text-on-primary mb-2">The LingoFlow Advantage</h2>
+<p class="text-body-md font-body-md text-inverse-primary max-w-2xl mx-auto">A rigorous approach to fluency, combining digital structure with human expertise.</p>
+</div>
+<div class="grid grid-cols-1 gap-stack-md md:grid-cols-3">
+<!-- Feature 1 -->
+<div class="flex gap-4">
+<div class="bg-primary-container text-on-primary-container w-12 h-12 rounded-lg flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined">video_camera_front</span>
+</div>
+<div>
+<h4 class="text-body-lg font-body-lg font-bold text-on-primary mb-1">Live Zoom Sessions</h4>
+<p class="text-body-sm font-body-sm text-inverse-primary">Engage in real-time practice with peers and instructors to build conversational confidence and immediate pronunciation feedback.</p>
+</div>
+</div>
+<!-- Feature 2 -->
+<div class="flex gap-4">
+<div class="bg-primary-container text-on-primary-container w-12 h-12 rounded-lg flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined">school</span>
+</div>
+<div>
+<h4 class="text-body-lg font-body-lg font-bold text-on-primary mb-1">Expert Teachers</h4>
+<p class="text-body-sm font-body-sm text-inverse-primary">Learn from certified linguists and native speakers who guide you through complex grammatical structures with clarity.</p>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="bg-primary-container text-on-primary-container w-12 h-12 rounded-lg flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined">swap_horiz</span>
+</div>
+<div>
+<h4 class="text-body-lg font-body-lg font-bold text-on-primary mb-1">Language Exchange</h4>
+<p class="text-body-sm font-body-sm text-inverse-primary">Practice with native speaker peers in our global community.</p>
+</div>
+</div></div>
+</div>
+</section>
+</main>
+<!-- Footer Shell -->
+<footer class="w-full py-12 px-gutter flex flex-col md:flex-row justify-between items-center gap-base bg-surface-container-highest border-t border-outline-variant">
+<div class="text-headline-md font-headline-md font-semibold text-primary">
+            LingoFlow
+        </div>
+<div class="flex flex-wrap gap-4 justify-center">
+<a class="text-body-sm font-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="text-body-sm font-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Help Center</a>
+<a class="text-body-sm font-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Contact Us</a>
+</div>
+<div class="text-label-caps font-label-caps text-on-surface-variant">
+            © 2024 LingoFlow Academic. All rights reserved.
+        </div>
+</footer>
+</body></html>

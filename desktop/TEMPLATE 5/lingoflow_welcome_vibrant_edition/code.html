@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>LingoFlow - Choose Your Language</title>
+<!-- Google Fonts: IBM Plex Sans -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS & Config -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+                "outline-variant": "#c7c4d7",
+                "surface-variant": "#dae2fd",
+                "tertiary-container": "#c6495e",
+                "primary": "#4648d4",
+                "on-primary-container": "#fffbff",
+                "surface": "#faf8ff",
+                "secondary": "#006b5f",
+                "inverse-on-surface": "#eef0ff",
+                "on-secondary-fixed-variant": "#005047",
+                "secondary-fixed": "#62fae3",
+                "outline": "#767586",
+                "on-tertiary-fixed": "#400010",
+                "error-container": "#ffdad6",
+                "on-secondary-container": "#007165",
+                "on-primary-fixed": "#07006c",
+                "primary-fixed-dim": "#c0c1ff",
+                "on-tertiary-container": "#fffbff",
+                "on-primary-fixed-variant": "#2f2ebe",
+                "tertiary-fixed": "#ffdadc",
+                "tertiary": "#a63047",
+                "secondary-container": "#62fae3",
+                "surface-bright": "#faf8ff",
+                "surface-container-highest": "#dae2fd",
+                "inverse-surface": "#283044",
+                "background": "#faf8ff",
+                "on-primary": "#ffffff",
+                "primary-container": "#6063ee",
+                "on-tertiary": "#ffffff",
+                "on-surface": "#131b2e",
+                "on-surface-variant": "#464554",
+                "on-error": "#ffffff",
+                "on-error-container": "#93000a",
+                "primary-fixed": "#e1e0ff",
+                "surface-container-lowest": "#ffffff",
+                "surface-tint": "#494bd6",
+                "surface-dim": "#d2d9f4",
+                "secondary-fixed-dim": "#3cddc7",
+                "on-secondary-fixed": "#00201c",
+                "on-secondary": "#ffffff",
+                "on-background": "#131b2e",
+                "surface-container-low": "#f2f3ff",
+                "on-tertiary-fixed-variant": "#891933",
+                "error": "#ba1a1a",
+                "inverse-primary": "#c0c1ff",
+                "tertiary-fixed-dim": "#ffb2b9",
+                "surface-container": "#eaedff",
+                "surface-container-high": "#e2e7ff"
+        },
+        "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+        },
+        "spacing": {
+                "base": "8px",
+                "margin-desktop": "40px",
+                "gutter": "24px",
+                "margin-mobile": "16px",
+                "container-max": "1280px"
+        },
+        "fontFamily": {
+                "headline-lg": [
+                        "IBM Plex Sans"
+                ],
+                "label-md": [
+                        "IBM Plex Sans"
+                ],
+                "body-lg": [
+                        "IBM Plex Sans"
+                ],
+                "display-lg": [
+                        "IBM Plex Sans"
+                ],
+                "label-sm": [
+                        "IBM Plex Sans"
+                ],
+                "headline-lg-mobile": [
+                        "IBM Plex Sans"
+                ],
+                "headline-md": [
+                        "IBM Plex Sans"
+                ],
+                "body-md": [
+                        "IBM Plex Sans"
+                ]
+        },
+        "fontSize": {
+                "headline-lg": [
+                        "32px",
+                        {
+                                "lineHeight": "40px",
+                                "letterSpacing": "-0.01em",
+                                "fontWeight": "600"
+                        }
+                ],
+                "label-md": [
+                        "14px",
+                        {
+                                "lineHeight": "20px",
+                                "letterSpacing": "0.01em",
+                                "fontWeight": "600"
+                        }
+                ],
+                "body-lg": [
+                        "18px",
+                        {
+                                "lineHeight": "28px",
+                                "fontWeight": "400"
+                        }
+                ],
+                "display-lg": [
+                        "48px",
+                        {
+                                "lineHeight": "56px",
+                                "letterSpacing": "-0.02em",
+                                "fontWeight": "700"
+                        }
+                ],
+                "label-sm": [
+                        "12px",
+                        {
+                                "lineHeight": "16px",
+                                "fontWeight": "500"
+                        }
+                ],
+                "headline-lg-mobile": [
+                        "28px",
+                        {
+                                "lineHeight": "36px",
+                                "fontWeight": "600"
+                        }
+                ],
+                "headline-md": [
+                        "24px",
+                        {
+                                "lineHeight": "32px",
+                                "fontWeight": "600"
+                        }
+                ],
+                "body-md": [
+                        "16px",
+                        {
+                                "lineHeight": "24px",
+                                "fontWeight": "400"
+                        }
+                ]
+        }
+},
+    },
+  }
+</script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-surface-container-lowest text-on-surface min-h-screen flex flex-col items-center justify-center relative overflow-hidden font-body-md antialiased p-margin-mobile md:p-margin-desktop">
+<!-- Immersive Background Orbs / Soft Mesh Gradient -->
+<div class="absolute inset-0 z-0 pointer-events-none overflow-hidden bg-gradient-to-br from-surface-container-low to-surface-container-lowest">
+<div class="absolute -top-[10%] -left-[10%] w-[60%] h-[60%] rounded-full bg-primary-fixed opacity-40 blur-[120px]"></div>
+<div class="absolute top-[50%] -right-[20%] w-[50%] h-[50%] rounded-full bg-tertiary-fixed opacity-40 blur-[120px]"></div>
+<div class="absolute -bottom-[20%] left-[20%] w-[40%] h-[40%] rounded-full bg-secondary-fixed opacity-30 blur-[100px]"></div>
+</div>
+<!-- Minimal Brand Presence -->
+<div class="absolute top-8 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 cursor-default">
+<div class="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-tertiary flex items-center justify-center shadow-md">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">graphic_eq</span>
+</div>
+<span class="font-headline-md text-headline-md font-bold bg-gradient-to-r from-primary to-tertiary bg-clip-text text-transparent tracking-tight">LingoFlow</span>
+</div>
+<!-- Main Content Canvas -->
+<main class="relative z-10 w-full max-w-5xl mx-auto flex flex-col items-center text-center mt-12 md:mt-16">
+<!-- Header Section -->
+<div class="mb-12 md:mb-16 max-w-2xl">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface mb-4">
+                Choose your path to fluency.
+            </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+                Select a language to discover tailored roadmaps and expert-led sessions designed for professional cognitive growth.
+            </p>
+</div>
+<!-- Language Selection Cards Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8 w-full px-4 md:px-0">
+<!-- Card 1: Arabic (Warm Coral Gradient) -->
+<button class="group flex flex-col text-left bg-gradient-to-br from-[#ff8a66] to-[#f5515f] rounded-[2rem] p-8 transition-all duration-300 ease-out hover:shadow-xl hover:shadow-[#f5515f]/30 hover:-translate-y-2 focus:outline-none focus:ring-4 focus:ring-[#ff8a66]/50 focus:ring-offset-2 focus:ring-offset-surface" onclick="window.location.href='../course_catalog_colorful_discovery/code.html'">
+<div class="w-16 h-16 rounded-2xl bg-white/20 text-white flex items-center justify-center mb-8 transition-transform duration-300 group-hover:scale-110 shadow-sm backdrop-blur-sm">
+<span class="material-symbols-outlined text-3xl">language</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-white mb-3">Arabic</h2>
+<p class="font-body-md text-body-md text-white/90 flex-grow">
+                    Master Modern Standard Arabic and navigate regional dialects for comprehensive regional engagement.
+                </p>
+<div class="mt-8 flex justify-end">
+<div class="w-10 h-10 rounded-full bg-white/20 text-white flex items-center justify-center opacity-0 -translate-x-3 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0 backdrop-blur-sm">
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</div>
+</div>
+</button>
+<!-- Card 2: English (Deep Indigo Gradient) -->
+<button class="group flex flex-col text-left bg-gradient-to-br from-[#6063ee] to-[#2f2ebe] rounded-[2rem] p-8 transition-all duration-300 ease-out hover:shadow-xl hover:shadow-[#2f2ebe]/30 hover:-translate-y-2 focus:outline-none focus:ring-4 focus:ring-[#6063ee]/50 focus:ring-offset-2 focus:ring-offset-surface" onclick="window.location.href='../course_catalog_colorful_discovery/code.html'">
+<div class="w-16 h-16 rounded-2xl bg-white/20 text-white flex items-center justify-center mb-8 transition-transform duration-300 group-hover:scale-110 shadow-sm backdrop-blur-sm">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">public</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-white mb-3">English</h2>
+<p class="font-body-md text-body-md text-white/90 flex-grow">
+                    Refine Professional and Academic English to excel in global business and higher education environments.
+                </p>
+<div class="mt-8 flex justify-end">
+<div class="w-10 h-10 rounded-full bg-white/20 text-white flex items-center justify-center opacity-0 -translate-x-3 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0 backdrop-blur-sm">
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</div>
+</div>
+</button>
+<!-- Card 3: French (Fresh Teal Gradient) -->
+<button class="group flex flex-col text-left bg-gradient-to-br from-[#3cddc7] to-[#006b5f] rounded-[2rem] p-8 transition-all duration-300 ease-out hover:shadow-xl hover:shadow-[#006b5f]/30 hover:-translate-y-2 focus:outline-none focus:ring-4 focus:ring-[#3cddc7]/50 focus:ring-offset-2 focus:ring-offset-surface" onclick="window.location.href='../course_catalog_colorful_discovery/code.html'">
+<div class="w-16 h-16 rounded-2xl bg-white/20 text-white flex items-center justify-center mb-8 transition-transform duration-300 group-hover:scale-110 shadow-sm backdrop-blur-sm">
+<span class="material-symbols-outlined text-3xl">auto_stories</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-white mb-3">French</h2>
+<p class="font-body-md text-body-md text-white/90 flex-grow">
+                    Achieve fluency in Conversational French while exploring deep linguistic nuances and literature.
+                </p>
+<div class="mt-8 flex justify-end">
+<div class="w-10 h-10 rounded-full bg-white/20 text-white flex items-center justify-center opacity-0 -translate-x-3 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0 backdrop-blur-sm">
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</div>
+</div>
+</button>
+</div>
+</main>
+</body></html>

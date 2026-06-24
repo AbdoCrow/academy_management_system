@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Instructor Session Dashboard - Global Academy</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=Hanken+Grotesk:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration from Design System -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-high": "#e8e8e8",
+                    "surface-tint": "#2059c0",
+                    "on-tertiary-container": "#fffbff",
+                    "inverse-surface": "#2f3131",
+                    "surface-dim": "#dadada",
+                    "status-attended": "#2D6A4F",
+                    "on-error": "#ffffff",
+                    "on-surface-variant": "#434653",
+                    "secondary-container": "#dcc9fe",
+                    "on-primary-fixed": "#001946",
+                    "inverse-primary": "#b1c5ff",
+                    "tertiary-container": "#ac6200",
+                    "surface-container-lowest": "#ffffff",
+                    "status-noshow": "#D90429",
+                    "on-primary-fixed-variant": "#00419d",
+                    "on-primary-container": "#fefcff",
+                    "on-tertiary": "#ffffff",
+                    "tertiary": "#894d00",
+                    "primary": "#1c56be",
+                    "on-secondary-container": "#615280",
+                    "surface-container": "#eeeeee",
+                    "on-background": "#1a1c1c",
+                    "hub-french-azure": "#0055A4",
+                    "secondary-fixed": "#eaddff",
+                    "on-surface": "#1a1c1c",
+                    "tertiary-fixed-dim": "#ffb875",
+                    "on-error-container": "#93000a",
+                    "secondary-fixed-dim": "#d1bef3",
+                    "error-container": "#ffdad6",
+                    "surface-bright": "#f9f9f9",
+                    "primary-fixed-dim": "#b1c5ff",
+                    "status-upcoming": "#5080E9",
+                    "on-secondary-fixed": "#21133d",
+                    "inverse-on-surface": "#f1f1f1",
+                    "error": "#ba1a1a",
+                    "on-tertiary-fixed": "#2d1600",
+                    "surface-white": "#FFFFFF",
+                    "on-primary": "#ffffff",
+                    "outline": "#737784",
+                    "surface-container-highest": "#e2e2e2",
+                    "on-secondary": "#ffffff",
+                    "secondary": "#665785",
+                    "on-tertiary-fixed-variant": "#6b3b00",
+                    "primary-container": "#3e70d8",
+                    "tertiary-fixed": "#ffdcc0",
+                    "on-secondary-fixed-variant": "#4e3f6c",
+                    "surface-variant": "#e2e2e2",
+                    "background": "#f9f9f9",
+                    "outline-variant": "#c3c6d5",
+                    "primary-fixed": "#dae2ff",
+                    "surface-container-low": "#f3f3f3",
+                    "hub-arabic-gold": "#D4AF37",
+                    "hub-english-crimson": "#C8102E",
+                    "surface": "#f9f9f9"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "container-margin-sm": "16px",
+                    "section-gap": "48px",
+                    "container-margin-lg": "32px",
+                    "base": "8px",
+                    "card-padding": "20px",
+                    "gutter": "16px"
+            },
+            "fontFamily": {
+                    "label-caps": ["JetBrains Mono"],
+                    "headline-xl": ["Hanken Grotesk"],
+                    "button-text": ["Hanken Grotesk"],
+                    "headline-lg": ["Hanken Grotesk"],
+                    "body-sm": ["Be Vietnam Pro"],
+                    "body-lg": ["Be Vietnam Pro"],
+                    "headline-md": ["Hanken Grotesk"],
+                    "headline-lg-mobile": ["Hanken Grotesk"],
+                    "body-md": ["Be Vietnam Pro"]
+            },
+            "fontSize": {
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "button-text": ["16px", {"lineHeight": "20px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        /* Base styles applied via classes mostly, adding subtle ambient shadow utility */
+        .ambient-shadow {
+            box-shadow: 0px 4px 20px rgba(18, 3, 46, 0.05);
+        }
+        .active-timer-glow {
+            box-shadow: 0 0 24px rgba(28, 86, 190, 0.2);
+            animation: pulse-glow 2s infinite ease-in-out;
+        }
+        @keyframes pulse-glow {
+            0% { box-shadow: 0 0 15px rgba(28, 86, 190, 0.1); }
+            50% { box-shadow: 0 0 30px rgba(28, 86, 190, 0.3); }
+            100% { box-shadow: 0 0 15px rgba(28, 86, 190, 0.1); }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface min-h-screen flex flex-col font-body-md antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- TopAppBar -->
+<header class="bg-surface/80 dark:bg-inverse-surface/80 backdrop-blur-xl border-b border-outline-variant/10 shadow-sm docked full-width top-0 sticky flex justify-between items-center w-full px-container-margin-sm md:px-container-margin-lg h-16 z-50">
+<div class="flex items-center gap-4">
+<span class="text-headline-md font-headline-md font-bold text-hub-french-azure dark:text-primary-fixed-dim">Global Academy</span>
+</div>
+<!-- Desktop Nav Items (Hidden on Mobile) -->
+<nav class="hidden md:flex items-center gap-8 absolute left-1/2 -translate-x-1/2">
+<a class="text-on-surface-variant font-label-caps text-label-caps hover:bg-surface-container-high dark:hover:bg-on-surface-variant/10 transition-colors px-4 py-2 rounded-full" href="../global_academy_learning_platform/code.html">HUBS</a>
+<a class="text-on-surface-variant font-label-caps text-label-caps hover:bg-surface-container-high dark:hover:bg-on-surface-variant/10 transition-colors px-4 py-2 rounded-full" href="../my_roadmap/code.html">SCHEDULE</a>
+<a class="text-primary font-bold font-label-caps text-label-caps opacity-80 duration-150 px-4 py-2 rounded-full bg-secondary-container/50" href="../instructor_dashboard/code.html">LEDGER</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="text-primary dark:text-primary-fixed-dim hover:bg-surface-container-high rounded-full p-2 transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant/30">
+<img alt="Instructor Profile" class="w-full h-full object-cover" data-alt="A professional, brightly lit headshot portrait of a mature male language instructor wearing a neat blazer. The background is a soft, blurred modern classroom interior in light mode colors, reinforcing an academic setting. High quality, sharp focus." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3mROTxlnrttxP-26AIAWm5jjppUMz7tRYob-5z4LwpSvyEOmiITdkXwPn_kjUwbWm1o804gmDdgg9zqCMl0-Ie8-q7qnYqthJBWECorfsSt2xvuTBJTTlOrWM6yrc9MqBXRLH89olmDhRJwkMDOG0IK9WN-5930UlPdXWW6B8vKUXeK5fLEyk_xrHIFX_vTatsgfrSqV-wCANSXb_gV5HEeGrm27vV5Yxx4z8LoomOQFJVe5AoS734jJAKdw45zvLO_eqCQ3s73E"/>
+</div>
+</div>
+</header>
+<!-- Main Dashboard Canvas -->
+<main class="flex-1 w-full max-w-[1280px] mx-auto px-container-margin-sm md:px-container-margin-lg py-8 md:py-section-gap pb-32 md:pb-section-gap">
+<div class="mb-8 md:mb-12">
+<h1 class="font-headline-xl text-headline-lg-mobile md:text-headline-xl text-on-surface mb-2">Live Session Control</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Manage your active classes and monitor student balances.</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-8">
+<!-- Left Column: Course Groups (Span 8) -->
+<div class="lg:col-span-8 flex flex-col gap-6 md:gap-8">
+<!-- Group 1: Arabic A1 -->
+<div class="bg-surface-white rounded-xl ambient-shadow border border-surface-variant overflow-hidden group hover:shadow-md transition-shadow duration-300">
+<!-- Card Header -->
+<div class="p-card-padding border-b border-surface-variant bg-surface-bright flex justify-between items-start">
+<div>
+<div class="flex items-center gap-3 mb-2">
+<span class="px-3 py-1 rounded-full font-label-caps text-label-caps bg-hub-arabic-gold/10 text-tertiary">ARABIC HUB</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">schedule</span> 18:00 - 19:30
+                                </span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Conversational Arabic A1</h2>
+</div>
+<button class="text-primary hover:bg-primary-fixed/50 p-2 rounded-full transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<!-- Student List -->
+<div class="p-card-padding">
+<div class="flex flex-col gap-4">
+<!-- Student Row -->
+<div class="flex items-center justify-between p-3 rounded-lg hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-dim overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A portrait of a young male student, looking focused, set against a bright, neutral academic background. Clean, high contrast lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJI9dXCzHxWasFwYa2aaEP2gGaHEvHRplglB0GDxRR63b5CjIKx2v3n5yn_4g65Q5Di2D8AgaG9UiT5oSQ165aYXCdWZAhdf2Aw0Rp6CF1MMhTkv_eEjqgz0TmVgR5Cvv5YBecP2Ajh62iK7IS_8n2JDX1tFm_Az_IjE7rLlagBWCjAaha_oUsSrD57ikm0HbwJOD4hl9sMIVm6IxGs_ieO6TXxEWwcPwM4f5vwYmQFl72SFf8nNr2LOKknDEfMf_djTwARs5mIyg"/>
+</div>
+<div>
+<div class="font-button-text text-button-text text-on-surface">Hossam K.</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">ID: GA-8821</div>
+</div>
+</div>
+<div class="text-right">
+<div class="font-label-caps text-label-caps text-on-surface-variant mb-1">BALANCE</div>
+<div class="font-button-text text-button-text text-primary">9.5 hours</div>
+</div>
+</div>
+<!-- Student Row -->
+<div class="flex items-center justify-between p-3 rounded-lg hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-dim overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a young female student with a slight smile, bright lighting, modern clean aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMPVSSVW3UWFqma38hnbb63bHWb6P-_OUpSlJDnWGRUBaAC3cnhwsLEtTJpq6xri5PMfo6Zv-pJazff7EXg8vGdrW_yHWl6y9cZAdx566lv3DPFj6Gq7oncWbiK8PIDRl1c2w6sO9wGIOf_Bd8CXHidPppgmibYxfh6AP9oL6C8bXzW7qq6wz4sk-kOiGloXrvQbaInreEy0O8A57EPYoHHjCWpdkLLKb_Ev6r1mjse3beUruj5q9KLW75o7xMfwnJCpaSv0bdNRQ"/>
+</div>
+<div>
+<div class="font-button-text text-button-text text-on-surface">Sarah M.</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">ID: GA-8824</div>
+</div>
+</div>
+<div class="text-right">
+<div class="font-label-caps text-label-caps text-on-surface-variant mb-1">BALANCE</div>
+<!-- Low balance styling -->
+<div class="font-button-text text-button-text text-status-noshow flex items-center gap-1 justify-end">
+<span class="material-symbols-outlined text-[16px]">warning</span> 1.0 hours
+                                    </div>
+</div>
+</div>
+<!-- Student Row -->
+<div class="flex items-center justify-between p-3 rounded-lg hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-dim overflow-hidden flex items-center justify-center text-on-surface-variant font-bold font-button-text">
+                                        OM
+                                    </div>
+<div>
+<div class="font-button-text text-button-text text-on-surface">Omar T.</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">ID: GA-8830</div>
+</div>
+</div>
+<div class="text-right">
+<div class="font-label-caps text-label-caps text-on-surface-variant mb-1">BALANCE</div>
+<div class="font-button-text text-button-text text-primary">12.0 hours</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Group 2: French B2 -->
+<div class="bg-surface-white rounded-xl ambient-shadow border border-surface-variant overflow-hidden group hover:shadow-md transition-shadow duration-300">
+<div class="p-card-padding border-b border-surface-variant bg-surface-bright flex justify-between items-start">
+<div>
+<div class="flex items-center gap-3 mb-2">
+<span class="px-3 py-1 rounded-full font-label-caps text-label-caps bg-hub-french-azure/10 text-hub-french-azure">FRENCH HUB</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">schedule</span> 20:00 - 21:30
+                                </span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Advanced Grammar B2</h2>
+</div>
+<button class="text-primary hover:bg-primary-fixed/50 p-2 rounded-full transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<div class="p-card-padding flex items-center justify-center py-12 text-on-surface-variant font-body-md text-body-md">
+                        Session not scheduled for today.
+                    </div>
+</div>
+</div>
+<!-- Right Column: Controls (Span 4) -->
+<div class="lg:col-span-4 flex flex-col gap-6">
+<!-- Hero Action: Session Timer Card -->
+<div class="bg-surface-white rounded-xl ambient-shadow border border-surface-variant p-6 lg:p-8 flex flex-col items-center text-center transition-all duration-500 relative overflow-hidden" id="session-card">
+<!-- Decorative background element -->
+<div class="absolute -top-12 -right-12 w-32 h-32 bg-primary-fixed opacity-50 rounded-full blur-2xl z-0 pointer-events-none"></div>
+<div class="z-10 w-full">
+<div class="font-label-caps text-label-caps text-on-surface-variant mb-4 tracking-widest">LIVE CONTROL</div>
+<!-- Initial State -->
+<div class="flex flex-col items-center" id="timer-idle-state">
+<span class="material-symbols-outlined text-[48px] text-primary mb-4" style="font-variation-settings: 'FILL' 1;">videocam</span>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">Ready to broadcast</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-8">Initiate the session timer to start recording lecture hours against student balances.</p>
+<button class="w-full bg-primary text-on-primary rounded-xl px-6 py-4 font-button-text text-button-text shadow-md hover:bg-on-primary-fixed transition-all duration-300 transform hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2" id="btn-start-session">
+<span class="material-symbols-outlined">play_arrow</span>
+                                Start Live Session
+                            </button>
+</div>
+<!-- Active Timer State (Hidden initially) -->
+<div class="hidden flex-col items-center w-full" id="timer-active-state">
+<div class="inline-flex items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-error-container text-on-error-container font-label-caps text-label-caps mb-6 animate-pulse">
+<div class="w-2 h-2 rounded-full bg-error"></div>
+                                SESSION LIVE
+                            </div>
+<!-- Chronometer -->
+<div class="font-label-caps text-[48px] leading-none tracking-tight text-on-surface mb-8 tabular-nums font-bold" id="chronometer-display">
+                                00:00:00
+                            </div>
+<button class="w-full bg-surface-white border-2 border-error text-error rounded-xl px-6 py-4 font-button-text text-button-text hover:bg-error-container transition-all duration-300 flex items-center justify-center gap-2" id="btn-end-session">
+<span class="material-symbols-outlined">stop</span>
+                                End Session
+                            </button>
+</div>
+</div>
+</div>
+<!-- Auxiliary Controls -->
+<div class="bg-surface-white rounded-xl ambient-shadow border border-surface-variant p-6">
+<div class="font-label-caps text-label-caps text-on-surface-variant mb-6 tracking-widest">NOTIFICATIONS</div>
+<!-- Toggle Row -->
+<div class="flex items-center justify-between">
+<div>
+<div class="font-button-text text-button-text text-on-surface mb-1">Last Lecture Alert</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant max-w-[200px]">Notify students with &lt; 2hrs balance to top up via Ledger.</div>
+</div>
+<!-- Custom Toggle Switch -->
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" id="alert-toggle" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-surface-white after:border-outline-variant after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center pt-2 pb-[calc(8px+env(safe-area-inset-bottom))] px-4 md:hidden bg-surface/80 dark:bg-inverse-surface/80 backdrop-blur-xl border-t border-outline-variant/10 shadow-lg rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-5 py-1 hover:text-primary transition-all" href="../global_academy_learning_platform/code.html">
+<span class="material-symbols-outlined mb-1">language</span>
+<span class="font-label-caps text-label-caps">Hubs</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-5 py-1 hover:text-primary transition-all" href="../my_roadmap/code.html">
+<span class="material-symbols-outlined mb-1">calendar_month</span>
+<span class="font-label-caps text-label-caps">Schedule</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary rounded-full px-5 py-1 scale-95 duration-200" href="../instructor_dashboard/code.html">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">account_balance_wallet</span>
+<span class="font-label-caps text-label-caps font-bold">Ledger</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-5 py-1 hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined mb-1">person</span>
+<span class="font-label-caps text-label-caps">Profile</span>
+</a>
+</nav>
+<!-- Interactive Logic -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const btnStart = document.getElementById('btn-start-session');
+            const btnEnd = document.getElementById('btn-end-session');
+            const idleState = document.getElementById('timer-idle-state');
+            const activeState = document.getElementById('timer-active-state');
+            const display = document.getElementById('chronometer-display');
+            const sessionCard = document.getElementById('session-card');
+            
+            let timerInterval;
+            let secondsElapsed = 0;
+
+            function formatTime(totalSeconds) {
+                const hours = Math.floor(totalSeconds / 3600);
+                const minutes = Math.floor((totalSeconds % 3600) / 60);
+                const seconds = totalSeconds % 60;
+                return `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+            }
+
+            btnStart.addEventListener('click', () => {
+                // UI Transitions
+                idleState.classList.add('hidden');
+                activeState.classList.remove('hidden');
+                activeState.classList.add('flex');
+                sessionCard.classList.add('active-timer-glow', 'border-primary/50');
+                
+                // Start Timer
+                secondsElapsed = 0;
+                display.textContent = formatTime(secondsElapsed);
+                timerInterval = setInterval(() => {
+                    secondsElapsed++;
+                    display.textContent = formatTime(secondsElapsed);
+                }, 1000);
+            });
+
+            btnEnd.addEventListener('click', () => {
+                // Stop Timer
+                clearInterval(timerInterval);
+                
+                // UI Transitions
+                activeState.classList.add('hidden');
+                activeState.classList.remove('flex');
+                idleState.classList.remove('hidden');
+                sessionCard.classList.remove('active-timer-glow', 'border-primary/50');
+            });
+        });
+    </script>
+</body></html>

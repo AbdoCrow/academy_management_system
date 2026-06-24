@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>LingoFlow - Learning Roadmap</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline-variant": "#c7c4d7",
+                        "surface-variant": "#dae2fd",
+                        "tertiary-container": "#c6495e",
+                        "primary": "#4648d4",
+                        "on-primary-container": "#fffbff",
+                        "surface": "#faf8ff",
+                        "secondary": "#006b5f",
+                        "inverse-on-surface": "#eef0ff",
+                        "on-secondary-fixed-variant": "#005047",
+                        "secondary-fixed": "#62fae3",
+                        "outline": "#767586",
+                        "on-tertiary-fixed": "#400010",
+                        "error-container": "#ffdad6",
+                        "on-secondary-container": "#007165",
+                        "on-primary-fixed": "#07006c",
+                        "primary-fixed-dim": "#c0c1ff",
+                        "on-tertiary-container": "#fffbff",
+                        "on-primary-fixed-variant": "#2f2ebe",
+                        "tertiary-fixed": "#ffdadc",
+                        "tertiary": "#a63047",
+                        "secondary-container": "#62fae3",
+                        "surface-bright": "#faf8ff",
+                        "surface-container-highest": "#dae2fd",
+                        "inverse-surface": "#283044",
+                        "background": "#faf8ff",
+                        "on-primary": "#ffffff",
+                        "primary-container": "#6063ee",
+                        "on-tertiary": "#ffffff",
+                        "on-surface": "#131b2e",
+                        "on-surface-variant": "#464554",
+                        "on-error": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "primary-fixed": "#e1e0ff",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-tint": "#494bd6",
+                        "surface-dim": "#d2d9f4",
+                        "secondary-fixed-dim": "#3cddc7",
+                        "on-secondary-fixed": "#00201c",
+                        "on-secondary": "#ffffff",
+                        "on-background": "#131b2e",
+                        "surface-container-low": "#f2f3ff",
+                        "on-tertiary-fixed-variant": "#891933",
+                        "error": "#ba1a1a",
+                        "inverse-primary": "#c0c1ff",
+                        "tertiary-fixed-dim": "#ffb2b9",
+                        "surface-container": "#eaedff",
+                        "surface-container-high": "#e2e7ff",
+                        "status-attended": "#2D6A4F",
+                        "status-noshow": "#D90429",
+                        "status-upcoming": "#5080E9",
+                        "hub-arabic-gold": "#D4AF37",
+                        "hub-english-crimson": "#C8102E",
+                        "hub-french-azure": "#0055A4",
+                        "surface-white": "#FFFFFF"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "16px",
+                        "container-margin-sm": "16px",
+                        "section-gap": "48px",
+                        "container-margin-lg": "32px",
+                        "card-padding": "20px",
+                        "base": "8px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["IBM Plex Sans"],
+                        "button-text": ["IBM Plex Sans"],
+                        "body-sm": ["IBM Plex Sans"],
+                        "headline-lg": ["IBM Plex Sans"],
+                        "headline-md": ["IBM Plex Sans"],
+                        "headline-lg-mobile": ["IBM Plex Sans"],
+                        "headline-xl": ["IBM Plex Sans"],
+                        "body-md": ["IBM Plex Sans"],
+                        "label-caps": ["IBM Plex Sans"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "button-text": ["16px", { "lineHeight": "20px", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-xl": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: theme('colors.background');
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(195, 198, 213, 0.2);
+        }
+        .subtle-shadow {
+            box-shadow: 0px 4px 20px rgba(18, 3, 46, 0.05);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md min-h-screen flex selection:bg-primary selection:text-white">
+    <!-- SideNavBar -->
+    <nav class="hidden md:flex flex-col h-screen w-64 docked left-0 bg-surface-container-low dark:bg-surface-container-lowest shadow-md py-gutter px-4 shrink-0 relative z-20">
+        <!-- Header -->
+        <div class="mb-4 flex flex-col items-center text-center mt-4">
+            <div class="w-16 h-16 rounded-full bg-primary-container flex items-center justify-center mb-2 shadow-sm overflow-hidden border-2 border-white">
+                <img alt="Student Profile Picture" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDsr0RjfJMy335yEu1hv1BX7AeE237JVijPudwBGXGzl5SgbGyHkOu7tBDeCVZqO9vnuZgosqY7cjnIeWFE3d8OZaNzz-caflsJyCOC_LtxVhs1G7A06OCPKrNstILgWWIzcZwY_yd5pyHlqZz1buAvwO2iOee8U6_gvjGX6o7qwZ-zCtL_Ct8IKC1mZ_pYPRDdb_aK6CX6vH--dpCKS2gDkPiAxn4Gpx11vqPj-CgbX4ABOL4KinXq8vx6GbnITueDwyL2fotAUt4"/>
+            </div>
+            <h2 class="font-headline-sm text-headline-sm text-on-surface font-bold">Zoe Winters</h2>
+            <p class="font-body-sm text-body-sm text-on-surface-variant">Student Portal</p>
+        </div>
+        <!-- Portal Switcher -->
+        <div class="mb-4 px-2">
+            <select class="w-full text-xs bg-surface-container-high dark:bg-neutral-800 border border-outline-variant/30 rounded-lg px-2.5 py-2 focus:outline-none focus:ring-1 focus:ring-primary text-on-surface" onchange="window.location.href=this.value">
+                <option value="../admin_control_center_desktop/code.html">Admin Center</option>
+                <option value="../instructor_dashboard_desktop/code.html">Instructor View</option>
+                <option value="../my_roadmap_desktop/code.html" selected>Student Roadmap</option>
+            </select>
+        </div>
+        <!-- Main Navigation -->
+        <div class="flex-grow space-y-2 overflow-y-auto">
+            <a class="flex items-center gap-base px-4 py-3 text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-surface-variant transition-all rounded-lg cursor-pointer scale-95 active:scale-100" href="../admin_control_center_desktop/code.html">
+                <span class="material-symbols-outlined">dashboard</span>
+                <span class="font-label-caps text-label-caps">Dashboard (Admin)</span>
+            </a>
+            <!-- Active Tab: Schedules/Roadmap -->
+            <a class="flex items-center gap-base px-4 py-3 bg-primary-fixed dark:bg-primary-container text-on-primary-fixed-variant dark:text-on-primary-container rounded-lg cursor-pointer scale-95 active:scale-100 transition-transform" href="../my_roadmap_desktop/code.html">
+                <span class="material-symbols-outlined">calendar_month</span>
+                <span class="font-label-caps text-label-caps">Schedules (Roadmap)</span>
+            </a>
+            <a class="flex items-center gap-base px-4 py-3 text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-surface-variant transition-all rounded-lg cursor-pointer scale-95 active:scale-100" href="../instructor_dashboard_desktop/code.html">
+                <span class="material-symbols-outlined">group</span>
+                <span class="font-label-caps text-label-caps">Students (Instructor)</span>
+            </a>
+            <a class="flex items-center gap-base px-4 py-3 text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-surface-variant transition-all rounded-lg cursor-pointer scale-95 active:scale-100" href="#">
+                <span class="material-symbols-outlined">payments</span>
+                <span class="font-label-caps text-label-caps">Finances</span>
+            </a>
+            <a class="flex items-center gap-base px-4 py-3 text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-surface-variant transition-all rounded-lg cursor-pointer scale-95 active:scale-100" href="#">
+                <span class="material-symbols-outlined">menu_book</span>
+                <span class="font-label-caps text-label-caps">Resources</span>
+            </a>
+            <a class="flex items-center gap-base px-4 py-3 text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-surface-variant transition-all rounded-lg cursor-pointer scale-95 active:scale-100" href="#">
+                <span class="material-symbols-outlined">help_outline</span>
+                <span class="font-label-caps text-label-caps">Support</span>
+            </a>
+        </div>
+        <!-- CTA -->
+        <div class="mt-auto pt-4 border-t border-outline-variant/20 pb-4">
+            <button class="w-full bg-primary text-on-primary font-button-text text-button-text py-3 rounded-lg shadow-sm hover:shadow-md transition-all active:scale-95 flex justify-center items-center gap-2">
+                <span class="material-symbols-outlined text-sm">add</span> Start New Session
+            </button>
+        </div>
+        <!-- Footer -->
+        <div class="mt-4">
+            <a class="flex items-center gap-base px-4 py-3 text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-surface-variant transition-all rounded-lg cursor-pointer scale-95 active:scale-100" href="../lingoflow_welcome_vibrant_edition/code.html">
+                <span class="material-symbols-outlined">logout</span>
+                <span class="font-label-caps text-label-caps">Logout</span>
+            </a>
+        </div>
+    </nav>
+    <!-- Main Content Canvas -->
+    <main class="flex-1 w-full flex flex-col items-center">
+        <!-- TopAppBar -->
+        <header class="flex justify-between items-center px-container-margin-lg h-16 w-full max-w-7xl mx-auto bg-surface-white/80 backdrop-blur-xl border-b border-outline-variant/10 sticky top-0 z-10 hidden md:flex shadow-sm">
+            <div class="font-headline-md text-headline-md font-bold text-primary flex items-center gap-2">
+                <span class="material-symbols-outlined text-3xl">school</span>
+                LingoFlow
+            </div>
+            <!-- Contextual Actions -->
+            <div class="flex items-center gap-4">
+                <button class="text-on-surface-variant hover:text-primary transition-colors cursor-pointer active:opacity-70 p-2 rounded-full hover:bg-surface-container-high">
+                    <span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+                </button>
+                <button class="text-on-surface-variant hover:text-primary transition-colors cursor-pointer active:opacity-70 p-2 rounded-full hover:bg-surface-container-high">
+                    <span class="material-symbols-outlined" data-icon="settings">settings</span>
+                </button>
+            </div>
+        </header>
+        <!-- Dashboard Content Grid -->
+        <div class="w-full max-w-7xl px-container-margin-sm md:px-container-margin-lg py-section-gap grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Header Section -->
+            <div class="col-span-1 lg:col-span-12 mb-4">
+                <h1 class="font-headline-lg text-headline-lg text-on-surface">Learning Roadmap</h1>
+                <p class="font-body-md text-body-md text-on-surface-variant mt-2">Track your progress, manage sessions, and view your hourly balance.</p>
+            </div>
+            <!-- Left Column: Key Stats & Hubs -->
+            <div class="col-span-1 lg:col-span-4 flex flex-col gap-6">
+                <!-- Prominent Hourly Balance Card -->
+                <div class="glass-panel rounded-xl p-6 relative overflow-hidden flex flex-col justify-between min-h-[200px]">
+                    <div class="absolute -right-10 -top-10 w-40 h-40 bg-primary/10 rounded-full blur-2xl pointer-events-none"></div>
+                    <div class="relative z-10">
+                        <h3 class="font-label-caps text-label-caps text-on-surface-variant mb-2">Available Balance</h3>
+                        <div class="flex items-end gap-2">
+                            <span class="font-headline-xl text-headline-xl text-primary">32.0</span>
+                            <span class="font-body-md text-body-md text-on-surface-variant pb-1">Hours</span>
+                        </div>
+                    </div>
+                    <div class="relative z-10 mt-6">
+                        <button class="w-full bg-primary/10 text-primary font-button-text text-button-text py-2 rounded-lg hover:bg-primary/20 transition-colors border border-primary/20">
+                            Top Up Balance
+                        </button>
+                    </div>
+                </div>
+                <!-- Attendance Rate Stat -->
+                <div class="glass-panel rounded-xl p-6 flex items-center justify-between">
+                    <div>
+                        <h3 class="font-label-caps text-label-caps text-on-surface-variant mb-1">Attendance Rate</h3>
+                        <span class="font-headline-md text-headline-md text-status-attended">96%</span>
+                    </div>
+                    <div class="w-16 h-16 rounded-full border-4 border-surface-container-high border-t-status-attended flex items-center justify-center rotate-45">
+                        <span class="material-symbols-outlined text-status-attended -rotate-45" data-icon="check_circle" data-weight="fill">check_circle</span>
+                    </div>
+                </div>
+                <!-- Active Hubs -->
+                <div class="glass-panel rounded-xl p-6">
+                    <h3 class="font-label-caps text-label-caps text-on-surface-variant mb-4">Active Language Hubs</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-4 p-3 rounded-lg border border-outline-variant/20 hover:border-tertiary/50 transition-colors cursor-pointer group">
+                            <div class="w-10 h-10 rounded-full bg-tertiary/10 flex items-center justify-center text-tertiary group-hover:bg-tertiary group-hover:text-white transition-colors">
+                                <span class="material-symbols-outlined" data-icon="language">language</span>
+                            </div>
+                            <div class="flex-1">
+                                <h4 class="font-headline-sm text-headline-sm text-on-surface">Russian Hub</h4>
+                                <p class="font-body-sm text-body-sm text-on-surface-variant">B2 Upper Intermediate</p>
+                            </div>
+                            <span class="material-symbols-outlined text-outline-variant group-hover:text-tertiary transition-colors">chevron_right</span>
+                        </div>
+                        <div class="flex items-center gap-4 p-3 rounded-lg border border-outline-variant/20 hover:border-secondary/50 transition-colors cursor-pointer group">
+                            <div class="w-10 h-10 rounded-full bg-secondary/10 flex items-center justify-center text-secondary group-hover:bg-secondary group-hover:text-white transition-colors">
+                                <span class="material-symbols-outlined" data-icon="language">language</span>
+                            </div>
+                            <div class="flex-1">
+                                <h4 class="font-headline-sm text-headline-sm text-on-surface">German Hub</h4>
+                                <p class="font-body-sm text-body-sm text-on-surface-variant">A1 Beginner</p>
+                            </div>
+                            <span class="material-symbols-outlined text-outline-variant group-hover:text-secondary transition-colors">chevron_right</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Right Column: Timeline -->
+            <div class="col-span-1 lg:col-span-8">
+                <div class="glass-panel rounded-xl p-card-padding">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="font-headline-md text-headline-md text-on-surface">Session Timeline</h2>
+                        <button class="text-primary font-button-text text-button-text flex items-center gap-1 hover:text-primary-container transition-colors">
+                            View Calendar <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                        </button>
+                    </div>
+                    <div class="relative border-l-2 border-surface-container-high ml-4 space-y-8 pb-4">
+                        <!-- Upcoming Session -->
+                        <div class="relative pl-8">
+                            <div class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-status-upcoming ring-4 ring-white"></div>
+                            <div class="bg-surface-white border border-outline-variant/20 rounded-lg p-4 shadow-sm hover:shadow-md transition-shadow">
+                                <div class="flex justify-between items-start mb-2">
+                                    <div class="flex items-center gap-2">
+                                        <span class="px-3 py-1 rounded-full bg-status-upcoming/10 text-status-upcoming font-label-caps text-label-caps">Upcoming</span>
+                                        <span class="font-body-sm text-body-sm text-on-surface-variant">Today, 13:00 (1h)</span>
+                                    </div>
+                                    <button class="text-outline-variant hover:text-on-surface transition-colors">
+                                        <span class="material-symbols-outlined">more_vert</span>
+                                    </button>
+                                </div>
+                                <h4 class="font-headline-md text-headline-md text-on-surface mb-1">Advanced Russian Case Studies</h4>
+                                <p class="font-body-sm text-body-sm text-on-surface-variant mb-4">Focus on syntactic patterns, verbs of motion, and business correspondence.</p>
+                                <div class="flex justify-end gap-2 mt-4 pt-4 border-t border-outline-variant/10">
+                                    <button class="px-4 py-2 text-primary font-button-text text-button-text border border-primary/20 rounded-lg hover:bg-primary/5 transition-colors">Reschedule</button>
+                                    <button class="px-4 py-2 bg-primary text-white font-button-text text-button-text rounded-lg hover:bg-primary/90 transition-colors shadow-sm">Join Room</button>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Attended Session -->
+                        <div class="relative pl-8 opacity-80">
+                            <div class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-status-attended ring-4 ring-white"></div>
+                            <div class="bg-surface-container-lowest border border-outline-variant/10 rounded-lg p-4">
+                                <div class="flex justify-between items-start mb-2">
+                                    <div class="flex items-center gap-2">
+                                        <span class="px-3 py-1 rounded-full bg-status-attended/10 text-status-attended font-label-caps text-label-caps">Attended</span>
+                                        <span class="font-body-sm text-body-sm text-on-surface-variant">Yesterday, 10:00 (1.5h)</span>
+                                    </div>
+                                </div>
+                                <h4 class="font-headline-md text-headline-md text-on-surface mb-1 line-through decoration-outline-variant/50 text-on-surface-variant">German Grammar Lab</h4>
+                                <p class="font-body-sm text-body-sm text-on-surface-variant line-through decoration-outline-variant/50">Detailed focus on accusative/dative prepositions and adjective endings.</p>
+                            </div>
+                        </div>
+                        <!-- No-Show Session -->
+                        <div class="relative pl-8 opacity-90">
+                            <div class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-status-noshow ring-4 ring-white"></div>
+                            <div class="bg-error-container/20 border border-error/20 rounded-lg p-4">
+                                <div class="flex justify-between items-start mb-2">
+                                    <div class="flex items-center gap-2">
+                                        <span class="px-3 py-1 rounded-full bg-status-noshow/10 text-status-noshow font-label-caps text-label-caps">No-Show</span>
+                                        <span class="font-body-sm text-body-sm text-on-surface-variant">Oct 12, 16:00 (1h)</span>
+                                    </div>
+                                </div>
+                                <h4 class="font-headline-md text-headline-md text-on-surface mb-1">Russian Cases Workshop</h4>
+                                <p class="font-body-sm text-body-sm text-on-surface-variant">Session missed. Deduction applied to hourly balance.</p>
+                            </div>
+                        </div>
+                        <!-- Attended Session -->
+                        <div class="relative pl-8 opacity-80">
+                            <div class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-status-attended ring-4 ring-white"></div>
+                            <div class="bg-surface-container-lowest border border-outline-variant/10 rounded-lg p-4">
+                                <div class="flex justify-between items-start mb-2">
+                                    <div class="flex items-center gap-2">
+                                        <span class="px-3 py-1 rounded-full bg-status-attended/10 text-status-attended font-label-caps text-label-caps">Attended</span>
+                                        <span class="font-body-sm text-body-sm text-on-surface-variant">Oct 10, 09:00 (1h)</span>
+                                    </div>
+                                </div>
+                                <h4 class="font-headline-md text-headline-md text-on-surface mb-1 line-through decoration-outline-variant/50 text-on-surface-variant">German Conversational Idioms</h4>
+                                <p class="font-body-sm text-body-sm text-on-surface-variant line-through decoration-outline-variant/50">Practice with daily speech idioms, slang, and common phrase construction.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

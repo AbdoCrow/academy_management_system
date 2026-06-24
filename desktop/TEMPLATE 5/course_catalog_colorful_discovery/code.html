@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Course Catalog - LingoFlow</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+                "outline-variant": "#c7c4d7",
+                "surface-variant": "#dae2fd",
+                "tertiary-container": "#c6495e",
+                "primary": "#4648d4",
+                "on-primary-container": "#fffbff",
+                "surface": "#faf8ff",
+                "secondary": "#006b5f",
+                "inverse-on-surface": "#eef0ff",
+                "on-secondary-fixed-variant": "#005047",
+                "secondary-fixed": "#62fae3",
+                "outline": "#767586",
+                "on-tertiary-fixed": "#400010",
+                "error-container": "#ffdad6",
+                "on-secondary-container": "#007165",
+                "on-primary-fixed": "#07006c",
+                "primary-fixed-dim": "#c0c1ff",
+                "on-tertiary-container": "#fffbff",
+                "on-primary-fixed-variant": "#2f2ebe",
+                "tertiary-fixed": "#ffdadc",
+                "tertiary": "#a63047",
+                "secondary-container": "#62fae3",
+                "surface-bright": "#faf8ff",
+                "surface-container-highest": "#dae2fd",
+                "inverse-surface": "#283044",
+                "background": "#faf8ff",
+                "on-primary": "#ffffff",
+                "primary-container": "#6063ee",
+                "on-tertiary": "#ffffff",
+                "on-surface": "#131b2e",
+                "on-surface-variant": "#464554",
+                "on-error": "#ffffff",
+                "on-error-container": "#93000a",
+                "primary-fixed": "#e1e0ff",
+                "surface-container-lowest": "#ffffff",
+                "surface-tint": "#494bd6",
+                "surface-dim": "#d2d9f4",
+                "secondary-fixed-dim": "#3cddc7",
+                "on-secondary-fixed": "#00201c",
+                "on-secondary": "#ffffff",
+                "on-background": "#131b2e",
+                "surface-container-low": "#f2f3ff",
+                "on-tertiary-fixed-variant": "#891933",
+                "error": "#ba1a1a",
+                "inverse-primary": "#c0c1ff",
+                "tertiary-fixed-dim": "#ffb2b9",
+                "surface-container": "#eaedff",
+                "surface-container-high": "#e2e7ff"
+        },
+        "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "2xl": "1rem",
+                "3xl": "1.5rem",
+                "full": "9999px"
+        },
+        "spacing": {
+                "base": "8px",
+                "margin-desktop": "40px",
+                "gutter": "24px",
+                "margin-mobile": "16px",
+                "container-max": "1280px"
+        },
+        "fontFamily": {
+                "headline-lg": [
+                        "IBM Plex Sans"
+                ],
+                "label-md": [
+                        "IBM Plex Sans"
+                ],
+                "body-lg": [
+                        "IBM Plex Sans"
+                ],
+                "display-lg": [
+                        "IBM Plex Sans"
+                ],
+                "label-sm": [
+                        "IBM Plex Sans"
+                ],
+                "headline-lg-mobile": [
+                        "IBM Plex Sans"
+                ],
+                "headline-md": [
+                        "IBM Plex Sans"
+                ],
+                "body-md": [
+                        "IBM Plex Sans"
+                ]
+        },
+        "fontSize": {
+                "headline-lg": [
+                        "32px",
+                        {
+                                "lineHeight": "40px",
+                                "letterSpacing": "-0.01em",
+                                "fontWeight": "600"
+                        }
+                ],
+                "label-md": [
+                        "14px",
+                        {
+                                "lineHeight": "20px",
+                                "letterSpacing": "0.01em",
+                                "fontWeight": "600"
+                        }
+                ],
+                "body-lg": [
+                        "18px",
+                        {
+                                "lineHeight": "28px",
+                                "fontWeight": "400"
+                        }
+                ],
+                "display-lg": [
+                        "48px",
+                        {
+                                "lineHeight": "56px",
+                                "letterSpacing": "-0.02em",
+                                "fontWeight": "700"
+                        }
+                ],
+                "label-sm": [
+                        "12px",
+                        {
+                                "lineHeight": "16px",
+                                "fontWeight": "500"
+                        }
+                ],
+                "headline-lg-mobile": [
+                        "28px",
+                        {
+                                "lineHeight": "36px",
+                                "fontWeight": "600"
+                        }
+                ],
+                "headline-md": [
+                        "24px",
+                        {
+                                "lineHeight": "32px",
+                                "fontWeight": "600"
+                        }
+                ],
+                "body-md": [
+                        "16px",
+                        {
+                                "lineHeight": "24px",
+                                "fontWeight": "400"
+                        }
+                ]
+        }
+},
+    },
+  }
+</script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1;
+        }
+        
+        /* Custom scrollbar for webkit */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #faf8ff;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c7c4d7;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #767586;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex flex-col pt-16">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 flex justify-between items-center px-gutter h-16 max-w-container-max mx-auto bg-surface/90 backdrop-blur-md border-b border-surface-variant flat no shadows transition-colors duration-200">
+<div class="flex items-center gap-8">
+<a class="text-headline-md font-headline-md font-bold text-primary hover:opacity-85" href="../lingoflow_welcome_vibrant_edition/code.html">LingoFlow</a>
+<div class="hidden md:flex gap-6">
+<a class="text-primary border-b-2 border-primary pb-1 text-label-md font-label-md active:scale-95 duration-150" href="../course_catalog_colorful_discovery/code.html">Courses</a>
+<a class="text-on-surface-variant hover:text-primary text-label-md font-label-md active:scale-95 duration-150" href="../lingoflow_welcome_vibrant_edition/code.html">Roadmap</a>
+<a class="text-on-surface-variant hover:text-primary text-label-md font-label-md active:scale-95 duration-150" href="#">Resources</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="hidden md:flex items-center gap-2 px-4 py-2 bg-surface-container-low hover:bg-surface-variant rounded-full text-body-md font-body-md transition-colors duration-200">
+<span class="material-symbols-outlined text-[20px]" data-icon="search">search</span>
+                Search courses...
+            </button>
+<div class="flex items-center gap-2">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-low rounded-full transition-colors duration-200">
+<span class="material-symbols-outlined" data-icon="language">language</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-low rounded-full transition-colors duration-200">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+</button>
+</div>
+<button class="bg-primary text-on-primary px-5 py-2 rounded-full font-label-md text-label-md hover:bg-primary/90 transition-colors shadow-sm" onclick="window.location.href='../course_registration_vibrant_flow/code.html'">Register</button>
+</div>
+</nav>
+<!-- Trust Bar -->
+<div class="bg-gradient-to-r from-primary via-primary-container to-tertiary">
+<div class="max-w-container-max mx-auto px-gutter py-4 flex flex-col sm:flex-row justify-between items-center gap-4 text-body-md font-body-md text-on-primary">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary-fixed" data-icon="verified">verified</span>
+<span class="font-medium">Certified Expert Teachers</span>
+</div>
+<div class="flex items-center gap-4 bg-white/20 backdrop-blur-sm px-5 py-2 rounded-full shadow-sm border border-white/30">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary-fixed" data-icon="quiz">quiz</span>
+<span class="font-bold text-white">Language Level Test</span>
+</div>
+<div class="w-px h-5 bg-white/40"></div>
+<a class="text-secondary-fixed hover:text-white transition-colors font-bold flex items-center gap-1" href="#">Take the Test <span class="material-symbols-outlined text-[18px]">arrow_forward</span></a>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary-fixed" data-icon="groups">groups</span>
+<span class="font-medium">Community of 10,000+ Students</span>
+</div>
+</div>
+</div>
+<!-- Main Content Area -->
+<main class="flex-grow max-w-container-max mx-auto w-full px-gutter py-12 flex flex-col md:flex-row gap-8">
+<!-- Sidebar Filters -->
+<aside class="w-full md:w-72 flex-shrink-0 flex flex-col gap-6 sticky top-24 h-max">
+<div class="bg-surface-container-low rounded-2xl border border-surface-variant p-6 shadow-sm">
+<h3 class="text-headline-md font-headline-md text-on-surface mb-6">Filters</h3>
+<!-- Level Filter -->
+<div class="mb-8">
+<h4 class="text-label-md font-label-md text-on-surface-variant mb-3 uppercase tracking-wider">Level</h4>
+<div class="flex flex-wrap gap-2">
+<button class="px-4 py-1.5 text-label-md font-label-md rounded-full bg-primary text-on-primary shadow-sm hover:bg-primary/90 transition-colors">A1</button>
+<button class="px-4 py-1.5 text-label-md font-label-md rounded-full bg-surface text-on-surface border border-outline-variant hover:bg-surface-variant hover:border-primary/30 transition-all">A2</button>
+<button class="px-4 py-1.5 text-label-md font-label-md rounded-full bg-surface text-on-surface border border-outline-variant hover:bg-surface-variant hover:border-primary/30 transition-all">B1</button>
+<button class="px-4 py-1.5 text-label-md font-label-md rounded-full bg-surface text-on-surface border border-outline-variant hover:bg-surface-variant hover:border-primary/30 transition-all">B2</button>
+<button class="px-4 py-1.5 text-label-md font-label-md rounded-full bg-surface text-on-surface border border-outline-variant hover:bg-surface-variant hover:border-primary/30 transition-all">C1</button>
+<button class="px-4 py-1.5 text-label-md font-label-md rounded-full bg-surface text-on-surface border border-outline-variant hover:bg-surface-variant hover:border-primary/30 transition-all">C2</button>
+</div>
+</div>
+<!-- Course Type -->
+<div class="mb-8">
+<h4 class="text-label-md font-label-md text-on-surface-variant mb-3 uppercase tracking-wider">Course Type</h4>
+<div class="flex flex-col gap-3">
+<label class="flex items-center gap-3 cursor-pointer group">
+<input checked="" class="form-checkbox w-5 h-5 text-primary rounded border-outline-variant focus:ring-primary focus:ring-offset-surface-container-low transition-colors" type="checkbox"/>
+<span class="text-body-md font-body-md text-on-surface group-hover:text-primary transition-colors">Grammar</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input checked="" class="form-checkbox w-5 h-5 text-primary rounded border-outline-variant focus:ring-primary focus:ring-offset-surface-container-low transition-colors" type="checkbox"/>
+<span class="text-body-md font-body-md text-on-surface group-hover:text-primary transition-colors">Vocabulary</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="form-checkbox w-5 h-5 text-primary rounded border-outline-variant focus:ring-primary focus:ring-offset-surface-container-low transition-colors" type="checkbox"/>
+<span class="text-body-md font-body-md text-on-surface group-hover:text-primary transition-colors">Speaking</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="form-checkbox w-5 h-5 text-primary rounded border-outline-variant focus:ring-primary focus:ring-offset-surface-container-low transition-colors" type="checkbox"/>
+<span class="text-body-md font-body-md text-on-surface group-hover:text-primary transition-colors">Business</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="form-checkbox w-5 h-5 text-primary rounded border-outline-variant focus:ring-primary focus:ring-offset-surface-container-low transition-colors" type="checkbox"/>
+<span class="text-body-md font-body-md text-on-surface group-hover:text-primary transition-colors">Literature</span>
+</label>
+</div>
+</div>
+<!-- Duration -->
+<div class="mb-8">
+<h4 class="text-label-md font-label-md text-on-surface-variant mb-3 uppercase tracking-wider">Duration</h4>
+<select class="w-full form-select bg-surface border-outline-variant rounded-xl text-body-md font-body-md text-on-surface focus:border-primary focus:ring-primary/20 shadow-sm py-2.5">
+<option>Any Duration</option>
+<option>Short-term (1-4 weeks)</option>
+<option>Intensive (5-8 weeks)</option>
+<option>Full Semester (12+ weeks)</option>
+</select>
+</div><div class="mb-8">
+<h4 class="text-label-md font-label-md text-on-surface-variant mb-3 uppercase tracking-wider">Location</h4>
+<div class="flex flex-col gap-3">
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="form-checkbox w-5 h-5 text-primary rounded border-outline-variant focus:ring-primary focus:ring-offset-surface-container-low transition-colors" type="checkbox"/>
+<span class="text-body-md font-body-md text-on-surface group-hover:text-primary transition-colors">Online</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="form-checkbox w-5 h-5 text-primary rounded border-outline-variant focus:ring-primary focus:ring-offset-surface-container-low transition-colors" type="checkbox"/>
+<span class="text-body-md font-body-md text-on-surface group-hover:text-primary transition-colors">In-Person</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="form-checkbox w-5 h-5 text-primary rounded border-outline-variant focus:ring-primary focus:ring-offset-surface-container-low transition-colors" type="checkbox"/>
+<span class="text-body-md font-body-md text-on-surface group-hover:text-primary transition-colors">Hybrid</span>
+</label>
+</div>
+</div>
+<button class="w-full py-3 bg-surface text-primary hover:bg-surface-variant transition-colors rounded-xl text-label-md font-label-md border border-primary/20 shadow-sm">Clear Filters</button>
+</div>
+</aside>
+<!-- Course Grid -->
+<section class="flex-grow flex flex-col gap-8">
+<header class="flex justify-between items-end pb-6 border-b border-surface-variant">
+<div>
+<h1 class="text-display-lg font-display-lg text-on-surface md:hidden block">Explore Arabic Courses</h1>
+<h1 class="text-display-lg font-display-lg text-on-surface hidden md:block">Explore Arabic Courses</h1>
+<p class="text-body-lg font-body-lg text-on-surface-variant mt-3">Showing 24 high-quality courses designed for professional fluency.</p>
+</div>
+<div class="hidden sm:flex items-center gap-2 text-body-md font-body-md bg-surface-container px-4 py-2 rounded-full">
+<span class="text-on-surface-variant">Sort by:</span>
+<select class="form-select bg-transparent border-none p-0 pr-6 text-primary font-semibold focus:ring-0 cursor-pointer">
+<option>Recommended</option>
+<option>Highest Rated</option>
+<option>Price: Low to High</option>
+</select>
+</div>
+</header>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+<!-- Course Card 1 -->
+<article class="bg-surface rounded-2xl border border-surface-variant overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col group cursor-pointer" onclick="window.location.href='../course_detail_engaging_colorful/code.html'">
+<div class="h-56 bg-surface-container-high relative overflow-hidden">
+<img alt="Course Image" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A high-quality, professional photograph of a beautifully crafted Arabic calligraphy piece on textured parchment paper. The lighting is warm and directional, emphasizing the ink's sheen and the paper's grain. The setting suggests a scholarly, academic environment, shot in a bright, light-mode aesthetic with a palette of deep blacks, rich golds, and pristine whites." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJjCmfR_gmhWzCsm7EPrRk-lrq2-kVzrUDB9f0W_wAeKWJ-rgVC-DQ9QxAv2IoYE6dgJz4JBUXk2auHC3XzQT7V1hwlLhlrX8yrKpQ1VOTRA-0mJAftiDd4m2vJtAePnsHyoKpn53BgWOHefPR7awZkbOdHyFx_rm7FxkhdmCBWjIxq6E55CX_zjoh5gSxITeptE5BqlolFbJ9fC2DLkh2slOW7nLo8jZ2lQ3ZbnXWLd5PWpUPJr0bUWohBOkV1khno7v2nZUQWe0"/>
+<div class="absolute top-4 left-4 bg-white/90 backdrop-blur-sm text-secondary px-3 py-1.5 rounded-full text-label-sm font-label-sm shadow-sm font-bold uppercase tracking-wide">
+                            Grammar
+                        </div>
+</div>
+<div class="p-6 flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-3">
+<span class="text-label-sm font-label-sm text-primary bg-primary/10 px-3 py-1 rounded-full uppercase tracking-wide">Level A1</span>
+<div class="flex items-center gap-1 text-label-md font-label-md text-on-surface bg-surface-container-low px-2 py-1 rounded-lg">
+<span class="material-symbols-outlined text-[18px] text-[#fbbf24] fill" data-icon="star">star</span>
+<span class="">4.9</span>
+</div>
+</div>
+<h3 class="text-headline-lg font-headline-lg text-on-surface mb-2 group-hover:text-primary transition-colors">Mastering Arabic Script</h3>
+<p class="text-body-md font-body-md text-on-surface-variant mb-6 flex-grow line-clamp-2">A foundational course designed to perfect your reading and writing of the Arabic alphabet with precision and confidence.</p>
+<div class="flex items-center gap-3 mb-6 bg-surface-container-lowest p-2 rounded-xl border border-surface-variant/50">
+<div class="w-10 h-10 rounded-full bg-surface-container-high overflow-hidden shadow-sm">
+<img alt="Instructor" class="w-full h-full object-cover" data-alt="A professional headshot of a distinguished male language instructor in his late 30s, wearing a smart casual blazer. Shot in a bright, modern studio with soft white lighting against a pristine white background. The mood is approachable yet academic, matching a clean, corporate modern aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAAMBRRI6mgVMEXRUnVsg4j-mDxzjDFSVbkRnzuwPe-FQJBRIvXQ3pWGv4O20bCtFucYyeOOU-Mn1nRhhEVLenXfcrx4KygJCsUX4J7mrPgqFhD9CtHg2oXHCzMAg467-sm5xMhLxDXu_zmGCL2gPZOnN9DvNPIT6xiWBggdvWfz9jdKKAfDgUrb-3o9nKDHEwVPK-i8bin9vSluZNQHmJQGXiJqRJcO-nPSpCjX_gMejmg855M1OpK5mynrLBUmQ0YpbAgQDfDRxA"/>
+</div>
+<span class="text-label-md font-label-md text-on-surface">Dr. Omar Tariq</span>
+</div>
+<div class="flex justify-between items-center pt-5 border-t border-surface-variant mt-auto">
+<span class="text-headline-lg font-headline-lg text-on-surface">$129</span>
+<button class="bg-primary text-on-primary px-6 py-2.5 rounded-full text-label-md font-label-md hover:bg-primary/90 hover:shadow-md transition-all animate-none" onclick="event.stopPropagation(); window.location.href='../course_registration_vibrant_flow/code.html'">Enroll Now</button>
+</div>
+</div>
+</article>
+<!-- Course Card 2 -->
+<article class="bg-surface rounded-2xl border border-surface-variant overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col group cursor-pointer" onclick="window.location.href='../course_detail_engaging_colorful/code.html'">
+<div class="h-56 bg-surface-container-high relative overflow-hidden">
+<img alt="Course Image" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A professional, high-contrast flat lay of modern business documents, a sleek laptop, and a minimalist notebook on a pristine white desk. The lighting is crisp and even, creating a bright, light-mode corporate aesthetic. The color palette features stark whites, slate grays, and subtle deep blue accents, evoking a sense of professional readiness and global commerce." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCR6SrsT3KpKyj3Q1flWmgAk_KsD6NX4c9rIqvvWDyxf3p_mpWksiV-1WE48nU-iM8IiVNwNSdZ40zzOP-G4A_puj78gv7oQI9IIbXHRfxSKfHmlyyX6fvee3wnzZ5luvbjEXVAJkL1mLw6JCW3TJmwuhI8xr5F_2uWNSEZOQ-Na4xo4HnpuQ-ngEB6bnHjC7lgTrPDcQ4afnyJUTLCUwG5i8-Uqu2dOq6fkBSjXwKhnNkK0Qhki6mve0T2h63y9Ov3GTmri2axIXI"/>
+<div class="absolute top-4 left-4 bg-white/90 backdrop-blur-sm text-tertiary px-3 py-1.5 rounded-full text-label-sm font-label-sm shadow-sm font-bold uppercase tracking-wide">
+                            Business
+                        </div>
+</div>
+<div class="p-6 flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-3">
+<span class="text-label-sm font-label-sm text-primary bg-primary/10 px-3 py-1 rounded-full uppercase tracking-wide">Level B2</span>
+<div class="flex items-center gap-1 text-label-md font-label-md text-on-surface bg-surface-container-low px-2 py-1 rounded-lg">
+<span class="material-symbols-outlined text-[18px] text-[#fbbf24] fill" data-icon="star">star</span>
+<span class="">4.8</span>
+</div>
+</div>
+<h3 class="text-headline-lg font-headline-lg text-on-surface mb-2 group-hover:text-primary transition-colors">Business Arabic Negotiations</h3>
+<p class="text-body-md font-body-md text-on-surface-variant mb-6 flex-grow line-clamp-2">Advanced vocabulary and cultural nuances essential for navigating complex business negotiations in the Middle East.</p>
+<div class="flex items-center gap-3 mb-6 bg-surface-container-lowest p-2 rounded-xl border border-surface-variant/50">
+<div class="w-10 h-10 rounded-full bg-surface-container-high overflow-hidden shadow-sm">
+<img alt="Instructor" class="w-full h-full object-cover" data-alt="A professional headshot of a confident female language instructor in her 40s, dressed in modern corporate attire. Captured in a bright, light-filled modern office setting with a clean, high-key lighting setup. The aesthetic is mature, reliable, and perfectly suited for a professional academic platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCEwLgmsffpcX6WgMcayYr0sLtueJERLpK5aum0jyuBdG3FCgaU02tWGTPysrB4_4j1ZVvdTlX0WQUwqenQHvQKG-_JqZWuywEcPcfOV6vex7ah6SCwzkMNZiu934USDAy9gFK4ZY2t1elPFv9vYEZ6XcGytmtCiC1DndvBtSqpMTLaZzRlO-vjrKzXJnZLUh_VDY7vo9OKo4CQIwEaO1dK1FweONTuJHAhtqnF87Tye9WkVyFldEBK6bN_UKffhQYAUQHJhQ7EdVE"/>
+</div>
+<span class="text-label-md font-label-md text-on-surface">Layla Hassan, MBA</span>
+</div>
+<div class="flex justify-between items-center pt-5 border-t border-surface-variant mt-auto">
+<span class="text-headline-lg font-headline-lg text-on-surface">$249</span>
+<button class="bg-primary text-on-primary px-6 py-2.5 rounded-full text-label-md font-label-md hover:bg-primary/90 hover:shadow-md transition-all animate-none" onclick="event.stopPropagation(); window.location.href='../course_registration_vibrant_flow/code.html'">Enroll Now</button>
+</div>
+</div>
+</article>
+
+</div>
+<div class="flex justify-center mt-10">
+<button class="px-8 py-3 bg-surface-container text-primary border border-surface-variant hover:bg-primary/10 hover:border-primary/30 rounded-full text-label-md font-label-md shadow-sm transition-all">Load More Courses</button>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-high w-full py-12 px-gutter flex flex-col md:flex-row justify-between items-center gap-6 border-t border-surface-variant mt-auto">
+<div class="flex items-center gap-4">
+<a class="text-headline-md font-headline-md font-bold text-primary hover:opacity-85" href="../lingoflow_welcome_vibrant_edition/code.html">LingoFlow</a>
+<span class="text-body-md font-body-md text-on-surface-variant">© 2024 LingoFlow Academic. All rights reserved.</span>
+</div>
+<div class="flex flex-wrap justify-center gap-8 text-label-md font-label-md">
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Help Center</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Contact Us</a>
+</div>
+</footer>
+</body></html>>
+</body></html>

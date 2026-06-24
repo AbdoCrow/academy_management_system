@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Learning Roadmap</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=Hanken+Grotesk:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-high": "#e8e8e8",
+                        "surface-tint": "#2059c0",
+                        "on-tertiary-container": "#fffbff",
+                        "inverse-surface": "#2f3131",
+                        "surface-dim": "#dadada",
+                        "status-attended": "#2D6A4F",
+                        "on-error": "#ffffff",
+                        "on-surface-variant": "#434653",
+                        "secondary-container": "#dcc9fe",
+                        "on-primary-fixed": "#001946",
+                        "inverse-primary": "#b1c5ff",
+                        "tertiary-container": "#ac6200",
+                        "surface-container-lowest": "#ffffff",
+                        "status-noshow": "#D90429",
+                        "on-primary-fixed-variant": "#00419d",
+                        "on-primary-container": "#fefcff",
+                        "on-tertiary": "#ffffff",
+                        "tertiary": "#894d00",
+                        "primary": "#1c56be",
+                        "on-secondary-container": "#615280",
+                        "surface-container": "#eeeeee",
+                        "on-background": "#1a1c1c",
+                        "hub-french-azure": "#0055A4",
+                        "secondary-fixed": "#eaddff",
+                        "on-surface": "#1a1c1c",
+                        "tertiary-fixed-dim": "#ffb875",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed-dim": "#d1bef3",
+                        "error-container": "#ffdad6",
+                        "surface-bright": "#f9f9f9",
+                        "primary-fixed-dim": "#b1c5ff",
+                        "status-upcoming": "#5080E9",
+                        "on-secondary-fixed": "#21133d",
+                        "inverse-on-surface": "#f1f1f1",
+                        "error": "#ba1a1a",
+                        "on-tertiary-fixed": "#2d1600",
+                        "surface-white": "#FFFFFF",
+                        "on-primary": "#ffffff",
+                        "outline": "#737784",
+                        "surface-container-highest": "#e2e2e2",
+                        "on-secondary": "#ffffff",
+                        "secondary": "#665785",
+                        "on-tertiary-fixed-variant": "#6b3b00",
+                        "primary-container": "#3e70d8",
+                        "tertiary-fixed": "#ffdcc0",
+                        "on-secondary-fixed-variant": "#4e3f6c",
+                        "surface-variant": "#e2e2e2",
+                        "background": "#f9f9f9",
+                        "outline-variant": "#c3c6d5",
+                        "primary-fixed": "#dae2ff",
+                        "surface-container-low": "#f3f3f3",
+                        "hub-arabic-gold": "#D4AF37",
+                        "hub-english-crimson": "#C8102E",
+                        "surface": "#f9f9f9"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-margin-sm": "16px",
+                        "section-gap": "48px",
+                        "container-margin-lg": "32px",
+                        "base": "8px",
+                        "card-padding": "20px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "label-caps": ["JetBrains Mono"],
+                        "headline-xl": ["Hanken Grotesk"],
+                        "button-text": ["Hanken Grotesk"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "body-sm": ["Be Vietnam Pro"],
+                        "body-lg": ["Be Vietnam Pro"],
+                        "headline-md": ["Hanken Grotesk"],
+                        "headline-lg-mobile": ["Hanken Grotesk"],
+                        "body-md": ["Be Vietnam Pro"]
+                    },
+                    "fontSize": {
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "headline-xl": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "button-text": ["16px", { "lineHeight": "20px", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .timeline-line::before {
+            content: '';
+            position: absolute;
+            top: 24px;
+            bottom: -24px;
+            left: 23px;
+            width: 2px;
+            background-color: #e2e2e2;
+            z-index: 0;
+        }
+        .timeline-item:last-child .timeline-line::before {
+            display: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen pb-24 md:pb-0">
+<!-- TopAppBar -->
+<header class="bg-surface/80 dark:bg-inverse-surface/80 docked full-width top-0 sticky backdrop-blur-xl border-b border-outline-variant/10 shadow-sm flex justify-between items-center w-full px-container-margin-sm md:px-container-margin-lg h-16 z-50">
+<div class="flex items-center gap-4">
+<div class="w-8 h-8 rounded-full bg-surface-variant overflow-hidden">
+<img alt="User profile photo" class="w-full h-full object-cover" data-alt="A professional headshot of a student in a brightly lit modern academic setting. The person is smiling gently, illuminated by soft natural light. The background is slightly blurred showing subtle hints of books and digital screens, reflecting a premium global academy environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDf98VI2qkn4BumI9dBwSwvKF2HEnxm447dOkCuSRjB7NIsm7WigwO7ht-pUkeD1tXo1f8FC9j33nuPipGkd7QZxrIN_NyEqOtk-I6Zu05sXF3oluUbxq1lzQWhGYHWFxKcO_Kyq5Yo5mUNnoEKoWwreibf4J-CByd49aeCpRE-yZ12OmE4iCxxA1icQ49TekOOIQmt0M6MTHYbuTviir_vuNoRn0J766-bwE4OAUfz8vdGN953_3BJ_NomMYB_tLIy7h0KweIueDM"/>
+</div>
+<h1 class="text-headline-md font-headline-md font-bold text-hub-french-azure dark:text-primary-fixed-dim">Global Academy</h1>
+</div>
+<div class="hidden md:flex gap-8">
+<a class="text-on-surface-variant font-label-caps text-label-caps hover:bg-surface-container-high dark:hover:bg-on-surface-variant/10 transition-colors px-4 py-2 rounded-full" href="../global_academy_learning_platform/code.html">Hubs</a>
+<a class="text-primary font-bold font-label-caps text-label-caps hover:bg-surface-container-high dark:hover:bg-on-surface-variant/10 transition-colors px-4 py-2 rounded-full opacity-80 duration-150" href="../my_roadmap/code.html">Schedule</a>
+<a class="text-on-surface-variant font-label-caps text-label-caps hover:bg-surface-container-high dark:hover:bg-on-surface-variant/10 transition-colors px-4 py-2 rounded-full" href="../instructor_dashboard/code.html">Ledger</a>
+<a class="text-on-surface-variant font-label-caps text-label-caps hover:bg-surface-container-high dark:hover:bg-on-surface-variant/10 transition-colors px-4 py-2 rounded-full" href="#">Profile</a>
+</div>
+<button class="text-primary dark:text-primary-fixed-dim hover:bg-surface-container-high dark:hover:bg-on-surface-variant/10 transition-colors p-2 rounded-full">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">notifications</span>
+</button>
+</header>
+<main class="max-w-[1280px] mx-auto px-container-margin-sm md:px-container-margin-lg py-8">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-12">
+<div>
+<h2 class="font-headline-xl text-headline-xl mb-2 text-on-surface">Learning Roadmap</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Track your academic progress and upcoming sessions.</p>
+</div>
+<!-- Balance Card -->
+<div class="bg-surface-white p-6 rounded-xl shadow-[0px_4px_20px_rgba(18,3,46,0.05)] border border-outline-variant/20 flex items-center gap-6 w-full md:w-auto">
+<div>
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-1">HOURLY BALANCE</p>
+<p class="font-headline-lg text-headline-lg text-primary">24.5 <span class="font-body-md text-body-md text-outline">hrs</span></p>
+</div>
+<div class="h-12 w-[1px] bg-outline-variant/30"></div>
+<button class="bg-primary text-on-primary px-6 py-3 rounded-lg font-button-text text-button-text hover:bg-on-primary-fixed-variant transition-colors shadow-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px]">add_circle</span>
+                    Top Up
+                </button>
+</div>
+</div>
+<!-- Timeline Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Timeline Canvas -->
+<div class="lg:col-span-8 bg-surface-white rounded-xl shadow-[0px_4px_20px_rgba(18,3,46,0.05)] border border-outline-variant/20 p-card-padding">
+<div class="relative pt-4 pb-8">
+<!-- Upcoming Session (Today) -->
+<div class="relative timeline-item mb-12 pl-16">
+<div class="timeline-line absolute left-0 top-0 h-full w-12 flex justify-center z-10">
+<div class="w-12 h-12 rounded-full bg-surface-white border-2 border-status-upcoming flex items-center justify-center shadow-sm z-10">
+<span class="material-symbols-outlined text-status-upcoming">calendar_today</span>
+</div>
+</div>
+<div class="bg-surface-bright rounded-lg p-5 border border-outline-variant/30 hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-3">
+<div>
+<span class="inline-block px-3 py-1 bg-primary text-on-primary rounded-full font-label-caps text-label-caps mb-2">UPCOMING</span>
+<h3 class="font-headline-md text-headline-md text-on-surface font-bold">Advanced French Conversation</h3>
+<p class="font-body-sm text-body-sm text-hub-french-azure mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">schedule</span> Today, 14:00 - 15:30
+                                    </p>
+</div>
+<!-- Button visibility managed by JS -->
+<button class="hidden border-2 border-outline text-on-surface-variant px-4 py-2 rounded-lg font-button-text text-button-text hover:border-error hover:text-error transition-colors text-sm" id="cancel-btn">
+                                    Cancel Attendance
+                                </button>
+</div>
+<div class="flex items-center gap-3 mt-4 border-t border-outline-variant/20 pt-4">
+<div class="w-8 h-8 rounded-full bg-surface-dim overflow-hidden">
+<img alt="Instructor" class="w-full h-full object-cover" data-alt="A portrait of a professional female language instructor in a modern classroom setting. She wears glasses and a smart casual blazer. The background features a subtle white board and bright, natural light typical of a premium educational environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAfcuV2Cml3tpINcXSAQNH4vtxDNbiSXB6vFxTPqHoFpRh701V4iINdVSjrzrAJ3mgZ6Kv6GPvlvTLZrDBMWUR9t9lV5zGVMyOWgesu8c5KoxCHMi8JOArbkks5mmt-XJGfPTXj2ynaX_50qaYnlPIMYPhNfhb75onNhnsjou4ptPwqDxamDcMJpou99PExwGnzkRoGVuQZXP-lFqk9B9gmPoeTP6XvTpuX7etkuav5gUfZVXayOv_X8qdMQqEtFzWSVfSeYcJxVUI"/>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Prof. Marie Dubois</span>
+</div>
+</div>
+</div>
+<!-- Upcoming Session (Future) -->
+<div class="relative timeline-item mb-12 pl-16">
+<div class="timeline-line absolute left-0 top-0 h-full w-12 flex justify-center z-10">
+<div class="w-12 h-12 rounded-full bg-surface-white border-2 border-status-upcoming flex items-center justify-center shadow-sm z-10">
+<span class="material-symbols-outlined text-status-upcoming">event</span>
+</div>
+</div>
+<div class="bg-surface-bright rounded-lg p-5 border border-outline-variant/30 hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-3">
+<div>
+<span class="inline-block px-3 py-1 bg-primary text-on-primary rounded-full font-label-caps text-label-caps mb-2">UPCOMING</span>
+<h3 class="font-headline-md text-headline-md text-on-surface font-bold">Arabic Script &amp; Calligraphy</h3>
+<p class="font-body-sm text-body-sm text-hub-arabic-gold mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">schedule</span> Oct 25, 10:00 - 11:30
+                                    </p>
+</div>
+</div>
+<div class="flex items-center gap-3 mt-4 border-t border-outline-variant/20 pt-4">
+<div class="w-8 h-8 rounded-full bg-surface-dim overflow-hidden">
+<img alt="Instructor" class="w-full h-full object-cover" data-alt="A portrait of a male language instructor looking friendly and professional. He has short dark hair and a neat beard, wearing a crisp white shirt. The background is a softly blurred office or library setting with warm, inviting lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAtZfuaSwjjahGcST1yCgw6cMLejdkzbjXY44QzxGps-nV2cAM-2drFCXYbSD7KbbPk7SFHE2M8e6BJayUjh5LXFwZJqHe9Q2ru1vUuw_EelfEjt3edFaypi-T2FjzNYuTiuN_rR7IbT52lbsB8Vh7jn5MCRWrq12cIZECia9b7dpF5Esx5ju8Z9JIhGJ6Mq7gVi7c7KIHNOJzvvr5QAXVJkkGS42vcAvEM4XlGe88BlsBhtqvu2pl9afExb5Kyzpn6Kk-_nDMPIqs"/>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Prof. Tariq Al-Fayed</span>
+</div>
+</div>
+</div>
+<!-- Attended Session -->
+<div class="relative timeline-item mb-12 pl-16">
+<div class="timeline-line absolute left-0 top-0 h-full w-12 flex justify-center z-10">
+<div class="w-12 h-12 rounded-full bg-surface-white border-2 border-status-attended flex items-center justify-center shadow-sm z-10">
+<span class="material-symbols-outlined text-status-attended">check_circle</span>
+</div>
+</div>
+<div class="bg-surface-white opacity-80 rounded-lg p-5 border border-outline-variant/20">
+<div class="mb-3">
+<span class="inline-block px-3 py-1 bg-[#d8f3dc] text-status-attended rounded-full font-label-caps text-label-caps mb-2">ATTENDED</span>
+<h3 class="font-headline-md text-headline-md text-on-surface-variant line-through">Business English Essentials</h3>
+<p class="font-body-sm text-body-sm text-outline mt-1 flex items-center gap-1 line-through">
+<span class="material-symbols-outlined text-[16px]">history</span> Oct 20, 09:00 - 10:30
+                                </p>
+</div>
+<div class="flex items-center gap-3 mt-4 border-t border-outline-variant/20 pt-4 opacity-70">
+<div class="w-8 h-8 rounded-full bg-surface-dim overflow-hidden flex items-center justify-center text-outline">
+<span class="material-symbols-outlined">person</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Prof. Sarah Jenkins</span>
+</div>
+</div>
+</div>
+<!-- No Show Session -->
+<div class="relative timeline-item pl-16">
+<div class="timeline-line absolute left-0 top-0 h-full w-12 flex justify-center z-10">
+<div class="w-12 h-12 rounded-full bg-surface-white border-2 border-status-noshow flex items-center justify-center shadow-sm z-10">
+<span class="material-symbols-outlined text-status-noshow">cancel</span>
+</div>
+</div>
+<div class="bg-[#fff0f0] rounded-lg p-5 border border-error-container">
+<div class="mb-3">
+<span class="inline-block px-3 py-1 bg-[#ffdad6] text-status-noshow rounded-full font-label-caps text-label-caps mb-2">NO-SHOW</span>
+<h3 class="font-headline-md text-headline-md text-status-noshow">Introduction to French Phonetics</h3>
+<p class="font-body-sm text-body-sm text-status-noshow/70 mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">history</span> Oct 18, 15:00 - 16:00
+                                </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Contextual Sidebar / Analytics -->
+<div class="lg:col-span-4 flex flex-col gap-6">
+<!-- Stat Card 1 -->
+<div class="bg-surface-white p-6 rounded-xl shadow-[0px_4px_20px_rgba(18,3,46,0.05)] border border-outline-variant/20">
+<div class="flex items-center gap-4 mb-4">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined">analytics</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Attendance Rate</h3>
+</div>
+<p class="font-headline-xl text-headline-xl text-on-surface">85%</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2">12 sessions attended out of 14 booked this month.</p>
+</div>
+<!-- Upcoming Hubs Mini -->
+<div class="bg-surface-white p-6 rounded-xl shadow-[0px_4px_20px_rgba(18,3,46,0.05)] border border-outline-variant/20">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-4">Active Hubs</h3>
+<div class="flex flex-col gap-3">
+<div class="flex items-center justify-between p-3 rounded-lg bg-surface-bright border border-outline-variant/20">
+<div class="flex items-center gap-3">
+<div class="w-3 h-3 rounded-full bg-hub-french-azure"></div>
+<span class="font-button-text text-button-text text-on-surface">French Hub</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">8 hrs</span>
+</div>
+<div class="flex items-center justify-between p-3 rounded-lg bg-surface-bright border border-outline-variant/20">
+<div class="flex items-center gap-3">
+<div class="w-3 h-3 rounded-full bg-hub-arabic-gold"></div>
+<span class="font-button-text text-button-text text-on-surface">Arabic Hub</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">16 hrs</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile) -->
+<nav class="md:hidden bg-surface/80 dark:bg-inverse-surface/80 fixed bottom-0 full-width rounded-t-xl backdrop-blur-xl border-t border-outline-variant/10 shadow-lg fixed bottom-0 left-0 w-full z-50 flex justify-around items-center pt-2 pb-safe px-4 pb-4">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-5 py-1 hover:text-primary transition-all" href="../global_academy_learning_platform/code.html">
+<span class="material-symbols-outlined mb-1">language</span>
+<span class="font-label-caps text-label-caps">Hubs</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary rounded-full px-5 py-1 hover:text-primary transition-all scale-95 duration-200" href="../my_roadmap/code.html">
+<span class="material-symbols-outlined mb-1">calendar_month</span>
+<span class="font-label-caps text-label-caps">Schedule</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-5 py-1 hover:text-primary transition-all" href="../instructor_dashboard/code.html">
+<span class="material-symbols-outlined mb-1">account_balance_wallet</span>
+<span class="font-label-caps text-label-caps">Ledger</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-5 py-1 hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined mb-1">person</span>
+<span class="font-label-caps text-label-caps">Profile</span>
+</a>
+</nav>
+<script>
+        // Logic for Cancel Attendance button visibility
+        document.addEventListener('DOMContentLoaded', () => {
+            const currentHour = new Date().getHours();
+            const cancelBtn = document.getElementById('cancel-btn');
+            
+            // Show only if before 12:00 PM (hour < 12)
+            if (currentHour < 12) {
+                cancelBtn.classList.remove('hidden');
+            }
+        });
+    </script>
+</body></html>

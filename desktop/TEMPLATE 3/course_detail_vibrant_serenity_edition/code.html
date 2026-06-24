@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Advanced Business Arabic - LingoFlow</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "tertiary-fixed-dim": "#fbbc00",
+                        "on-primary-fixed-variant": "#104f4f",
+                        "tertiary-container": "#594100",
+                        "on-tertiary-fixed-variant": "#5c4300",
+                        "on-secondary-fixed": "#3d0600",
+                        "on-surface": "#171d1c",
+                        "on-error": "#ffffff",
+                        "tertiary": "#3e2c00",
+                        "surface": "#f5faf8",
+                        "outline-variant": "#bfc8c8",
+                        "primary-container": "#0d4d4d",
+                        "tertiary-fixed": "#ffdfa0",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-container": "#e2a900",
+                        "inverse-surface": "#2c3130",
+                        "surface-container-highest": "#dee4e2",
+                        "on-primary": "#ffffff",
+                        "on-secondary-container": "#640f00",
+                        "primary-fixed-dim": "#98d1d0",
+                        "error": "#ba1a1a",
+                        "background": "#f5faf8",
+                        "secondary-fixed-dim": "#ffb4a3",
+                        "secondary": "#ae3115",
+                        "on-background": "#171d1c",
+                        "surface-tint": "#2e6767",
+                        "surface-variant": "#dee4e2",
+                        "inverse-primary": "#98d1d0",
+                        "on-primary-container": "#85bdbc",
+                        "surface-container-low": "#f0f5f3",
+                        "on-error-container": "#93000a",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed": "#ffdad2",
+                        "surface-bright": "#f5faf8",
+                        "on-tertiary-fixed": "#261a00",
+                        "surface-container": "#eaefed",
+                        "on-primary-fixed": "#002020",
+                        "outline": "#707978",
+                        "on-surface-variant": "#404848",
+                        "error-container": "#ffdad6",
+                        "surface-container-high": "#e4e9e7",
+                        "secondary-container": "#fd6a49",
+                        "primary": "#003535",
+                        "inverse-on-surface": "#edf2f0",
+                        "on-tertiary": "#ffffff",
+                        "primary-fixed": "#b4edec",
+                        "on-secondary-fixed-variant": "#8c1900",
+                        "surface-dim": "#d6dbd9"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    spacing: {
+                        "gutter": "24px",
+                        "margin-mobile": "16px",
+                        "unit": "8px",
+                        "container-max": "1280px",
+                        "margin-desktop": "40px"
+                    },
+                    fontFamily: {
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "label-md": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "label-sm": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "display-lg": ["Plus Jakarta Sans"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"]
+                    },
+                    fontSize: {
+                        "body-lg": ["18px", { lineHeight: "1.6", fontWeight: "400" }],
+                        "label-md": ["14px", { lineHeight: "1.4", letterSpacing: "0.01em", fontWeight: "600" }],
+                        "headline-lg": ["32px", { lineHeight: "1.2", letterSpacing: "-0.01em", fontWeight: "700" }],
+                        "headline-md": ["24px", { lineHeight: "1.3", fontWeight: "600" }],
+                        "label-sm": ["12px", { lineHeight: "1.2", fontWeight: "700" }],
+                        "body-md": ["16px", { lineHeight: "1.6", fontWeight: "400" }],
+                        "display-lg": ["48px", { lineHeight: "1.1", letterSpacing: "-0.02em", fontWeight: "800" }],
+                        "headline-lg-mobile": ["28px", { lineHeight: "1.2", fontWeight: "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style type="text/tailwindcss">
+        @layer utilities {
+            .material-symbols-outlined {
+                font-family: 'Material Symbols Outlined';
+                font-weight: normal;
+                font-style: normal;
+                font-size: 24px;
+                line-height: 1;
+                letter-spacing: normal;
+                text-transform: none;
+                display: inline-block;
+                white-space: nowrap;
+                word-wrap: normal;
+                direction: ltr;
+                -webkit-font-feature-settings: 'liga';
+                -webkit-font-smoothing: antialiased;
+            }
+            .soft-shadow {
+                box-shadow: 0 4px 20px rgba(0, 53, 53, 0.05);
+            }
+            .high-elevation {
+                box-shadow: 0 12px 24px rgba(0, 53, 53, 0.1);
+            }
+            .btn-primary {
+                @apply bg-secondary text-on-secondary rounded-full font-label-md text-label-md px-6 py-3 transition-transform active:scale-95;
+            }
+            .btn-secondary {
+                @apply border border-primary text-primary rounded-[16px] font-label-md text-label-md px-6 py-3 transition-transform active:scale-95 hover:bg-primary hover:text-on-primary;
+            }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased selection:bg-secondary-container selection:text-on-secondary-container min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<nav class="w-full top-0 sticky bg-surface/80 backdrop-blur-md shadow-sm z-50 transition-all duration-300">
+<div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 max-w-container-max mx-auto">
+<a class="font-display-lg text-display-lg font-extrabold text-primary dark:text-primary-fixed-dim hover:opacity-80 transition-opacity" href="../welcome_portal_vibrant_serenity_edition/code.html">
+                LingoFlow
+            </a>
+<div class="hidden md:flex items-center space-x-gutter">
+<a class="text-secondary dark:text-secondary-fixed border-b-2 border-secondary pb-1 font-label-md text-label-md hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200" href="../course_catalog_vibrant_serenity_edition/code.html">Courses</a>
+<a class="text-on-surface-variant dark:text-outline-variant font-label-md text-label-md hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200" href="../welcome_portal_interactive_specials_edition/code.html">Specials</a>
+<a class="text-on-surface-variant dark:text-outline-variant font-label-md text-label-md hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200" href="../welcome_portal_expanded_special_programs/code.html">Programs</a>
+</div>
+<button onclick="window.location.href='../course_registration_vibrant_serenity_edition/code.html'" class="btn-primary hidden md:inline-block active:scale-95 duration-150 ease-in-out">
+                Get Started
+            </button>
+<button class="md:hidden text-primary p-2">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-grow flex flex-col w-full">
+<!-- Hero Section -->
+<header class="w-full bg-surface-container-low pt-16 pb-24 md:pt-24 md:pb-32 px-margin-mobile md:px-margin-desktop relative overflow-hidden">
+<!-- Decorative Element -->
+<div class="absolute top-0 right-0 w-[400px] h-[400px] bg-secondary-fixed-dim rounded-full blur-[100px] opacity-20 transform translate-x-1/2 -translate-y-1/2 pointer-events-none"></div>
+<div class="max-w-container-max mx-auto flex flex-col md:flex-row gap-gutter items-center z-10 relative">
+<div class="w-full md:w-2/3 space-y-6">
+<div class="flex items-center space-x-2">
+<span class="bg-tertiary-container/10 text-tertiary-container px-3 py-1 rounded-full font-label-sm text-label-sm">Business Language</span>
+<span class="bg-secondary-container/10 text-secondary-container px-3 py-1 rounded-full font-label-sm text-label-sm">Advanced Level</span>
+</div>
+<h1 class="font-display-lg text-display-lg text-primary md:w-5/6">Advanced Business Arabic</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant md:w-4/5">Master the nuances of corporate communication, negotiation, and professional correspondence in the Arab business world. Elevate your career with targeted linguistic strategies.</p>
+<div class="pt-4 flex items-center space-x-4">
+<button onclick="window.location.href='../course_registration_vibrant_serenity_edition/code.html'" class="btn-primary flex items-center space-x-2">
+<span>Enroll Now</span>
+<span class="material-symbols-outlined text-[20px]" data-icon="arrow_forward">arrow_forward</span>
+</button>
+<button onclick="window.location.href='../course_catalog_vibrant_serenity_edition/code.html'" class="btn-secondary flex items-center space-x-2">
+<span class="material-symbols-outlined text-[20px]" data-icon="arrow_back">arrow_back</span>
+<span>Back to Catalog</span>
+</button>
+</div>
+</div>
+<div class="w-full md:w-1/3 mt-12 md:mt-0 relative">
+<div class="aspect-[4/3] rounded-[24px] overflow-hidden soft-shadow">
+<img alt="Professionals in a modern meeting room" class="w-full h-full object-cover" data-alt="A bright, modern corporate meeting room featuring professionals engaged in a discussion over documents and a laptop. The lighting is soft and natural, creating a serene yet focused atmosphere. The aesthetic matches a clean, minimal UI with subtle hints of deep teal and warm coral in the background elements. High quality, sharp focus." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBOK7uzOSboHJ4mp7UxdK-Jgh7NJg_DKtUxL4fTYF7g08cIEGPw7AZmpPE04gzUi4Dsu2vlvLYaPC85h2PIQRo4l73g_cq3QpjcZ3LNowtokg_RkE5RlEyC76a-gWkXUKUzeCEGDPCYbZN-kyH7ZyGwdXBh-9IK3p-XxOV3PmzTIWGLXEEFIOpnAhQG0iZh54WcYXdRaCbHN5ple1bBxmHzF3ULPLm_UGIvO3mMaw_1XK57w8kIKCgJbR7WcvTdVRxga6lwnRJulpQ"/>
+</div>
+<!-- Floating Badge -->
+<div class="absolute -bottom-6 -left-6 bg-surface-container-lowest p-4 rounded-[16px] high-elevation flex items-center space-x-3">
+<div class="w-12 h-12 rounded-full bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="workspace_premium" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Certification</p>
+<p class="font-label-md text-label-md text-primary">Accredited</p>
+</div>
+</div>
+</div>
+</div>
+</header>
+<!-- Content Grid Layout -->
+<section class="max-w-container-max mx-auto w-full px-margin-mobile md:px-margin-desktop py-16 grid grid-cols-1 md:grid-cols-12 gap-gutter relative -mt-8">
+<!-- Main Content Area -->
+<div class="col-span-1 md:col-span-8 space-y-12">
+<!-- Overview Card -->
+<article class="bg-surface-container-lowest rounded-[24px] p-8 soft-shadow">
+<h2 class="font-headline-md text-headline-md text-primary mb-6 flex items-center">
+<span class="material-symbols-outlined text-secondary mr-2" data-icon="info">info</span>
+                        Course Overview
+                    </h2>
+<div class="space-y-4 font-body-md text-body-md text-on-surface">
+<p>This comprehensive course is designed for professionals who already possess a solid foundation in Arabic and wish to transition into confident, high-level business communicators. The curriculum bridges the gap between conversational fluency and corporate proficiency.</p>
+<p>You will explore authentic business materials, from formal emails and contracts to market reports and diplomatic communications. Emphasis is placed on cultural nuances that dictate business etiquette in the MENA region, ensuring you navigate meetings and negotiations with tact and authority.</p>
+</div>
+</article>
+<!-- Objectives Bento Grid -->
+<div class="space-y-6">
+<h2 class="font-headline-md text-headline-md text-primary ml-2">What You'll Achieve</h2>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div class="bg-surface-container-lowest rounded-[16px] p-6 soft-shadow border border-surface-container hover:border-primary/20 transition-colors">
+<div class="w-10 h-10 rounded-full bg-secondary-container/10 flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-secondary" data-icon="forum">forum</span>
+</div>
+<h3 class="font-label-md text-label-md text-primary mb-2">Negotiation Skills</h3>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm">Master the vocabulary and tone required to lead negotiations and secure agreements confidently.</p>
+</div>
+<div class="bg-surface-container-lowest rounded-[16px] p-6 soft-shadow border border-surface-container hover:border-primary/20 transition-colors">
+<div class="w-10 h-10 rounded-full bg-tertiary-container/10 flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-tertiary-container" data-icon="edit_document">edit_document</span>
+</div>
+<h3 class="font-label-md text-label-md text-primary mb-2">Formal Correspondence</h3>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm">Draft professional emails, proposals, and official letters following regional corporate standards.</p>
+</div>
+<div class="bg-surface-container-lowest rounded-[16px] p-6 soft-shadow border border-surface-container hover:border-primary/20 transition-colors">
+<div class="w-10 h-10 rounded-full bg-primary-container/10 flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-primary" data-icon="public">public</span>
+</div>
+<h3 class="font-label-md text-label-md text-primary mb-2">Cultural Acumen</h3>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm">Understand the unwritten rules of Arab business culture, hierarchy, and relationship-building.</p>
+</div>
+<div class="bg-surface-container-lowest rounded-[16px] p-6 soft-shadow border border-surface-container hover:border-primary/20 transition-colors">
+<div class="w-10 h-10 rounded-full bg-secondary-container/10 flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-secondary" data-icon="presentation">retention</span>
+</div>
+<h3 class="font-label-md text-label-md text-primary mb-2">Presentations</h3>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm">Deliver compelling pitches and data-driven presentations to Arabic-speaking stakeholders.</p>
+</div>
+</div>
+</div>
+<!-- Curriculum List -->
+<article class="bg-surface-container-lowest rounded-[24px] p-8 soft-shadow">
+<h2 class="font-headline-md text-headline-md text-primary mb-6 flex items-center">
+<span class="material-symbols-outlined text-secondary mr-2" data-icon="menu_book">menu_book</span>
+                        Curriculum Focus
+                    </h2>
+<ul class="space-y-4">
+<li class="flex items-start space-x-4 p-4 hover:bg-surface-container-low rounded-[12px] transition-colors">
+<div class="mt-1 w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
+<span class="font-label-sm text-label-sm text-primary">01</span>
+</div>
+<div>
+<h4 class="font-label-md text-label-md text-primary">Module 1: The Corporate Environment</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Terminology for organizational structures, roles, and daily operations.</p>
+</div>
+</li>
+<li class="h-px bg-surface-container w-full"></li>
+<li class="flex items-start space-x-4 p-4 hover:bg-surface-container-low rounded-[12px] transition-colors">
+<div class="mt-1 w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
+<span class="font-label-sm text-label-sm text-primary">02</span>
+</div>
+<div>
+<h4 class="font-label-md text-label-md text-primary">Module 2: Financial &amp; Market Analysis</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Reading reports, discussing trends, and economic terminology.</p>
+</div>
+</li>
+<li class="h-px bg-surface-container w-full"></li>
+<li class="flex items-start space-x-4 p-4 hover:bg-surface-container-low rounded-[12px] transition-colors">
+<div class="mt-1 w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
+<span class="font-label-sm text-label-sm text-primary">03</span>
+</div>
+<div>
+<h4 class="font-label-md text-label-md text-primary">Module 3: Art of Negotiation</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Phrasing for proposals, counter-offers, and diplomatic disagreement.</p>
+</div>
+</li>
+</ul>
+</article>
+</div>
+<!-- Sidebar -->
+<aside class="col-span-1 md:col-span-4 space-y-6">
+<!-- Sticky Container -->
+<div class="sticky top-32 space-y-6">
+<!-- Pricing & Action Card -->
+<div class="bg-surface-container-lowest rounded-[24px] p-6 high-elevation border-t-4 border-secondary">
+<div class="flex justify-between items-end mb-6">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Tuition</p>
+<div class="font-display-lg text-display-lg text-primary">$850</div>
+</div>
+<div class="bg-surface-container px-2 py-1 rounded text-xs font-bold text-on-surface-variant">USD</div>
+</div>
+<button onclick="window.location.href='../course_registration_vibrant_serenity_edition/code.html'" class="btn-primary w-full flex justify-center items-center py-4 text-lg mb-4">
+                            Enroll Now
+                        </button>
+<p class="font-label-sm text-label-sm text-center text-on-surface-variant mb-6">Includes lifetime access to materials</p>
+<div class="space-y-4 font-body-md text-body-md text-on-surface text-sm">
+<div class="flex items-center space-x-3">
+<span class="material-symbols-outlined text-outline" data-icon="calendar_today">calendar_today</span>
+<span>Starts: October 15th, 2024</span>
+</div>
+<div class="flex items-center space-x-3">
+<span class="material-symbols-outlined text-outline" data-icon="schedule">schedule</span>
+<span>8 Weeks, 4 hrs/week</span>
+</div>
+<div class="flex items-center space-x-3">
+<span class="material-symbols-outlined text-outline" data-icon="language">language</span>
+<span>Taught in Arabic &amp; English</span>
+</div>
+<div class="flex items-center space-x-3">
+<span class="material-symbols-outlined text-outline" data-icon="group">group</span>
+<span>Max 15 students per cohort</span>
+</div>
+</div>
+</div>
+<!-- Instructor Card -->
+<div class="bg-surface-container-lowest rounded-[16px] p-6 soft-shadow">
+<h3 class="font-label-md text-label-md text-primary mb-4 uppercase tracking-wide">Lead Instructor</h3>
+<div class="flex items-center space-x-4 mb-4">
+<img alt="Instructor Portrait" class="w-16 h-16 rounded-full object-cover border-2 border-surface-container" data-alt="A professional headshot of a female business instructor in a sharp blazer, smiling warmly. The background is a soft, blurred modern office setting with cool teal and white tones to match the UI style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxPEhsqAV78Axo6clB7C1oZjpR5Waw1_r19dbgfzWJMl5nF-H4RcFSDrVNFKdqR06AzZ09zcAo6Maaj8abGUJWqFFhFiqR7rKfA4mVO6FjKCbXNt7ipBf6QfsiBwGZdt0UovdLfwGY7xEhjF2vbW_4PAHrsqpwzr0VkLBEwNaLewUfA4Hr2pu_MzbS8-wjVJXnRPModdY-gChLIpy1gczs4TQQ-uRrd9VKc1eEEzxjtHx0R0cxY0CtgdJyuavkBGo_BIU3H67DbTM"/>
+<div>
+<p class="font-headline-md text-[18px] text-primary">Dr. Layla Hassan</p>
+<p class="font-label-sm text-label-sm text-secondary">Former Diplomat &amp; Corporate Consultant</p>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm">With over 15 years of experience negotiating across the GCC, Dr. Hassan brings real-world corporate scenarios into every lesson.</p>
+</div>
+</div>
+</aside>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-12 bg-surface-container-low dark:bg-surface-container-highest mt-auto">
+<div class="flex flex-col md:flex-row justify-between items-center px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto space-y-8 md:space-y-0">
+<div class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed-dim">
+                LingoFlow
+            </div>
+<div class="flex flex-wrap justify-center gap-6">
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-outline-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors opacity-80 hover:opacity-100" href="#">Privacy Policy</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-outline-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors opacity-80 hover:opacity-100" href="#">Terms of Service</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-outline-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors opacity-80 hover:opacity-100" href="#">Cookie Policy</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-outline-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors opacity-80 hover:opacity-100" href="#">Contact Us</a>
+</div>
+<div class="font-label-md text-label-md text-on-surface dark:text-on-surface-variant">
+                © 2024 LingoFlow. All rights reserved.
+            </div>
+</div>
+</footer>
+</body></html>

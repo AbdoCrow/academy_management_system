@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>LingoFlow - Choose your path to fluency</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&amp;family=IBM+Plex+Serif:wght@500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error-container": "#93000a",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-fixed-variant": "#3c475a",
+                        "surface-container-high": "#dce9ff",
+                        "on-background": "#0b1c30",
+                        "background": "#f8f9ff",
+                        "primary-container": "#131b2e",
+                        "inverse-primary": "#bec6e0",
+                        "surface-container-low": "#eff4ff",
+                        "on-secondary-container": "#586377",
+                        "tertiary": "#000000",
+                        "on-tertiary-container": "#cf6721",
+                        "surface-dim": "#cbdbf5",
+                        "on-surface-variant": "#45464d",
+                        "outline": "#76777d",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "secondary-fixed": "#d8e3fb",
+                        "surface-bright": "#f8f9ff",
+                        "inverse-on-surface": "#eaf1ff",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-fixed": "#331200",
+                        "error": "#ba1a1a",
+                        "surface-container-highest": "#d3e4fe",
+                        "outline-variant": "#c6c6cd",
+                        "primary-fixed-dim": "#bec6e0",
+                        "secondary": "#545f73",
+                        "on-primary-container": "#7c839b",
+                        "primary-fixed": "#dae2fd",
+                        "on-tertiary-fixed-variant": "#763300",
+                        "inverse-surface": "#213145",
+                        "tertiary-container": "#331200",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb68e",
+                        "primary": "#000000",
+                        "secondary-container": "#d5e0f8",
+                        "on-surface": "#0b1c30",
+                        "on-secondary-fixed": "#111c2d",
+                        "tertiary-fixed": "#ffdbca",
+                        "surface-tint": "#565e74",
+                        "on-primary-fixed": "#131b2e",
+                        "on-primary": "#ffffff",
+                        "surface": "#f8f9ff",
+                        "surface-container-lowest": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "surface-variant": "#d3e4fe",
+                        "secondary-fixed-dim": "#bcc7de",
+                        "surface-container": "#e5eeff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-mobile": "16px",
+                        "container-max-width": "1200px",
+                        "unit": "4px",
+                        "margin-desktop": "64px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["IBM Plex Serif"],
+                        "headline-md": ["IBM Plex Serif"],
+                        "display": ["IBM Plex Serif"],
+                        "caption": ["IBM Plex Sans"],
+                        "body-md": ["IBM Plex Sans"],
+                        "body-lg": ["IBM Plex Sans"],
+                        "label-md": ["IBM Plex Sans"],
+                        "headline-lg": ["IBM Plex Serif"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "500" }],
+                        "display": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "caption": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col font-body-md">
+<!-- Top Navigation (Suppressed - Linear/Transactional Intent) -->
+<!-- Content Canvas -->
+<main class="flex-grow flex flex-col items-center justify-center px-margin-mobile md:px-margin-desktop py-16 md:py-24">
+<header class="text-center mb-16 md:mb-24 max-w-3xl w-full">
+<h1 class="font-display text-display text-on-surface mb-6">Choose your path to fluency.</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl mx-auto">
+                Begin your journey into the rich heritage of language. Select your primary focus to access tailored courses and philological resources.
+            </p>
+</header>
+<section class="grid grid-cols-1 md:grid-cols-3 gap-gutter max-w-container-max-width w-full">
+<!-- Arabic Card -->
+<a class="group relative flex flex-col bg-surface border border-outline-variant hover:border-on-surface transition-colors duration-300 rounded overflow-hidden shadow-sm hover:shadow-md" href="../welcome_portal_refined_specials_section/code.html">
+<div class="h-48 md:h-64 overflow-hidden relative">
+<img alt="Arabic Language Calligraphy" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out" data-alt="A close-up shot of an ancient Arabic manuscript featuring elegant calligraphy on aged, textured paper. The lighting is warm and directional, casting subtle shadows that highlight the ink's depth and the paper's grain. The mood is academic and historical, fitting a premium language learning platform. Colors are predominantly warm sepia, deep black ink, and touches of gold leaf, maintaining a sophisticated, heritage aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAc4GOFzMYYeKxODAcQwPGBF9vtowr8DGWLTixa4n7zIeWIeXV1LgZ9p7xCU2WTuWUdqZQgHE_8Nz8gl9qQQ91a15yTLi3wh1qBnStK5p0ZqUF3ZwiWPOaIBAKTfc1eGeCn_HP9-F74wZ75c_1doyMYemZrwnSojTNP6z11qJaQUP1kNuAe2wbGkTZQ-SL005GIDxTTNJYnc_JSuHBXqYegEhLnvclhAbue6EJw9jjRUuw7oRpn1N9Ep6zpLfEGPqyfhX-KPKzy9TQ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary-container/80 to-transparent"></div>
+</div>
+<div class="p-8 flex flex-col flex-grow z-10 bg-surface">
+<div class="flex items-center justify-between mb-4">
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface group-hover:text-tertiary-container transition-colors">Arabic</h2>
+<span aria-hidden="true" class="material-symbols-outlined text-outline group-hover:text-tertiary-container transition-colors">arrow_forward</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">
+                        Explore the intricate script and poetic depth of Modern Standard Arabic and classical literature.
+                    </p>
+<div class="mt-auto">
+<span class="inline-flex items-center gap-2 font-label-md text-label-md text-tertiary-container border border-outline-variant px-4 py-2 rounded-DEFAULT group-hover:bg-tertiary-container group-hover:text-on-tertiary transition-colors">
+                            Begin Journey
+                        </span>
+</div>
+</div>
+</a>
+<!-- English Card -->
+<a class="group relative flex flex-col bg-surface border border-outline-variant hover:border-on-surface transition-colors duration-300 rounded overflow-hidden shadow-sm hover:shadow-md" href="../welcome_portal_refined_specials_section/code.html">
+<div class="h-48 md:h-64 overflow-hidden relative">
+<img alt="English Literature Stack" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out" data-alt="A meticulously arranged stack of classic English literature books on a polished wooden desk, accompanied by a fountain pen. The lighting is soft, natural daylight streaming through a nearby window, creating a serene, scholarly atmosphere. The color palette features rich mahogany tones, crisp white pages, and deep navy book bindings. The image conveys academic rigor and classic British literary heritage." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCh5sCt-6dbNpzAy5bvBvb60UlLJN6OYvcmJvAhJC1qEf4kYdJwH1MMMe4-abCcn71nroAPV0RZDm3_LyxbHYT-Ml1k_aKS_fKSDjoxpKWHYWd5QgkQ_SM8smcPfDudPEunHBopJe9nP6tWz2flWU_jvwUfxB3ig-hf5zmSHK485jChA_ALrTE4P4xufyag8K8hIJFC-6vPfs6QOk02RqYH1zcUGpaeLmbHXpjiaOUBRuEq2GMdbD2Qnit_QRbnusQJMKNO12RckoQ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary-container/80 to-transparent"></div>
+</div>
+<div class="p-8 flex flex-col flex-grow z-10 bg-surface">
+<div class="flex items-center justify-between mb-4">
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface group-hover:text-tertiary-container transition-colors">English</h2>
+<span aria-hidden="true" class="material-symbols-outlined text-outline group-hover:text-tertiary-container transition-colors">arrow_forward</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">
+                        Master the nuances of the global lingua franca, from essential syntax to advanced composition.
+                    </p>
+<div class="mt-auto">
+<span class="inline-flex items-center gap-2 font-label-md text-label-md text-tertiary-container border border-outline-variant px-4 py-2 rounded-DEFAULT group-hover:bg-tertiary-container group-hover:text-on-tertiary transition-colors">
+                            Begin Journey
+                        </span>
+</div>
+</div>
+</a>
+<!-- French Card -->
+<a class="group relative flex flex-col bg-surface border border-outline-variant hover:border-on-surface transition-colors duration-300 rounded overflow-hidden shadow-sm hover:shadow-md" href="../welcome_portal_refined_specials_section/code.html">
+<div class="h-48 md:h-64 overflow-hidden relative">
+<img alt="French Cafe Typography" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out" data-alt="A detail shot of a classic Parisian cafe menu board with elegant chalk typography against a dark slate background. The image is crisp and high-contrast, focusing on the sophisticated lettering. Soft, diffuse lighting highlights the textures of the chalk and slate. The aesthetic is chic, European, and intellectual, utilizing a minimalist palette of charcoal, white, and subtle hints of muted gold." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCbZ0wbBUFNqnxpfG8MHjFIsWneCC2xLT5qsd_yIWUO-hiNMct1j4tGYqOiFR_y63U7O9YI5oCco_sqo6Bl7HtrWz_jQsSFDP6MuF31ctfgK5c_wXEz9ujJQVnjxby42Rg4N2qarYBFx4o_W-N-4woJEnH5tqJG5R1oU14Ouhoc6SEQwrszrh_wQ9cc3c-gik8Gh0et-3hRyG1xDt25rekbnR3P85YdBhsextvkYD_RqJIlkg3WNgz-7FchX2OMm0oV84shXkPk2eo"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary-container/80 to-transparent"></div>
+</div>
+<div class="p-8 flex flex-col flex-grow z-10 bg-surface">
+<div class="flex items-center justify-between mb-4">
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface group-hover:text-tertiary-container transition-colors">French</h2>
+<span aria-hidden="true" class="material-symbols-outlined text-outline group-hover:text-tertiary-container transition-colors">arrow_forward</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">
+                        Immerse yourself in the elegance of francophone culture and precise grammatical structures.
+                    </p>
+<div class="mt-auto">
+<span class="inline-flex items-center gap-2 font-label-md text-label-md text-tertiary-container border border-outline-variant px-4 py-2 rounded-DEFAULT group-hover:bg-tertiary-container group-hover:text-on-tertiary transition-colors">
+                            Begin Journey
+                        </span>
+</div>
+</div>
+</a>
+</section>
+<div class="mt-16 text-center">
+<a class="font-label-md text-label-md text-secondary hover:text-on-surface underline transition-colors" href="#">
+                Explore all available languages and resources
+            </a>
+</div>
+</main>
+<!-- Footer (Suppressed - Linear/Transactional Intent) -->
+</body></html>

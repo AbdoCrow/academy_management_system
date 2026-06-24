@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Course Details &amp; Reservation - Global Academy</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&amp;family=Be+Vietnam+Pro:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-high": "#e8e8e8",
+                        "surface-tint": "#2059c0",
+                        "on-tertiary-container": "#fffbff",
+                        "inverse-surface": "#2f3131",
+                        "surface-dim": "#dadada",
+                        "status-attended": "#2D6A4F",
+                        "on-error": "#ffffff",
+                        "on-surface-variant": "#434653",
+                        "secondary-container": "#dcc9fe",
+                        "on-primary-fixed": "#001946",
+                        "inverse-primary": "#b1c5ff",
+                        "tertiary-container": "#ac6200",
+                        "surface-container-lowest": "#ffffff",
+                        "status-noshow": "#D90429",
+                        "on-primary-fixed-variant": "#00419d",
+                        "on-primary-container": "#fefcff",
+                        "on-tertiary": "#ffffff",
+                        "tertiary": "#894d00",
+                        "primary": "#1c56be",
+                        "on-secondary-container": "#615280",
+                        "surface-container": "#eeeeee",
+                        "on-background": "#1a1c1c",
+                        "hub-french-azure": "#0055A4",
+                        "secondary-fixed": "#eaddff",
+                        "on-surface": "#1a1c1c",
+                        "tertiary-fixed-dim": "#ffb875",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed-dim": "#d1bef3",
+                        "error-container": "#ffdad6",
+                        "surface-bright": "#f9f9f9",
+                        "primary-fixed-dim": "#b1c5ff",
+                        "status-upcoming": "#5080E9",
+                        "on-secondary-fixed": "#21133d",
+                        "inverse-on-surface": "#f1f1f1",
+                        "error": "#ba1a1a",
+                        "on-tertiary-fixed": "#2d1600",
+                        "surface-white": "#FFFFFF",
+                        "on-primary": "#ffffff",
+                        "outline": "#737784",
+                        "surface-container-highest": "#e2e2e2",
+                        "on-secondary": "#ffffff",
+                        "secondary": "#665785",
+                        "on-tertiary-fixed-variant": "#6b3b00",
+                        "primary-container": "#3e70d8",
+                        "tertiary-fixed": "#ffdcc0",
+                        "on-secondary-fixed-variant": "#4e3f6c",
+                        "surface-variant": "#e2e2e2",
+                        "background": "#f9f9f9",
+                        "outline-variant": "#c3c6d5",
+                        "primary-fixed": "#dae2ff",
+                        "surface-container-low": "#f3f3f3",
+                        "hub-arabic-gold": "#D4AF37",
+                        "hub-english-crimson": "#C8102E",
+                        "surface": "#f9f9f9"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-margin-sm": "16px",
+                        "section-gap": "48px",
+                        "container-margin-lg": "32px",
+                        "base": "8px",
+                        "card-padding": "20px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "label-caps": ["JetBrains Mono"],
+                        "headline-xl": ["Hanken Grotesk"],
+                        "button-text": ["Hanken Grotesk"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "body-sm": ["Be Vietnam Pro"],
+                        "body-lg": ["Be Vietnam Pro"],
+                        "headline-md": ["Hanken Grotesk"],
+                        "headline-lg-mobile": ["Hanken Grotesk"],
+                        "body-md": ["Be Vietnam Pro"]
+                    },
+                    "fontSize": {
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "headline-xl": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "button-text": ["16px", { "lineHeight": "20px", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+        }
+        .modal-active { display: flex !important; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen flex flex-col font-body-md antialiased pb-[80px] md:pb-0">
+<!-- TopAppBar -->
+<header class="bg-surface/80 dark:bg-inverse-surface/80 text-primary dark:text-primary-fixed-dim docked full-width top-0 sticky backdrop-blur-xl border-b border-outline-variant/10 shadow-sm flex justify-between items-center w-full px-container-margin-sm md:px-container-margin-lg h-16 z-50">
+<div class="flex items-center gap-4">
+<!-- Back Button -->
+<button aria-label="Go back" class="p-2 -ml-2 rounded-full hover:bg-surface-container-high transition-colors">
+<span aria-hidden="true" class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold text-hub-french-azure dark:text-primary-fixed-dim">Global Academy</h1>
+</div>
+<div class="hidden md:flex gap-6 items-center">
+<a class="text-on-surface-variant font-label-caps text-label-caps hover:bg-surface-container-high dark:hover:bg-on-surface-variant/10 transition-colors px-3 py-2 rounded-md" href="#">Hubs</a>
+<a class="text-primary font-bold font-label-caps text-label-caps hover:bg-surface-container-high dark:hover:bg-on-surface-variant/10 transition-colors px-3 py-2 rounded-md opacity-80 duration-150" href="#">Schedule</a>
+<a class="text-on-surface-variant font-label-caps text-label-caps hover:bg-surface-container-high dark:hover:bg-on-surface-variant/10 transition-colors px-3 py-2 rounded-md" href="#">Ledger</a>
+<a class="text-on-surface-variant font-label-caps text-label-caps hover:bg-surface-container-high dark:hover:bg-on-surface-variant/10 transition-colors px-3 py-2 rounded-md" href="#">Profile</a>
+</div>
+<div class="flex items-center gap-4">
+<button aria-label="Notifications" class="hover:bg-surface-container-high transition-colors p-2 rounded-full">
+<span aria-hidden="true" class="material-symbols-outlined">notifications</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden bg-surface-container-high border border-outline-variant/20">
+<img alt="User profile photo" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBEgITqO9TDvlN0dFnsyTFE7tMQeGo7h2fbXUhf1DLB-3zYkdhzqp0OtVnQE2uwdTlPEF9vn7Y9ge9CXGT2s7Pw-xYR-Ayjf8qBFzrc11Ki94LqPxL_t1Y2RaMW-1uq8S7a_vcdO8J5UsLZz4_LA7jz3L4cPEjUamZlFVgfb9zEXEZ-ejq_yxlSEKMyKzfwJbNJuJMRMfZj6m6flyMkze9KDdefWFe6JlzTN1rG2Ee8YdUhl7B6soxZc_T8lAZ48-Zb1ZoZHtcHaEY"/>
+</div>
+</div>
+</header>
+<main class="flex-grow w-full max-w-[1280px] mx-auto px-container-margin-sm md:px-container-margin-lg py-8 md:py-12">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter md:gap-6 relative">
+<!-- Left Column: Course Details -->
+<div class="md:col-span-8 flex flex-col gap-6">
+<!-- Hero Image & Title Area -->
+<div class="relative w-full h-[240px] md:h-[320px] rounded-xl overflow-hidden group">
+<img alt="Advanced Arabic Calligraphy Course." class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A high-quality, professional photograph of an intricate Arabic calligraphy artwork in progress. The scene features a beautifully crafted wooden desk illuminated by soft, natural sunlight streaming through a nearby window. Fine-tipped calligraphy pens and inkwells are neatly arranged alongside premium parchment paper. The mood is academic, focused, and steeped in cultural heritage, fitting perfectly within the high-end, modern corporate aesthetic of the global language academy design system." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBacjBtCUBFbtxWJEa7I6Wa4JFGydDKIjN16yLKN7yoeXBbFL_fguSIjR9EkmePMwEwUSFYAPGacWSIEx11kJyQ0Ul4b7uFZtc4Yl_DhrKVMMJBjCJCMF_4kyGaoZDgNk0Gh58KOa11hBoz64bWVykIHk9tMB1m3CVYYevw0rI_c567MQ520XBgVuuG2Nr56La8Py9zWvHoLgJI3rugulwcLX69GPPdo1i883-zYaJrZRU92kp7ECPp3A-jAFGyJjQNrguG_J4n0Ms"/>
+<div class="absolute top-4 left-4">
+<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-white/90 backdrop-blur-sm border border-hub-arabic-gold/20 text-hub-arabic-gold font-label-caps text-label-caps shadow-sm">
+<span class="w-2 h-2 rounded-full bg-hub-arabic-gold"></span>
+                            Arabic Hub
+                        </span>
+</div>
+<div class="absolute bottom-0 left-0 w-full p-6 bg-gradient-to-t from-inverse-surface/90 to-transparent">
+<h2 class="font-headline-xl text-headline-lg-mobile md:text-headline-xl text-surface-white mb-2">Advanced Classical Arabic Literature</h2>
+<p class="font-body-lg text-body-lg text-surface-white/80">Explore the rich history and complex structures of classical poetry and prose.</p>
+</div>
+</div>
+<!-- Course Specs (Bento style) -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+<div class="bg-surface-white p-4 rounded-xl border border-outline-variant/20 flex flex-col gap-1 shadow-[0_4px_20px_rgba(18,3,46,0.05)]">
+<span class="text-on-surface-variant font-label-caps text-label-caps flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">school</span> Level
+                        </span>
+<span class="font-headline-md text-headline-md text-on-surface">Advanced (C1)</span>
+</div>
+<div class="bg-surface-white p-4 rounded-xl border border-outline-variant/20 flex flex-col gap-1 shadow-[0_4px_20px_rgba(18,3,46,0.05)]">
+<span class="text-on-surface-variant font-label-caps text-label-caps flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">schedule</span> Duration
+                        </span>
+<span class="font-headline-md text-headline-md text-on-surface">12 Weeks</span>
+</div>
+<div class="bg-surface-white p-4 rounded-xl border border-outline-variant/20 flex flex-col gap-1 shadow-[0_4px_20px_rgba(18,3,46,0.05)]">
+<span class="text-on-surface-variant font-label-caps text-label-caps flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">group</span> Capacity
+                        </span>
+<span class="font-headline-md text-headline-md text-on-surface">8 Seats</span>
+</div>
+<div class="bg-surface-white p-4 rounded-xl border border-outline-variant/20 flex flex-col gap-1 shadow-[0_4px_20px_rgba(18,3,46,0.05)]">
+<span class="text-on-surface-variant font-label-caps text-label-caps flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">payments</span> Rate
+                        </span>
+<span class="font-headline-md text-headline-md text-on-surface">$45/hr</span>
+</div>
+</div>
+<!-- Instructor Info -->
+<div class="bg-surface-white p-6 rounded-xl border border-outline-variant/20 shadow-[0_4px_20px_rgba(18,3,46,0.05)] flex items-center gap-4">
+<img alt="Instructor Profile" class="w-16 h-16 rounded-full object-cover border-2 border-surface-container-high" data-alt="A professional headshot of a distinguished male language instructor in his mid-40s. He is wearing a tailored modern suit and glasses, smiling warmly at the camera. The background is a softly blurred, brightly lit contemporary classroom setting with hints of academic elements. The lighting is clean, high-key, and perfectly suited for a premium educational platform's light mode UI." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAnou6pqO9lN5xz0uJjyi5-03TjI5CGxcbmDrjbNB__PK-7WaSB1t-c50Wqi_DIcIkUTTAnFXRt9LU6u_pgoyyDI5lR_zcDKpmRSFckV3OXG13nHylGu43rgyF4a4o5E4uzrw-SWhFU-VJxNFhJ-Z0-qPI9pGv-_GvGwrpFvkxfokQIt3V58S3SY9D1tNMbOUBtaEzRaVG5SR9GIUEdieN4U9dYrA6cGbVI_NeXpPCMLjz6lIRTOCZbPFbZB9IpGWFzbRVUTF_1XKU"/>
+<div class="flex-grow">
+<h3 class="font-headline-md text-headline-md text-on-surface">Dr. Tariq Al-Fayed</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Senior Arabic Lecturer • 15+ Years Experience</p>
+</div>
+<button class="text-primary font-button-text text-button-text hover:underline px-4 py-2">View Profile</button>
+</div>
+<!-- Full Description -->
+<div class="bg-surface-white p-6 rounded-xl border border-outline-variant/20 shadow-[0_4px_20px_rgba(18,3,46,0.05)]">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-4">Course Overview</h3>
+<div class="font-body-md text-body-md text-on-surface-variant space-y-4">
+<p>This intensive course is designed for advanced learners who wish to master the intricacies of classical Arabic literature. We will delve deeply into structural grammar, historical context, and poetic meter.</p>
+<p>Students are expected to actively participate in textual analysis and complete weekly composition assignments. By the end of this module, learners will confidently navigate complex historical texts.</p>
+</div>
+</div>
+</div>
+<!-- Right Column: Sticky Reservation Panel -->
+<div class="md:col-span-4 relative">
+<div class="sticky top-24 bg-surface-white rounded-xl border border-outline-variant/20 p-6 flex flex-col gap-6 shadow-lg relative z-10">
+<div class="border-b border-outline-variant/20 pb-4">
+<p class="text-on-surface-variant font-label-caps text-label-caps mb-1">Total Course Fee</p>
+<h3 class="font-headline-xl text-headline-xl text-on-surface">$540</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Includes all materials and certification.</p>
+</div>
+<div class="flex flex-col gap-3">
+<div class="flex justify-between items-center font-body-md text-body-md text-on-surface">
+<span>Start Date</span>
+<span class="font-medium text-on-surface">Oct 15, 2024</span>
+</div>
+<div class="flex justify-between items-center font-body-md text-body-md text-on-surface">
+<span>Schedule</span>
+<span class="font-medium text-on-surface">Mon &amp; Wed, 18:00</span>
+</div>
+<div class="flex justify-between items-center font-body-md text-body-md text-on-surface">
+<span>Available Seats</span>
+<span class="font-medium text-hub-english-crimson">3 left</span>
+</div>
+</div>
+<!-- Primary Call to Action -->
+<button class="w-full bg-primary hover:bg-primary-container text-on-primary font-button-text text-button-text py-4 px-6 rounded-lg transition-all shadow-md active:scale-[0.98] flex justify-center items-center gap-2" id="reserveBtn">
+                        Reserve Seat
+                        <span aria-hidden="true" class="material-symbols-outlined">arrow_forward</span>
+</button>
+<!-- Status Indicator Example (Currently Hidden/Informational) -->
+<div class="mt-2 p-3 bg-surface-container-low rounded-lg border border-outline-variant/30 hidden" id="pendingStatus">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-tertiary-container mt-0.5">pending_actions</span>
+<div>
+<h4 class="font-label-caps text-label-caps text-tertiary-container">Pending Verification</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Your reservation is locked. Please upload your payment receipt within 24h to confirm.</p>
+<button class="mt-2 text-primary font-label-caps text-label-caps hover:underline">Upload Receipt</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden bg-surface/80 dark:bg-inverse-surface/80 text-primary dark:text-primary-fixed-dim fixed bottom-0 full-width rounded-t-xl backdrop-blur-xl border-t border-outline-variant/10 shadow-lg fixed bottom-0 left-0 w-full z-40 flex justify-around items-center pt-2 pb-safe px-4 h-[80px]">
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-5 py-1 hover:text-primary transition-all">
+<span aria-hidden="true" class="material-symbols-outlined mb-1">language</span>
+<span class="font-label-caps text-label-caps">Hubs</span>
+</button>
+<button class="flex flex-col items-center justify-center bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary rounded-full px-5 py-1 Active: scale-95 duration-200">
+<span aria-hidden="true" class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">calendar_month</span>
+<span class="font-label-caps text-label-caps">Schedule</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-5 py-1 hover:text-primary transition-all">
+<span aria-hidden="true" class="material-symbols-outlined mb-1">account_balance_wallet</span>
+<span class="font-label-caps text-label-caps">Ledger</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-5 py-1 hover:text-primary transition-all">
+<span aria-hidden="true" class="material-symbols-outlined mb-1">person</span>
+<span class="font-label-caps text-label-caps">Profile</span>
+</button>
+</nav>
+<!-- Registration Modal Overlay -->
+<div class="fixed inset-0 z-[100] hidden items-center justify-center p-4" id="authModal">
+<!-- Backdrop -->
+<div class="absolute inset-0 bg-inverse-surface/60 backdrop-blur-sm transition-opacity" id="modalBackdrop"></div>
+<!-- Modal Content -->
+<div aria-modal="true" class="relative bg-surface-white rounded-xl shadow-2xl w-full max-w-md overflow-hidden transform transition-all border border-outline-variant/20" role="dialog">
+<div class="px-6 py-4 border-b border-outline-variant/20 flex justify-between items-center">
+<h3 class="font-headline-md text-headline-md text-on-surface">Secure Your Seat</h3>
+<button aria-label="Close dialog" class="text-on-surface-variant hover:bg-surface-container-high rounded-full p-1 transition-colors" id="closeModalBtn">
+<span aria-hidden="true" class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="p-6">
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-6">Create an account to reserve your spot and manage your upcoming schedule.</p>
+<form class="space-y-4" onsubmit="event.preventDefault(); simulateRegistration();">
+<div class="flex flex-col gap-1 relative group">
+<label class="font-label-caps text-label-caps text-on-surface-variant group-focus-within:text-primary transition-colors" for="phone">Phone Number *</label>
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-outline-variant text-[20px]">phone_iphone</span>
+<input class="w-full pl-10 pr-4 py-3 bg-surface-white border border-outline-variant/50 rounded-lg focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all font-body-md text-body-md" id="phone" placeholder="+1 (555) 000-0000" required="" type="tel"/>
+</div>
+</div>
+<div class="flex flex-col gap-1 relative group">
+<label class="font-label-caps text-label-caps text-on-surface-variant group-focus-within:text-primary transition-colors" for="password">Password *</label>
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-outline-variant text-[20px]">lock</span>
+<input class="w-full pl-10 pr-4 py-3 bg-surface-white border border-outline-variant/50 rounded-lg focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all font-body-md text-body-md" id="password" placeholder="Create a secure password" required="" type="password"/>
+</div>
+</div>
+<div class="flex flex-col gap-1 relative group">
+<label class="font-label-caps text-label-caps text-on-surface-variant group-focus-within:text-primary transition-colors" for="email">Email (Optional)</label>
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-outline-variant text-[20px]">mail</span>
+<input class="w-full pl-10 pr-4 py-3 bg-surface-white border border-outline-variant/50 rounded-lg focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all font-body-md text-body-md" id="email" placeholder="For schedule updates" type="email"/>
+</div>
+</div>
+<div class="pt-4">
+<button class="w-full bg-primary hover:bg-primary-container text-on-primary font-button-text text-button-text py-3 px-6 rounded-lg transition-all shadow-sm" type="submit">
+                            Register &amp; Reserve
+                        </button>
+</div>
+</form>
+</div>
+</div>
+</div>
+<script>
+        // Simple Interaction Logic
+        const reserveBtn = document.getElementById('reserveBtn');
+        const authModal = document.getElementById('authModal');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        const modalBackdrop = document.getElementById('modalBackdrop');
+        const pendingStatus = document.getElementById('pendingStatus');
+
+        function openModal() {
+            authModal.classList.remove('hidden');
+            authModal.classList.add('modal-active');
+            document.body.style.overflow = 'hidden'; // Prevent background scrolling
+        }
+
+        function closeModal() {
+            authModal.classList.add('hidden');
+            authModal.classList.remove('modal-active');
+            document.body.style.overflow = '';
+        }
+
+        reserveBtn.addEventListener('click', openModal);
+        closeModalBtn.addEventListener('click', closeModal);
+        modalBackdrop.addEventListener('click', closeModal);
+
+        function simulateRegistration() {
+            // Close modal
+            closeModal();
+            // Change primary button state
+            reserveBtn.classList.replace('bg-primary', 'bg-surface-container-high');
+            reserveBtn.classList.replace('text-on-primary', 'text-on-surface-variant');
+            reserveBtn.classList.replace('hover:bg-primary-container', 'hover:bg-surface-container-high');
+            reserveBtn.innerHTML = `
+                <span class="material-symbols-outlined" aria-hidden="true">lock</span>
+                Seat Locked
+            `;
+            reserveBtn.disabled = true;
+            
+            // Show pending status
+            pendingStatus.classList.remove('hidden');
+        }
+    </script>
+</body></html>

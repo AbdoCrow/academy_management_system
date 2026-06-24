@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>LingoFlow - Learning Roadmap</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed-dim": "#fbbc00",
+                        "on-primary-fixed-variant": "#104f4f",
+                        "tertiary-container": "#594100",
+                        "on-tertiary-fixed-variant": "#5c4300",
+                        "on-secondary-fixed": "#3d0600",
+                        "on-surface": "#171d1c",
+                        "on-error": "#ffffff",
+                        "tertiary": "#3e2c00",
+                        "surface": "#f5faf8",
+                        "outline-variant": "#bfc8c8",
+                        "primary-container": "#0d4d4d",
+                        "tertiary-fixed": "#ffdfa0",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-container": "#e2a900",
+                        "inverse-surface": "#2c3130",
+                        "surface-container-highest": "#dee4e2",
+                        "on-primary": "#ffffff",
+                        "on-secondary-container": "#640f00",
+                        "primary-fixed-dim": "#98d1d0",
+                        "error": "#ba1a1a",
+                        "background": "#f5faf8",
+                        "secondary-fixed-dim": "#ffb4a3",
+                        "secondary": "#ae3115",
+                        "on-background": "#171d1c",
+                        "surface-tint": "#2e6767",
+                        "surface-variant": "#dee4e2",
+                        "inverse-primary": "#98d1d0",
+                        "on-primary-container": "#85bdbc",
+                        "surface-container-low": "#f0f5f3",
+                        "on-error-container": "#93000a",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed": "#ffdad2",
+                        "surface-bright": "#f5faf8",
+                        "on-tertiary-fixed": "#261a00",
+                        "surface-container": "#eaefed",
+                        "on-primary-fixed": "#002020",
+                        "outline": "#707978",
+                        "on-surface-variant": "#404848",
+                        "error-container": "#ffdad6",
+                        "surface-container-high": "#e4e9e7",
+                        "secondary-container": "#fd6a49",
+                        "primary": "#003535",
+                        "inverse-on-surface": "#edf2f0",
+                        "on-tertiary": "#ffffff",
+                        "primary-fixed": "#b4edec",
+                        "on-secondary-fixed-variant": "#8c1900",
+                        "surface-dim": "#d6dbd9",
+                        "status-attended": "#2D6A4F",
+                        "status-noshow": "#D90429",
+                        "status-upcoming": "#5080E9",
+                        "hub-arabic-gold": "#D4AF37",
+                        "hub-english-crimson": "#C8102E",
+                        "hub-french-azure": "#0055A4",
+                        "surface-white": "#FFFFFF"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "16px",
+                        "container-margin-sm": "16px",
+                        "section-gap": "48px",
+                        "container-margin-lg": "32px",
+                        "card-padding": "20px",
+                        "base": "8px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "button-text": ["Plus Jakarta Sans"],
+                        "body-sm": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "headline-xl": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "label-caps": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "button-text": ["16px", { "lineHeight": "20px", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-xl": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(18, 3, 46, 0.05);
+            box-shadow: 0px 4px 20px rgba(18, 3, 46, 0.05);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md min-h-screen flex selection:bg-primary selection:text-white">
+<!-- SideNavBar -->
+<nav class="hidden md:flex flex-col h-screen w-64 docked left-0 bg-surface-container-low shadow-md py-gutter px-4 sticky top-0 shrink-0">
+<div class="mb-4 flex flex-col items-center text-center mt-4">
+<div class="w-16 h-16 rounded-full bg-primary-container flex items-center justify-center mb-2 shadow-sm overflow-hidden border-2 border-white">
+<img alt="Hana Lin Avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDsr0RjfJMy335yEu1hv1BX7AeE237JVijPudwBGXGzl5SgbGyHkOu7tBDeCVZqO9vnuZgosqY7cjnIeWFE3d8OZaNzz-caflsJyCOC_LtxVhs1G7A06OCPKrNstILgWWIzcZwY_yd5pyHlqZz1buAvwO2iOee8U6_gvjGX6o7qwZ-zCtL_Ct8IKC1mZ_pYPRDdb_aK6CX6vH--dpCKS2gDkPiAxn4Gpx11vqPj-CgbX4ABOL4KinXq8vx6GbnITueDwyL2fotAUt4"/>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-bold">Hana Lin</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Student Portal</p>
+</div>
+<!-- Portal Switcher -->
+<div class="mb-4 px-2">
+  <select class="w-full text-xs bg-surface-container-high dark:bg-neutral-800 border border-outline-variant/30 rounded-lg px-2.5 py-2 focus:outline-none focus:ring-1 focus:ring-primary text-on-surface" onchange="window.location.href=this.value">
+    <option value="../admin_control_center_desktop/code.html">Admin Center</option>
+    <option value="../instructor_dashboard_desktop/code.html">Instructor View</option>
+    <option value="../my_roadmap_desktop/code.html" selected>Student Roadmap</option>
+  </select>
+</div>
+<div class="flex-grow space-y-2">
+<a class="flex items-center gap-base px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg font-label-caps text-label-caps" href="../admin_control_center_desktop/code.html">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                Dashboard (Admin)
+            </a>
+<a class="flex items-center gap-base px-4 py-3 bg-primary-fixed text-on-primary-fixed-variant rounded-lg font-label-caps text-label-caps scale-95 active:scale-100 transition-transform" href="../my_roadmap_desktop/code.html">
+<span class="material-symbols-outlined" data-icon="calendar_month">calendar_month</span>
+                Schedules (Roadmap)
+            </a>
+<a class="flex items-center gap-base px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg font-label-caps text-label-caps" href="../instructor_dashboard_desktop/code.html">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+                Students (Instructor)
+            </a>
+<a class="flex items-center gap-base px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg font-label-caps text-label-caps" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+                Finances
+            </a>
+<a class="flex items-center gap-base px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg font-label-caps text-label-caps" href="#">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+                Resources
+            </a>
+<a class="flex items-center gap-base px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg font-label-caps text-label-caps" href="#">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+                Support
+            </a>
+</div>
+<!-- Footer -->
+<div class="border-t border-outline-variant/20 pt-4">
+<a class="flex items-center gap-base px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg font-label-caps text-label-caps" href="../welcome_portal_vibrant_serenity_edition/code.html">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+                Logout
+            </a>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-1 w-full flex flex-col items-center">
+<div class="w-full max-w-7xl px-container-margin-sm md:px-container-margin-lg py-section-gap grid grid-cols-1 lg:grid-cols-12 gap-6">
+<div class="col-span-1 lg:col-span-12 mb-4">
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Learning Roadmap</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2">Track your progress, manage sessions, and view your hourly balance.</p>
+</div>
+<!-- Left Column -->
+<div class="col-span-1 lg:col-span-4 flex flex-col gap-6">
+<div class="glass-panel rounded-xl p-6 relative overflow-hidden flex flex-col justify-between min-h-[200px]">
+<div class="absolute -right-10 -top-10 w-40 h-40 bg-primary/10 rounded-full blur-2xl pointer-events-none"></div>
+<div class="relative z-10">
+<h3 class="font-label-caps text-label-caps text-on-surface-variant mb-2">Available Balance</h3>
+<div class="flex items-end gap-2">
+<span class="font-headline-xl text-headline-xl text-primary">35.0</span>
+<span class="font-body-md text-body-md text-on-surface-variant pb-1">Hours</span>
+</div>
+</div>
+<div class="relative z-10 mt-6">
+<button class="w-full bg-primary/10 text-primary font-button-text text-button-text py-2 rounded-lg hover:bg-primary/20 transition-colors border border-primary/20">
+                            Top Up Balance
+                        </button>
+</div>
+</div>
+<!-- Attendance -->
+<div class="glass-panel rounded-xl p-6 flex items-center justify-between">
+<div>
+<h3 class="font-label-caps text-label-caps text-on-surface-variant mb-1">Attendance Rate</h3>
+<span class="font-headline-md text-headline-md text-status-attended">92%</span>
+</div>
+<div class="w-16 h-16 rounded-full border-4 border-surface-container-high border-t-status-attended flex items-center justify-center rotate-45">
+<span class="material-symbols-outlined text-status-attended -rotate-45" data-icon="check_circle" data-weight="fill">check_circle</span>
+</div>
+</div>
+</div>
+<!-- Right Column -->
+<div class="col-span-1 lg:col-span-8">
+<div class="glass-panel rounded-xl p-card-padding">
+<div class="flex justify-between items-center mb-6">
+<h2 class="font-headline-md text-headline-md text-on-surface">Session Timeline</h2>
+</div>
+<div class="relative border-l-2 border-surface-container-high ml-4 space-y-8 pb-4">
+<!-- Upcoming Session -->
+<div class="relative pl-8">
+<div class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-status-upcoming ring-4 ring-white"></div>
+<div class="bg-surface-white border border-outline-variant/20 rounded-lg p-4 shadow-sm hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-2">
+<div class="flex items-center gap-2">
+<span class="px-3 py-1 rounded-full bg-status-upcoming/10 text-status-upcoming font-label-caps text-label-caps">Upcoming</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Today, 13:30 (1.5h)</span>
+</div>
+</div>
+<h4 class="font-headline-md text-headline-md text-on-surface mb-1">Conversational Japanese & Kanji</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-4">Practice kanji readings, business greetings, and polite honorifics (Keigo).</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

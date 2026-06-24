@@ -1,0 +1,983 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Desktop Template Launcher</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f4f7fb;
+        --panel: rgba(255, 255, 255, 0.84);
+        --text: #162033;
+        --muted: #5c677d;
+        --border: rgba(22, 32, 51, 0.12);
+        --shadow: 0 24px 80px rgba(15, 23, 42, 0.12);
+        --blue: #1d4ed8;
+        --blue-soft: rgba(29, 78, 216, 0.1);
+        --radius-xl: 28px;
+        --radius-lg: 20px;
+        --radius-md: 16px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        min-height: 100%;
+        overflow: hidden;
+        background:
+          radial-gradient(
+            circle at top left,
+            rgba(29, 78, 216, 0.14),
+            transparent 28%
+          ),
+          radial-gradient(
+            circle at top right,
+            rgba(15, 118, 110, 0.12),
+            transparent 26%
+          ),
+          linear-gradient(180deg, #f8fafc 0%, var(--bg) 100%);
+        color: var(--text);
+        font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+      }
+
+      body {
+        padding: 16px;
+      }
+
+      /* FIXED: Changed from 4 row values to 3 row values so the preview card gets the 1fr treatment */
+      .shell {
+        max-width: 1680px;
+        height: calc(100vh - 32px);
+        margin: 0 auto;
+        display: grid;
+        grid-template-rows: auto auto 1fr;
+        gap: 12px;
+      }
+
+      .hero,
+      .strip,
+      .preview-card {
+        border: 1px solid var(--border);
+        background: var(--panel);
+        box-shadow: var(--shadow);
+        backdrop-filter: blur(18px);
+      }
+
+      /* COMPACT HERO: Reduced padding to give more vertical space to your iframe */
+      .hero {
+        border-radius: var(--radius-xl);
+        padding: 14px 20px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero::after {
+        content: "";
+        position: absolute;
+        inset: auto -120px -120px auto;
+        width: 300px;
+        height: 300px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(29, 78, 216, 0.16) 0%,
+          rgba(29, 78, 216, 0) 68%
+        );
+        pointer-events: none;
+      }
+
+      .hero-content {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+
+      .hero-text-wrap {
+        flex: 1;
+        min-width: 300px;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: rgba(29, 78, 216, 0.08);
+        color: var(--blue);
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        margin-bottom: 6px;
+      }
+
+      h1 {
+        margin: 0 0 6px 0;
+        font-size: clamp(22px, 2.2vw, 32px);
+        line-height: 1.1;
+        letter-spacing: -0.04em;
+      }
+
+      .hero p {
+        margin: 0;
+        max-width: 85ch;
+        color: var(--muted);
+        line-height: 1.5;
+        font-size: 14px;
+      }
+
+      .meta-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        padding: 6px 12px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.82);
+        border: 1px solid var(--border);
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 600;
+      }
+
+      .strip {
+        border-radius: var(--radius-xl);
+        padding: 10px 14px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        overflow: hidden;
+        min-height: 58px;
+      }
+
+      .strip-label {
+        flex: 0 0 auto;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 12px;
+        border-radius: 999px;
+        background: var(--blue-soft);
+        color: var(--blue);
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+
+      .tab-list {
+        flex: 1 1 auto;
+        display: flex;
+        gap: 8px;
+        overflow-x: auto;
+        padding-bottom: 2px;
+        scrollbar-width: thin;
+      }
+
+      .tab-list::-webkit-scrollbar {
+        height: 6px;
+      }
+      .tab-list::-webkit-scrollbar-thumb {
+        background: rgba(22, 32, 51, 0.16);
+        border-radius: 999px;
+      }
+
+      .tab-button {
+        appearance: none;
+        border: 1px solid transparent;
+        background: rgba(255, 255, 255, 0.6);
+        color: var(--muted);
+        border-radius: 999px;
+        padding: 8px 14px;
+        font: inherit;
+        font-size: 13px;
+        font-weight: 700;
+        white-space: nowrap;
+        cursor: pointer;
+        transition:
+          transform 150ms ease,
+          background 150ms ease,
+          color 150ms ease,
+          border-color 150ms ease;
+      }
+
+      .tab-button:hover {
+        transform: translateY(-1px);
+      }
+
+      .tab-button.active {
+        background: var(--blue-soft);
+        color: var(--blue);
+        border-color: rgba(29, 78, 216, 0.18);
+      }
+
+      .quick-actions {
+        flex: 0 0 auto;
+        display: flex;
+        gap: 8px;
+      }
+
+      .action-button,
+      .action-link {
+        appearance: none;
+        border: 0;
+        border-radius: 999px;
+        padding: 8px 14px;
+        font: inherit;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+        text-decoration: none;
+        transition:
+          transform 150ms ease,
+          filter 150ms ease;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        white-space: nowrap;
+      }
+
+      .action-button:hover,
+      .action-link:hover {
+        transform: translateY(-1px);
+      }
+
+      .action-button {
+        background: rgba(255, 255, 255, 0.76);
+        color: var(--text);
+        border: 1px solid var(--border);
+      }
+
+      .action-link {
+        background: var(--blue);
+        color: #fff;
+      }
+
+      /* FIXED: Stretches component to take up full layout depth */
+      .preview-card {
+        border-radius: var(--radius-xl);
+        overflow: hidden;
+        display: grid;
+        grid-template-rows: auto 1fr auto;
+        min-height: 0;
+        height: 100%;
+      }
+
+      .preview-head {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        align-items: center;
+        padding: 14px 20px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .preview-head h2 {
+        margin: 0;
+        font-size: 18px;
+        letter-spacing: -0.02em;
+      }
+
+      .preview-head p {
+        margin: 4px 0 0;
+        color: var(--muted);
+        line-height: 1.4;
+        font-size: 13px;
+      }
+
+      .preview-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        justify-content: flex-end;
+        align-items: center;
+      }
+
+      /* FIXED: Reconfigured frame wrapper to reliably lock absolute elements inside grid structures */
+      .frame-wrap {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+        background: #fff;
+        transition: background-color 0.3s ease;
+      }
+
+      .frame-wrap.app-mode {
+        background: #0f172a;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 16px;
+      }
+
+      /* FIXED: Forces the preview frame to perfectly pin to container bounds */
+      iframe {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+        background: #fff;
+        display: block;
+      }
+
+      .frame-wrap.app-mode iframe {
+        position: relative;
+        width: 375px;
+        height: 100%;
+        max-height: 780px;
+        border: 12px solid #1e293b;
+        border-radius: 36px;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.55);
+        background: #fff;
+        top: auto;
+        left: auto;
+      }
+
+      .empty-state {
+        display: none;
+        position: absolute;
+        inset: 0;
+        padding: 28px;
+        align-content: center;
+        gap: 12px;
+        color: var(--muted);
+        background: linear-gradient(
+          180deg,
+          rgba(248, 250, 252, 0.94),
+          rgba(255, 255, 255, 0.96)
+        );
+        z-index: 10;
+      }
+
+      .empty-state.active {
+        display: grid;
+      }
+
+      .empty-state h3 {
+        margin: 0;
+        color: var(--text);
+        font-size: 24px;
+        letter-spacing: -0.03em;
+      }
+
+      .empty-state p {
+        margin: 0;
+        line-height: 1.6;
+        max-width: 60ch;
+      }
+
+      .preview-footer {
+        padding: 12px 20px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        align-items: center;
+        flex-wrap: wrap;
+        background: rgba(255, 255, 255, 0.84);
+      }
+
+      .preview-footer .path {
+        color: var(--muted);
+        font-family: "JetBrains Mono", Consolas, monospace;
+        font-size: 11px;
+        line-height: 1.45;
+        word-break: break-word;
+      }
+
+      .preview-footer .details {
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.4;
+        max-width: 78ch;
+      }
+
+      @media (max-width: 980px) {
+        body {
+          overflow: auto;
+        }
+        .shell {
+          height: auto;
+        }
+        .preview-card {
+          min-height: 75vh;
+        }
+        .strip {
+          align-items: flex-start;
+          flex-wrap: wrap;
+        }
+        .quick-actions {
+          width: 100%;
+          justify-content: flex-start;
+        }
+      }
+
+      @media (max-width: 720px) {
+        body {
+          padding: 12px;
+        }
+        .hero,
+        .strip,
+        .preview-card {
+          border-radius: 20px;
+        }
+        .preview-head {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+        .preview-meta {
+          justify-content: flex-start;
+          width: 100%;
+          margin-top: 8px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <section class="hero">
+        <div class="hero-content">
+          <div class="hero-text-wrap">
+              <span class="eyebrow" id="workspace-eyebrow">Desktop workspace</span>
+              <h1 id="hero-title">Desktop templates, one tab at a time.</h1>
+              <p id="hero-desc">
+                The desktop set is now organized as separate tabs so you can move
+                between templates without scrolling through cards. Pick a
+                template, use the previous and next buttons for a continuous flow,
+                and open the underlying file whenever you want the standalone
+                source.
+              </p>
+          </div>
+          <div class="meta-row">
+            <span class="pill" id="templates-count-pill">34 desktop templates</span>
+            <span class="pill">Sticky tab strip</span>
+            <span class="pill">No long grid scroll</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="strip" aria-label="Template tabs">
+        <div style="display:flex;gap:12px;align-items:center;flex:0 0 auto;">
+          <div class="strip-label">Workspace</div>
+          <div style="display:flex;gap:8px;">
+            <button type="button" class="tab-button active" id="set-desktop">Desktop</button>
+            <button type="button" class="tab-button" id="set-app">App</button>
+          </div>
+        </div>
+        <div class="tab-list" id="tab-list"></div>
+        <div class="quick-actions">
+          <button class="action-button" type="button" id="prev-button">
+            Previous
+          </button>
+          <button class="action-button" type="button" id="next-button">
+            Next
+          </button>
+        </div>
+      </section>
+
+      <section class="preview-card">
+        <div class="preview-head">
+          <div>
+              <h2 id="template-title">Select a template</h2>
+              <p id="template-summary">Use the tab strip above to load one template at a time.</p>
+          </div>
+          <div class="preview-meta">
+            <span class="pill" id="template-group">Desktop</span>
+            <a
+              class="action-link"
+              id="open-file-link"
+              href="#"
+              target="_blank"
+              rel="noreferrer"
+              >Open file</a
+            >
+          </div>
+        </div>
+
+        <div class="frame-wrap">
+          <iframe
+            id="template-frame"
+            title="Desktop template preview"
+            src="about:blank"
+          ></iframe>
+          <div class="empty-state active" id="empty-state">
+            <h3>Desktop preview ready</h3>
+            <p>
+              Select a template tab to load the UI here. The preview uses the
+              actual code.html file, so each template stays connected to its
+              source.
+            </p>
+          </div>
+        </div>
+
+        <div class="preview-footer">
+          <div class="details" id="template-details">
+            The template source path will appear here after selection.
+          </div>
+          <div class="path" id="template-path">desktop/...</div>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      const templatesDesktop = [
+        // TEMPLATE 1
+        {
+          name: "Admin Control Center",
+          group: "TEMPLATE 1",
+          path: "desktop/TEMPLATE 1/admin_control_center_desktop/code.html",
+          summary:
+            "Operational dashboard with admin metrics, navigation, and staff controls.",
+        },
+        {
+          name: "Discovery Hub",
+          group: "TEMPLATE 1",
+          path: "desktop/TEMPLATE 1/discovery_hub_desktop/code.html",
+          summary:
+            "Discovery landing page for language programs and academy highlights.",
+        },
+        {
+          name: "Instructor Dashboard",
+          group: "TEMPLATE 1",
+          path: "desktop/TEMPLATE 1/instructor_dashboard_desktop/code.html",
+          summary:
+            "Instructor workspace for class oversight, schedules, and teaching actions.",
+        },
+        {
+          name: "My Roadmap",
+          group: "TEMPLATE 1",
+          path: "desktop/TEMPLATE 1/my_roadmap_desktop/code.html",
+          summary:
+            "Progress roadmap and learning trajectory for the desktop experience.",
+        },
+        // TEMPLATE 2
+        {
+          name: "Admin Control Center",
+          group: "TEMPLATE 2",
+          path: "desktop/TEMPLATE 2/admin_control_center_desktop/code.html",
+          summary:
+            "Operational dashboard with admin metrics, navigation, and staff controls.",
+        },
+        {
+          name: "Course Catalog Search Discovery",
+          group: "TEMPLATE 2",
+          path: "desktop/TEMPLATE 2/course_catalog_search_discovery/code.html",
+          summary:
+            "Search-led catalog page for finding courses quickly from desktop.",
+        },
+        {
+          name: "Instructor Dashboard",
+          group: "TEMPLATE 2",
+          path: "desktop/TEMPLATE 2/instructor_dashboard_desktop/code.html",
+          summary:
+            "Instructor workspace for class oversight, schedules, and teaching actions.",
+        },
+        {
+          name: "LingoFlow Home",
+          group: "TEMPLATE 2",
+          path: "desktop/TEMPLATE 2/lingoflow_home_desktop_with_language_exchange/code.html",
+          summary:
+            "Home screen with language exchange positioning and desktop navigation.",
+        },
+        {
+          name: "Welcome Language Selection",
+          group: "TEMPLATE 2",
+          path: "desktop/TEMPLATE 2/lingoflow_welcome_language_selection/code.html",
+          summary: "Welcome flow for choosing a language path at first launch.",
+        },
+        {
+          name: "My Roadmap",
+          group: "TEMPLATE 2",
+          path: "desktop/TEMPLATE 2/my_roadmap_desktop/code.html",
+          summary:
+            "Progress roadmap and learning trajectory for the desktop experience.",
+        },
+        // TEMPLATE 3
+        {
+          name: "Admin Control Center",
+          group: "TEMPLATE 3",
+          path: "desktop/TEMPLATE 3/admin_control_center_desktop/code.html",
+          summary:
+            "Operational dashboard with admin metrics, navigation, and staff controls.",
+        },
+        {
+          name: "Course Catalog Vibrant Serenity",
+          group: "TEMPLATE 3",
+          path: "desktop/TEMPLATE 3/course_catalog_vibrant_serenity_edition/code.html",
+          summary:
+            "Refined course browsing view with a calm but expressive visual language.",
+        },
+        {
+          name: "Course Detail Vibrant Serenity",
+          group: "TEMPLATE 3",
+          path: "desktop/TEMPLATE 3/course_detail_vibrant_serenity_edition/code.html",
+          summary:
+            "Course detail layout for the vibrant serenity desktop variation.",
+        },
+        {
+          name: "Course Registration Vibrant Serenity",
+          group: "TEMPLATE 3",
+          path: "desktop/TEMPLATE 3/course_registration_vibrant_serenity_edition/code.html",
+          summary: "Registration flow for the desktop vibrant serenity set.",
+        },
+        {
+          name: "Instructor Dashboard",
+          group: "TEMPLATE 3",
+          path: "desktop/TEMPLATE 3/instructor_dashboard_desktop/code.html",
+          summary:
+            "Instructor workspace for class oversight, schedules, and teaching actions.",
+        },
+        {
+          name: "My Roadmap",
+          group: "TEMPLATE 3",
+          path: "desktop/TEMPLATE 3/my_roadmap_desktop/code.html",
+          summary:
+            "Progress roadmap and learning trajectory for the desktop experience.",
+        },
+        {
+          name: "Welcome Portal Expanded Specials",
+          group: "TEMPLATE 3",
+          path: "desktop/TEMPLATE 3/welcome_portal_expanded_special_programs/code.html",
+          summary: "Expanded portal highlighting special program entry points.",
+        },
+        {
+          name: "Welcome Portal Interactive Specials",
+          group: "TEMPLATE 3",
+          path: "desktop/TEMPLATE 3/welcome_portal_interactive_specials_edition/code.html",
+          summary: "Interactive welcome portal for special program discovery.",
+        },
+        {
+          name: "Welcome Portal Vibrant Serenity",
+          group: "TEMPLATE 3",
+          path: "desktop/TEMPLATE 3/welcome_portal_vibrant_serenity_edition/code.html",
+          summary: "Welcome experience with a vibrant serenity desktop style.",
+        },
+        // TEMPLATE 4
+        {
+          name: "Admin Control Center",
+          group: "TEMPLATE 4",
+          path: "desktop/TEMPLATE 4/admin_control_center_desktop/code.html",
+          summary:
+            "Operational dashboard with admin metrics, navigation, and staff controls.",
+        },
+        {
+          name: "Course Catalog Authentic Discovery",
+          group: "TEMPLATE 4",
+          path: "desktop/TEMPLATE 4/course_catalog_authentic_discovery/code.html",
+          summary: "Authentic discovery catalog variant for course browsing.",
+        },
+        {
+          name: "Course Detail Authentic Authoritative",
+          group: "TEMPLATE 4",
+          path: "desktop/TEMPLATE 4/course_detail_authentic_authoritative/code.html",
+          summary:
+            "Authoritative detail layout with strong hierarchy and trust cues.",
+        },
+        {
+          name: "Course Registration Authentic Flow",
+          group: "TEMPLATE 4",
+          path: "desktop/TEMPLATE 4/course_registration_authentic_flow/code.html",
+          summary: "Desktop registration flow for the authentic edition.",
+        },
+        {
+          name: "Instructor Dashboard",
+          group: "TEMPLATE 4",
+          path: "desktop/TEMPLATE 4/instructor_dashboard_desktop/code.html",
+          summary:
+            "Instructor workspace for class oversight, schedules, and teaching actions.",
+        },
+        {
+          name: "My Roadmap",
+          group: "TEMPLATE 4",
+          path: "desktop/TEMPLATE 4/my_roadmap_desktop/code.html",
+          summary:
+            "Progress roadmap and learning trajectory for the desktop experience.",
+        },
+        {
+          name: "Welcome Language Selection Authentic",
+          group: "TEMPLATE 4",
+          path: "desktop/TEMPLATE 4/welcome_language_selection_authentic_edition/code.html",
+          summary: "Language chooser for the authentic desktop experience.",
+        },
+        {
+          name: "Welcome Portal Refined Specials",
+          group: "TEMPLATE 4",
+          path: "desktop/TEMPLATE 4/welcome_portal_refined_specials_section/code.html",
+          summary: "Refined specials section for the portal landing page.",
+        },
+        // TEMPLATE 5
+        {
+          name: "Admin Control Center",
+          group: "TEMPLATE 5",
+          path: "desktop/TEMPLATE 5/admin_control_center_desktop/code.html",
+          summary:
+            "Operational dashboard with admin metrics, navigation, and staff controls.",
+        },
+        {
+          name: "Course Catalog Colorful Discovery",
+          group: "TEMPLATE 5",
+          path: "desktop/TEMPLATE 5/course_catalog_colorful_discovery/code.html",
+          summary:
+            "Color-rich course catalog with a discovery-first composition.",
+        },
+        {
+          name: "Course Detail Engaging Colorful",
+          group: "TEMPLATE 5",
+          path: "desktop/TEMPLATE 5/course_detail_engaging_colorful/code.html",
+          summary: "Engaging detail page tuned for a vivid visual style.",
+        },
+        {
+          name: "Course Registration Vibrant Flow",
+          group: "TEMPLATE 5",
+          path: "desktop/TEMPLATE 5/course_registration_vibrant_flow/code.html",
+          summary: "High-energy registration flow with stronger visual rhythm.",
+        },
+        {
+          name: "Instructor Dashboard",
+          group: "TEMPLATE 5",
+          path: "desktop/TEMPLATE 5/instructor_dashboard_desktop/code.html",
+          summary:
+            "Instructor workspace for class oversight, schedules, and teaching actions.",
+        },
+        {
+          name: "LingoFlow Welcome Vibrant",
+          group: "TEMPLATE 5",
+          path: "desktop/TEMPLATE 5/lingoflow_welcome_vibrant_edition/code.html",
+          summary: "Vibrant welcome page for the LingoFlow desktop variation.",
+        },
+        {
+          name: "My Roadmap",
+          group: "TEMPLATE 5",
+          path: "desktop/TEMPLATE 5/my_roadmap_desktop/code.html",
+          summary:
+            "Progress roadmap and learning trajectory for the desktop experience.",
+        },
+      ];
+
+      const templatesApp = [
+        // TEMPLATE 1
+        {
+          name: "Admin Control Center (Mobile)",
+          group: "TEMPLATE 1",
+          path: "app/TEMPLATE 1/admin_control_center/code.html",
+          summary: "Mobile admin performance indicators and academy metrics.",
+        },
+        {
+          name: "Course Reservation (Mobile)",
+          group: "TEMPLATE 1",
+          path: "app/TEMPLATE 1/course_reservation/code.html",
+          summary: "Mobile booking and registration flow for student courses.",
+        },
+        {
+          name: "Discovery Hub (Mobile)",
+          group: "TEMPLATE 1",
+          path: "app/TEMPLATE 1/discovery_hub/code.html",
+          summary: "Mobile landing discovery page for new students.",
+        },
+        {
+          name: "Global Academy Learning Platform",
+          group: "TEMPLATE 1",
+          path: "app/TEMPLATE 1/global_academy_learning_platform/code.html",
+          summary: "Mobile-first learning hub for courses and discovery.",
+        },
+        {
+          name: "Instructor Dashboard (Mobile)",
+          group: "TEMPLATE 1",
+          path: "app/TEMPLATE 1/instructor_dashboard/code.html",
+          summary: "Instructor mobile workspace for classes and quick actions.",
+        },
+        {
+          name: "Lumina Global Academy (Design)",
+          group: "TEMPLATE 1",
+          path: "app/TEMPLATE 1/lumina_global_academy/DESIGN.md",
+          summary: "Design system and reference for Lumina Global Academy.",
+        },
+        {
+          name: "My Roadmap (Mobile)",
+          group: "TEMPLATE 1",
+          path: "app/TEMPLATE 1/my_roadmap/code.html",
+          summary: "Learner roadmap and progress view optimized for app.",
+        },
+        // TEMPLATE 2
+        {
+          name: "Admin Control Center (Mobile)",
+          group: "TEMPLATE 2",
+          path: "app/TEMPLATE 2/admin_control_center/code.html",
+          summary: "Mobile admin performance indicators and academy metrics.",
+        },
+        {
+          name: "Course Catalog Mobile",
+          group: "TEMPLATE 2",
+          path: "app/TEMPLATE 2/course_catalog_mobile/code.html",
+          summary: "Compact course catalog optimized for small screens.",
+        },
+        {
+          name: "Course Catalog Discovery (Mobile)",
+          group: "TEMPLATE 2",
+          path: "app/TEMPLATE 2/course_catalog_mobile_discovery/code.html",
+          summary: "Discovery-first mobile catalog with focused CTAs.",
+        },
+        {
+          name: "Instructor Dashboard (Mobile)",
+          group: "TEMPLATE 2",
+          path: "app/TEMPLATE 2/instructor_dashboard/code.html",
+          summary: "Instructor mobile workspace for classes and quick actions.",
+        },
+        {
+          name: "LingoFlow Home (Mobile)",
+          group: "TEMPLATE 2",
+          path: "app/TEMPLATE 2/lingoflow_home_mobile/code.html",
+          summary: "Home experience for mobile users with language highlights.",
+        },
+        {
+          name: "LingoFlow Home Mobile (Exchange)",
+          group: "TEMPLATE 2",
+          path: "app/TEMPLATE 2/lingoflow_home_mobile_with_exchange_advantage/code.html",
+          summary: "Mobile home screen highlighting exchange advantage features.",
+        },
+        {
+          name: "My Roadmap (Mobile)",
+          group: "TEMPLATE 2",
+          path: "app/TEMPLATE 2/my_roadmap/code.html",
+          summary: "Learner roadmap and progress view optimized for app.",
+        },
+        {
+          name: "Register for Course (Mobile)",
+          group: "TEMPLATE 2",
+          path: "app/TEMPLATE 2/register_for_course_mobile/code.html",
+          summary: "Compact registration flow for mobile screens.",
+        },
+        {
+          name: "Student Profile (Mobile)",
+          group: "TEMPLATE 2",
+          path: "app/TEMPLATE 2/student_profile_mobile/code.html",
+          summary: "Learner profile and settings tailored for mobile.",
+        },
+      ];
+
+      const state = { index: 0, set: "desktop" };
+
+      const tabList = document.getElementById("tab-list");
+      const frame = document.getElementById("template-frame");
+      const emptyState = document.getElementById("empty-state");
+      const titleEl = document.getElementById("template-title");
+      const summaryEl = document.getElementById("template-summary");
+      const groupEl = document.getElementById("template-group");
+      const pathEl = document.getElementById("template-path");
+      const detailsEl = document.getElementById("template-details");
+      const openFileLink = document.getElementById("open-file-link");
+      const prevButton = document.getElementById("prev-button");
+      const nextButton = document.getElementById("next-button");
+      const setDesktopBtn = document.getElementById("set-desktop");
+      const setAppBtn = document.getElementById("set-app");
+      const workspaceEyebrow = document.getElementById("workspace-eyebrow");
+      const heroTitle = document.getElementById("hero-title");
+      const heroDesc = document.getElementById("hero-desc");
+
+      function encodeRelativePath(path) {
+        return encodeURI(path).replace(/#/g, "%23");
+      }
+
+      function getActiveList() {
+        return state.set === "desktop" ? templatesDesktop : templatesApp;
+      }
+
+      function renderTabs() {
+        const list = getActiveList();
+        tabList.innerHTML = list
+          .map((template, index) => {
+            const active = index === state.index ? "active" : "";
+            return `<button type="button" class="tab-button ${active}" data-index="${index}">${template.group}: ${template.name}</button>`;
+          })
+          .join("");
+
+        tabList.querySelectorAll(".tab-button").forEach((button) => {
+          button.addEventListener("click", () =>
+            selectTemplate(Number(button.dataset.index)),
+          );
+        });
+      }
+
+      function selectTemplate(index) {
+        const list = getActiveList();
+        state.index = ((index % list.length) + list.length) % list.length;
+        const template = list[state.index];
+
+        renderTabs();
+        titleEl.textContent = template.name;
+        summaryEl.textContent = template.summary;
+        groupEl.textContent = `${template.group} ${state.set === "desktop" ? "Desktop" : "App"}`;
+        pathEl.textContent = template.path;
+        detailsEl.textContent = `This ${state.set} template is wired to the hub as a live preview. Use Previous and Next to move across the ${state.set} set without leaving the page.`;
+        openFileLink.href = encodeRelativePath(template.path);
+        emptyState.classList.remove("active");
+
+        const frameWrap = document.querySelector(".frame-wrap");
+        if (state.set === "app") {
+          frameWrap.classList.add("app-mode");
+        } else {
+          frameWrap.classList.remove("app-mode");
+        }
+
+        // If the item is a markdown/design file, show the file in a new tab instead of iframe
+        if (template.path.toLowerCase().endsWith(".md")) {
+          frame.src = "about:blank";
+          emptyState.querySelector("h3").textContent = `${template.name} (open design file)`;
+          emptyState.querySelector("p").textContent = `This is a reference file. Click Open file to view it in a separate tab.`;
+          emptyState.classList.add("active");
+        } else {
+          frame.src = encodeRelativePath(template.path);
+          emptyState.classList.remove("active");
+        }
+      }
+
+      prevButton.addEventListener("click", () =>
+        selectTemplate(state.index - 1),
+      );
+      nextButton.addEventListener("click", () =>
+        selectTemplate(state.index + 1),
+      );
+
+      function setWorkspace(which) {
+        if (which === state.set) return;
+        state.set = which;
+        state.index = 0;
+        // toggle active class on set buttons
+        setDesktopBtn.classList.toggle("active", which === "desktop");
+        setAppBtn.classList.toggle("active", which === "app");
+        workspaceEyebrow.textContent = which === "desktop" ? "Desktop workspace" : "App workspace";
+        heroTitle.textContent = which === "desktop" ? "Desktop templates, one tab at a time." : "App templates, one tab at a time.";
+        heroDesc.textContent = which === "desktop"
+          ? "The desktop set is now organized as separate tabs so you can move between templates without scrolling through cards. Pick a template, use the previous and next buttons for a continuous flow, and open the underlying file whenever you want the standalone source."
+          : "The app templates are available here as individual tabs. Use the preview to inspect mobile flows and open the source file when you want to edit or review the implementation.";
+        document.getElementById("templates-count-pill").textContent = which === "desktop" ? "34 desktop templates" : "16 app templates";
+        renderTabs();
+        selectTemplate(0);
+      }
+
+      setDesktopBtn.addEventListener("click", () => setWorkspace("desktop"));
+      setAppBtn.addEventListener("click", () => setWorkspace("app"));
+
+      // initialize
+      renderTabs();
+      selectTemplate(0);
+    </script>
+  </body>
+</html>

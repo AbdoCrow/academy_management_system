@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>LingoFlow - Course Catalog</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline-variant": "#c6c6cd",
+                        "surface-container-high": "#dce9ff",
+                        "on-secondary": "#ffffff",
+                        "primary-fixed": "#dae2fd",
+                        "tertiary-container": "#001a42",
+                        "on-surface-variant": "#45464d",
+                        "on-surface": "#0b1c30",
+                        "on-primary-fixed": "#131b2e",
+                        "surface-bright": "#f8f9ff",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed": "#6bff8f",
+                        "on-tertiary-fixed": "#001a42",
+                        "on-primary-container": "#7c839b",
+                        "outline": "#76777d",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "primary-container": "#131b2e",
+                        "error": "#ba1a1a",
+                        "surface-tint": "#565e74",
+                        "tertiary-fixed": "#d8e2ff",
+                        "surface": "#f8f9ff",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed-dim": "#bec6e0",
+                        "tertiary-fixed-dim": "#adc6ff",
+                        "on-secondary-fixed-variant": "#005321",
+                        "surface-container-highest": "#d3e4fe",
+                        "on-error": "#ffffff",
+                        "on-tertiary-container": "#3980f4",
+                        "on-background": "#0b1c30",
+                        "inverse-surface": "#213145",
+                        "secondary-container": "#6bff8f",
+                        "inverse-primary": "#bec6e0",
+                        "surface-container": "#e5eeff",
+                        "tertiary": "#000000",
+                        "error-container": "#ffdad6",
+                        "background": "#f8f9ff",
+                        "surface-container-low": "#eff4ff",
+                        "on-secondary-fixed": "#002109",
+                        "surface-variant": "#d3e4fe",
+                        "secondary": "#006e2f",
+                        "on-tertiary": "#ffffff",
+                        "inverse-on-surface": "#eaf1ff",
+                        "surface-dim": "#cbdbf5",
+                        "primary": "#000000",
+                        "on-tertiary-fixed-variant": "#004395",
+                        "secondary-fixed-dim": "#4ae176",
+                        "on-secondary-container": "#007432",
+                        "on-primary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-desktop": "48px",
+                        "stack-lg": "48px",
+                        "margin-mobile": "16px",
+                        "gutter": "24px",
+                        "base": "8px",
+                        "container-max": "1280px",
+                        "stack-sm": "12px",
+                        "stack-md": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["IBM Plex Sans"],
+                        "body-md": ["IBM Plex Sans"],
+                        "body-lg": ["IBM Plex Sans"],
+                        "label-caps": ["IBM Plex Sans"],
+                        "headline-md": ["IBM Plex Sans"],
+                        "headline-lg-mobile": ["IBM Plex Sans"],
+                        "code-mono": ["JetBrains Mono"],
+                        "body-sm": ["IBM Plex Sans"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["26px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "code-mono": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex flex-col pb-[88px] pt-16">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-surface-dim font-headline-md text-headline-md-mobile docked full-width top-0 bg-surface-container-low dark:bg-surface-container-lowest flat no shadows flex justify-between items-center px-margin-mobile h-16 w-full fixed top-0 z-50">
+<button aria-label="Language" class="text-primary dark:text-primary-fixed hover:bg-surface-variant/50 transition-colors active:scale-95 duration-100 flex items-center justify-center p-2 rounded-full">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">language</span>
+</button>
+<h1 class="font-headline-md text-headline-md-mobile font-bold text-on-surface dark:text-on-surface">LingoFlow</h1>
+<button aria-label="Translate" class="text-primary dark:text-primary-fixed hover:bg-surface-variant/50 transition-colors active:scale-95 duration-100 flex items-center justify-center p-2 rounded-full">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">translate</span>
+</button>
+</header>
+<main class="flex-1 w-full max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-stack-md flex flex-col gap-stack-md">
+<!-- Trust Banner -->
+<section class="bg-primary-container text-on-primary-container rounded-xl p-4 flex flex-col items-center text-center gap-stack-sm relative overflow-hidden shadow-[0px_4px_12px_rgba(15,23,42,0.05)] border border-outline-variant/20">
+<div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(circle at right top, var(--tw-colors-tertiary-fixed), transparent 50%);"></div>
+<div class="z-10 flex flex-col items-center gap-2">
+<span class="material-symbols-outlined text-[32px] text-tertiary-fixed">verified</span>
+<h2 class="font-headline-md text-headline-md-mobile text-on-primary-fixed">Certified Expert Teachers</h2>
+<p class="font-body-sm text-on-primary-fixed-variant max-w-[280px]">Ensure you are in the right class. Take our quick assessment.</p>
+</div>
+<button class="z-10 mt-2 bg-on-primary-fixed text-surface-bright font-label-caps text-label-caps px-6 py-3 rounded-lg hover:bg-on-primary-fixed-variant transition-colors active:scale-95">Language Level Test</button>
+</section>
+<!-- Filters -->
+<section class="flex flex-col gap-stack-sm">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-md text-headline-md-mobile text-on-surface">Browse Courses</h2>
+</div>
+<!-- Level Filters -->
+<div class="flex gap-2 overflow-x-auto no-scrollbar pb-2 snap-x">
+<button class="shrink-0 snap-start bg-secondary-container text-on-secondary-container font-label-caps text-label-caps px-4 py-2 rounded-full border border-secondary-container hover:opacity-80 transition-opacity">A1</button>
+<button class="shrink-0 snap-start bg-surface text-on-surface-variant font-label-caps text-label-caps px-4 py-2 rounded-full border border-outline-variant hover:bg-surface-variant transition-colors">A2</button>
+<button class="shrink-0 snap-start bg-surface text-on-surface-variant font-label-caps text-label-caps px-4 py-2 rounded-full border border-outline-variant hover:bg-surface-variant transition-colors">B1</button>
+<button class="shrink-0 snap-start bg-surface text-on-surface-variant font-label-caps text-label-caps px-4 py-2 rounded-full border border-outline-variant hover:bg-surface-variant transition-colors">B2</button>
+<button class="shrink-0 snap-start bg-surface text-on-surface-variant font-label-caps text-label-caps px-4 py-2 rounded-full border border-outline-variant hover:bg-surface-variant transition-colors">C1</button>
+<button class="shrink-0 snap-start bg-surface text-on-surface-variant font-label-caps text-label-caps px-4 py-2 rounded-full border border-outline-variant hover:bg-surface-variant transition-colors">C2</button>
+</div>
+<!-- Type Filters -->
+<div class="flex gap-2 overflow-x-auto no-scrollbar pb-2 snap-x">
+<button class="shrink-0 snap-start bg-surface-container-high text-on-surface font-label-caps text-label-caps px-4 py-2 rounded-full border border-surface-container-high hover:opacity-80 transition-opacity">Grammar</button>
+<button class="shrink-0 snap-start bg-surface text-on-surface-variant font-label-caps text-label-caps px-4 py-2 rounded-full border border-outline-variant hover:bg-surface-variant transition-colors">Vocabulary</button>
+<button class="shrink-0 snap-start bg-surface text-on-surface-variant font-label-caps text-label-caps px-4 py-2 rounded-full border border-outline-variant hover:bg-surface-variant transition-colors">Speaking</button>
+<button class="shrink-0 snap-start bg-surface text-on-surface-variant font-label-caps text-label-caps px-4 py-2 rounded-full border border-outline-variant hover:bg-surface-variant transition-colors">Business</button>
+</div>
+</section>
+<!-- Course List -->
+<section class="flex flex-col gap-4">
+<!-- Course Card 1 -->
+<article class="bg-surface-container-lowest rounded-xl border border-outline-variant/30 overflow-hidden shadow-[0px_4px_12px_rgba(15,23,42,0.05)] hover:shadow-[0px_8px_24px_rgba(15,23,42,0.08)] transition-shadow duration-200 flex flex-col group relative">
+<div class="h-32 w-full bg-surface-variant relative overflow-hidden">
+<img alt="Student practicing Arabic writing in a modern, well-lit classroom." class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A close-up shot of a student's hands meticulously writing beautiful Arabic calligraphy on crisp white paper. The scene is brightly lit by natural light streaming through a nearby window, creating a serene and focused light-mode aesthetic. A sleek metallic pen and a modern, minimalist notebook resting on a clean wooden desk are visible. The overall mood conveys academic rigor and cognitive clarity within a professional, contemporary setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCX-K3POzQbh8PHyPayZWrIwG6IM50R6sLZN0e6rqygnlmV_fStkH8WwTIvIQQff8uj-BvhgYUWXG3uAFYE5I5SN8koxAXzz7PhuefAb5iWXhzlM4w9KYI9LKl3EM7ivvS6uFETxYoisOg9W-55ubq8E7pIEndMf_rCTcjMDk9EcUq7yR_PlHgVCgoEtl2M0yfUJjxCdaQxNNaoiy04HE41-HLvhANIanAm3VOFGQI65T34SiorQi-xJ_D0IKZiDbndVRkruRJws-I"/>
+<div class="absolute top-2 left-2 bg-surface-container-lowest/90 backdrop-blur-sm px-2 py-1 rounded font-label-caps text-label-caps text-on-surface border border-outline-variant/20 flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-secondary"></span> A1
+                    </div>
+</div>
+<div class="p-4 flex flex-col gap-3">
+<div>
+<div class="flex justify-between items-start mb-1">
+<h3 class="font-headline-md text-headline-md-mobile text-on-surface leading-tight">Mastering Arabic Script</h3>
+<span class="font-headline-md text-headline-md-mobile text-primary whitespace-nowrap ml-2">$129</span>
+</div>
+<p class="font-body-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">person</span>
+                            Dr. Amina Khalid
+                        </p>
+</div>
+<div class="flex items-center justify-between mt-auto pt-2 border-t border-outline-variant/20">
+<div class="flex items-center gap-1 text-on-surface">
+<span class="material-symbols-outlined text-[18px] text-[#F59E0B]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-caps text-label-caps">4.9 (124 reviews)</span>
+</div>
+<button class="bg-primary text-on-primary font-label-caps text-label-caps px-4 py-2 rounded lg hover:bg-primary/90 transition-colors active:scale-95" onclick="window.location.href='../register_for_course_mobile/code.html'">Enroll</button>
+</div>
+</div>
+</article>
+<!-- Course Card 2 -->
+<article class="bg-surface-container-lowest rounded-xl border border-outline-variant/30 overflow-hidden shadow-[0px_4px_12px_rgba(15,23,42,0.05)] hover:shadow-[0px_8px_24px_rgba(15,23,42,0.08)] transition-shadow duration-200 flex flex-col group relative">
+<div class="h-32 w-full bg-surface-variant relative overflow-hidden">
+<img alt="Professionals in a modern meeting room discussing business." class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A sophisticated corporate meeting scene showing diverse professionals engaged in a serious discussion across a sleek glass table. The lighting is crisp, bright, and cool, emphasizing a modern light-mode corporate aesthetic. Subtle data visualizations are visible on a screen in the slightly blurred background. The color palette relies on crisp whites, slate grays, and professional navy blues, reflecting stability, ambition, and international business context." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD653Un4AvDOpWtR1Oa-rL5dNIwYPvk-VJz-m-5iBHZwCtGXSBHKfP3l5VXb6-AX5JU9GxB3oxgpoeNGaONYPovXW8u87-BcMfTrch4_E03nzdLubz_7M1abTPcyZHZ7GbV9LtbKsCmQp9OmafY3N4wxrQuvKWrvYUrMUFcHSATmOekgeid_Z--jMhWaoC4XB7OTDULs0zgsU54CshQap3YzIBRN3uA76n1GVIWo7iw_3Ap5xnCycPI2GrVlwGdAm7WLSvSI2WB1v4"/>
+<div class="absolute top-2 left-2 bg-surface-container-lowest/90 backdrop-blur-sm px-2 py-1 rounded font-label-caps text-label-caps text-on-surface border border-outline-variant/20 flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-secondary"></span> B2
+                    </div>
+</div>
+<div class="p-4 flex flex-col gap-3">
+<div>
+<div class="flex justify-between items-start mb-1">
+<h3 class="font-headline-md text-headline-md-mobile text-on-surface leading-tight">Business Arabic Negotiations</h3>
+<span class="font-headline-md text-headline-md-mobile text-primary whitespace-nowrap ml-2">$249</span>
+</div>
+<p class="font-body-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">person</span>
+                            Tariq Mansour, MBA
+                        </p>
+</div>
+<div class="flex items-center justify-between mt-auto pt-2 border-t border-outline-variant/20">
+<div class="flex items-center gap-1 text-on-surface">
+<span class="material-symbols-outlined text-[18px] text-[#F59E0B]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-caps text-label-caps">4.8 (89 reviews)</span>
+</div>
+<button class="bg-primary text-on-primary font-label-caps text-label-caps px-4 py-2 rounded lg hover:bg-primary/90 transition-colors active:scale-95" onclick="window.location.href='../register_for_course_mobile/code.html'">Enroll</button>
+</div>
+</div>
+</article>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="md:hidden bg-surface dark:bg-surface-dim font-label-caps text-label-caps font-headline-md text-headline-md-mobile font-bold text-on-surface docked full-width bottom-0 rounded-t-xl bg-surface-container dark:bg-surface-container-high shadow-md fixed bottom-0 w-full z-50 flex justify-around items-center px-4 py-base">
+<button aria-label="Home" class="flex flex-col items-center justify-center text-on-surface-variant hover:opacity-80 transition-opacity active:scale-90 duration-150 p-2" onclick="window.location.href='../lingoflow_home_mobile/code.html'">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 0;">home</span>
+<span>Home</span>
+</button>
+<button aria-current="page" aria-label="Courses" class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1 hover:opacity-80 transition-opacity active:scale-90 duration-150" onclick="window.location.href='../course_catalog_mobile/code.html'">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">menu_book</span>
+<span>Courses</span>
+</button>
+<button aria-label="Profile" class="flex flex-col items-center justify-center text-on-surface-variant hover:opacity-80 transition-opacity active:scale-90 duration-150 p-2" onclick="window.location.href='../student_profile_mobile/code.html'">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 0;">person</span>
+<span>Profile</span>
+</button>
+</nav>
+</body></html>

@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>LingoFlow - Student Profile</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-surface": "#0b1c30",
+                      "primary-fixed": "#dae2fd",
+                      "on-error-container": "#93000a",
+                      "on-error": "#ffffff",
+                      "on-surface-variant": "#45464d",
+                      "surface-container-lowest": "#ffffff",
+                      "inverse-surface": "#213145",
+                      "surface-container-highest": "#d3e4fe",
+                      "background": "#f8f9ff",
+                      "primary-container": "#131b2e",
+                      "on-primary": "#ffffff",
+                      "on-tertiary": "#ffffff",
+                      "inverse-primary": "#bec6e0",
+                      "error": "#ba1a1a",
+                      "surface-container": "#e5eeff",
+                      "tertiary-fixed-dim": "#adc6ff",
+                      "surface-container-high": "#dce9ff",
+                      "surface-tint": "#565e74",
+                      "surface-dim": "#cbdbf5",
+                      "secondary-fixed-dim": "#4ae176",
+                      "on-secondary-fixed": "#002109",
+                      "on-secondary": "#ffffff",
+                      "on-background": "#0b1c30",
+                      "on-tertiary-fixed-variant": "#004395",
+                      "surface-container-low": "#eff4ff",
+                      "secondary": "#006e2f",
+                      "surface": "#f8f9ff",
+                      "inverse-on-surface": "#eaf1ff",
+                      "on-secondary-fixed-variant": "#005321",
+                      "secondary-fixed": "#6bff8f",
+                      "surface-variant": "#d3e4fe",
+                      "outline-variant": "#c6c6cd",
+                      "tertiary-container": "#001a42",
+                      "primary": "#000000",
+                      "on-primary-container": "#7c839b",
+                      "on-primary-fixed": "#131b2e",
+                      "primary-fixed-dim": "#bec6e0",
+                      "on-tertiary-container": "#3980f4",
+                      "tertiary-fixed": "#d8e2ff",
+                      "on-primary-fixed-variant": "#3f465c",
+                      "surface-bright": "#f8f9ff",
+                      "tertiary": "#000000",
+                      "secondary-container": "#6bff8f",
+                      "on-tertiary-fixed": "#001a42",
+                      "error-container": "#ffdad6",
+                      "outline": "#76777d",
+                      "on-secondary-container": "#007432"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "stack-md": "24px",
+                      "margin-mobile": "16px",
+                      "stack-lg": "48px",
+                      "container-max": "1280px",
+                      "base": "8px",
+                      "stack-sm": "12px",
+                      "gutter": "24px",
+                      "margin-desktop": "48px"
+              },
+              "fontFamily": {
+                      "headline-lg-mobile": [
+                              "IBM Plex Sans"
+                      ],
+                      "headline-md": [
+                              "IBM Plex Sans"
+                      ],
+                      "code-mono": [
+                              "JetBrains Mono"
+                      ],
+                      "body-md": [
+                              "IBM Plex Sans"
+                      ],
+                      "headline-lg": [
+                              "IBM Plex Sans"
+                      ],
+                      "body-sm": [
+                              "IBM Plex Sans"
+                      ],
+                      "body-lg": [
+                              "IBM Plex Sans"
+                      ],
+                      "label-caps": [
+                              "IBM Plex Sans"
+                      ]
+              },
+              "fontSize": {
+                      "headline-lg-mobile": [
+                              "26px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "code-mono": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-sm": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-caps": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "700"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-background');
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="md:hidden pb-[100px] pt-[80px]">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center px-margin-mobile h-16 w-full fixed top-0 z-50 bg-surface dark:bg-surface-dim bg-surface-container-low dark:bg-surface-container-lowest">
+<button class="text-on-surface-variant dark:text-outline hover:bg-surface-variant/50 transition-colors active:scale-95 duration-100 p-2 rounded-full flex items-center justify-center" onclick="window.location.href='../lingoflow_home_mobile/code.html'">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md-mobile font-bold text-on-surface dark:text-on-surface">LingoFlow</h1>
+<button class="text-on-surface-variant dark:text-outline hover:bg-surface-variant/50 transition-colors active:scale-95 duration-100 p-2 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="translate">translate</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="px-margin-mobile flex flex-col gap-stack-md">
+<!-- Profile Header -->
+<section class="flex flex-col items-center gap-stack-sm pt-stack-sm">
+<div class="relative w-24 h-24 rounded-full overflow-hidden border-4 border-surface-container shadow-md">
+<img alt="Profile Picture" class="w-full h-full object-cover" data-alt="A close-up portrait of a cheerful adult student in a modern, light-filled educational setting. The style is clean, corporate modern, and highly professional. Soft natural light creates a welcoming and encouraging mood, reflecting a stable and intellectually stimulating environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgjGaLaoUiWmg6gZHSRMwvWjwhvWHdFhLNog4qxnHiHXHTdoeWqyclouaBwTYazFZibcYJBFiknMrl19el8-PRb3ugEWLDfjZW6yvl1MWurN3vcsy0a-AOr_DxJ684_eepizgRPQQNNOM2APn1hXzXNBCOfhsidBijPjBakieCI2axjtVmmWU21zoMbxUstpEfKDT2fkzhy96fc0eOmum0vY-hmCD8SIQgRwn7iLsIyaXdyzhS84OfZRKrlDMORF6uJJKElb5xk3g"/>
+</div>
+<div class="text-center">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Alex Johnson</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">B2 Upper Intermediate</p>
+</div>
+</section>
+<!-- Attendance Bento Grid -->
+<section class="grid grid-cols-3 gap-base">
+<div class="bg-surface rounded-xl p-stack-sm flex flex-col items-center gap-base border border-surface-container shadow-[0_4px_12px_rgba(15,23,42,0.05)]">
+<div class="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="check_circle">check_circle</span>
+</div>
+<div class="text-center">
+<p class="font-headline-md text-headline-md-mobile text-on-surface">32</p>
+<p class="font-label-caps text-label-caps text-on-surface-variant">Attended</p>
+</div>
+</div>
+<div class="bg-surface rounded-xl p-stack-sm flex flex-col items-center gap-base border border-surface-container shadow-[0_4px_12px_rgba(15,23,42,0.05)]">
+<div class="w-10 h-10 rounded-full bg-error-container text-on-error-container flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="event_busy">event_busy</span>
+</div>
+<div class="text-center">
+<p class="font-headline-md text-headline-md-mobile text-on-surface">2</p>
+<p class="font-label-caps text-label-caps text-on-surface-variant">Missed</p>
+</div>
+</div>
+<div class="bg-surface rounded-xl p-stack-sm flex flex-col items-center gap-base border border-surface-container shadow-[0_4px_12px_rgba(15,23,42,0.05)]">
+<div class="w-10 h-10 rounded-full bg-surface-variant text-on-surface-variant flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="schedule">schedule</span>
+</div>
+<div class="text-center">
+<p class="font-headline-md text-headline-md-mobile text-on-surface">94%</p>
+<p class="font-label-caps text-label-caps text-on-surface-variant">Rate</p>
+</div>
+</div>
+</section>
+<!-- Enrolled Courses -->
+<section class="flex flex-col gap-stack-sm">
+<div class="flex justify-between items-end mb-base">
+<h3 class="font-headline-md text-headline-md-mobile text-on-surface">My Courses</h3>
+<span class="font-label-caps text-label-caps text-primary cursor-pointer hover:underline">View All</span>
+</div>
+<!-- Course Card 1 -->
+<div class="bg-surface rounded-xl border border-slate-200 p-stack-sm flex flex-col gap-stack-sm shadow-[0_4px_12px_rgba(15,23,42,0.05)]">
+<div class="flex justify-between items-start">
+<div>
+<h4 class="font-body-lg text-body-lg font-semibold text-on-surface">Advanced Spanish Syntax</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Prof. Maria Garcia</p>
+</div>
+<span class="bg-surface-variant text-on-surface-variant px-2 py-1 rounded font-label-caps text-label-caps">C1</span>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex justify-between">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Progress</span>
+<span class="font-body-sm text-body-sm font-semibold text-secondary">75%</span>
+</div>
+<div class="w-full bg-surface-container h-2 rounded-full overflow-hidden">
+<div class="bg-secondary h-full rounded-full w-[75%] transition-all ease-out duration-1000"></div>
+</div>
+</div>
+</div>
+<!-- Course Card 2 -->
+<div class="bg-surface rounded-xl border border-slate-200 p-stack-sm flex flex-col gap-stack-sm shadow-[0_4px_12px_rgba(15,23,42,0.05)]">
+<div class="flex justify-between items-start">
+<div>
+<h4 class="font-body-lg text-body-lg font-semibold text-on-surface">Business French Vocabulary</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Prof. Jean Dupont</p>
+</div>
+<span class="bg-surface-variant text-on-surface-variant px-2 py-1 rounded font-label-caps text-label-caps">B2</span>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex justify-between">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Progress</span>
+<span class="font-body-sm text-body-sm font-semibold text-secondary">40%</span>
+</div>
+<div class="w-full bg-surface-container h-2 rounded-full overflow-hidden">
+<div class="bg-secondary h-full rounded-full w-[40%] transition-all ease-out duration-1000"></div>
+</div>
+</div>
+</div>
+<!-- Add New Course Action -->
+<button onclick="window.location.href='../course_catalog_mobile/code.html'" class="mt-base bg-primary text-on-primary font-body-md text-body-md py-3 px-4 rounded-lg flex items-center justify-center gap-2 hover:bg-primary/90 transition-colors active:scale-95">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+                Enroll in new course
+            </button>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center px-4 py-base bg-surface dark:bg-surface-dim bg-surface-container dark:bg-surface-container-high shadow-md docked full-width bottom-0 rounded-t-xl">
+<button onclick="window.location.href='../lingoflow_home_mobile/code.html'" class="flex flex-col items-center justify-center text-on-surface-variant hover:opacity-80 transition-opacity active:scale-90 duration-150 gap-1 p-2">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-caps text-label-caps">Home</span>
+</button>
+<button onclick="window.location.href='../course_catalog_mobile/code.html'" class="flex flex-col items-center justify-center text-on-surface-variant hover:opacity-80 transition-opacity active:scale-90 duration-150 gap-1 p-2">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+<span class="font-label-caps text-label-caps">Courses</span>
+</button>
+<button onclick="window.location.href='../student_profile_mobile/code.html'" class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1 hover:opacity-80 transition-opacity active:scale-90 duration-150 gap-1">
+<span class="material-symbols-outlined" data-icon="person" data-weight="fill" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="font-label-caps text-label-caps">Profile</span>
+</button>
+</nav>
+</body></html>

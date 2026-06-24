@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Course Detail - LingoFlow</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+                "outline-variant": "#c7c4d7",
+                "surface-variant": "#dae2fd",
+                "tertiary-container": "#c6495e",
+                "primary": "#4648d4",
+                "on-primary-container": "#fffbff",
+                "surface": "#faf8ff",
+                "secondary": "#006b5f",
+                "inverse-on-surface": "#eef0ff",
+                "on-secondary-fixed-variant": "#005047",
+                "secondary-fixed": "#62fae3",
+                "outline": "#767586",
+                "on-tertiary-fixed": "#400010",
+                "error-container": "#ffdad6",
+                "on-secondary-container": "#007165",
+                "on-primary-fixed": "#07006c",
+                "primary-fixed-dim": "#c0c1ff",
+                "on-tertiary-container": "#fffbff",
+                "on-primary-fixed-variant": "#2f2ebe",
+                "tertiary-fixed": "#ffdadc",
+                "tertiary": "#a63047",
+                "secondary-container": "#62fae3",
+                "surface-bright": "#faf8ff",
+                "surface-container-highest": "#dae2fd",
+                "inverse-surface": "#283044",
+                "background": "#faf8ff",
+                "on-primary": "#ffffff",
+                "primary-container": "#6063ee",
+                "on-tertiary": "#ffffff",
+                "on-surface": "#131b2e",
+                "on-surface-variant": "#464554",
+                "on-error": "#ffffff",
+                "on-error-container": "#93000a",
+                "primary-fixed": "#e1e0ff",
+                "surface-container-lowest": "#ffffff",
+                "surface-tint": "#494bd6",
+                "surface-dim": "#d2d9f4",
+                "secondary-fixed-dim": "#3cddc7",
+                "on-secondary-fixed": "#00201c",
+                "on-secondary": "#ffffff",
+                "on-background": "#131b2e",
+                "surface-container-low": "#f2f3ff",
+                "on-tertiary-fixed-variant": "#891933",
+                "error": "#ba1a1a",
+                "inverse-primary": "#c0c1ff",
+                "tertiary-fixed-dim": "#ffb2b9",
+                "surface-container": "#eaedff",
+                "surface-container-high": "#e2e7ff"
+        },
+        "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+        },
+        "spacing": {
+                "base": "8px",
+                "margin-desktop": "40px",
+                "gutter": "24px",
+                "margin-mobile": "16px",
+                "container-max": "1280px"
+        },
+        "fontFamily": {
+                "headline-lg": [
+                        "IBM Plex Sans"
+                ],
+                "label-md": [
+                        "IBM Plex Sans"
+                ],
+                "body-lg": [
+                        "IBM Plex Sans"
+                ],
+                "display-lg": [
+                        "IBM Plex Sans"
+                ],
+                "label-sm": [
+                        "IBM Plex Sans"
+                ],
+                "headline-lg-mobile": [
+                        "IBM Plex Sans"
+                ],
+                "headline-md": [
+                        "IBM Plex Sans"
+                ],
+                "body-md": [
+                        "IBM Plex Sans"
+                ]
+        },
+        "fontSize": {
+                "headline-lg": [
+                        "32px",
+                        {
+                                "lineHeight": "40px",
+                                "letterSpacing": "-0.01em",
+                                "fontWeight": "600"
+                        }
+                ],
+                "label-md": [
+                        "14px",
+                        {
+                                "lineHeight": "20px",
+                                "letterSpacing": "0.01em",
+                                "fontWeight": "600"
+                        }
+                ],
+                "body-lg": [
+                        "18px",
+                        {
+                                "lineHeight": "28px",
+                                "fontWeight": "400"
+                        }
+                ],
+                "display-lg": [
+                        "48px",
+                        {
+                                "lineHeight": "56px",
+                                "letterSpacing": "-0.02em",
+                                "fontWeight": "700"
+                        }
+                ],
+                "label-sm": [
+                        "12px",
+                        {
+                                "lineHeight": "16px",
+                                "fontWeight": "500"
+                        }
+                ],
+                "headline-lg-mobile": [
+                        "28px",
+                        {
+                                "lineHeight": "36px",
+                                "fontWeight": "600"
+                        }
+                ],
+                "headline-md": [
+                        "24px",
+                        {
+                                "lineHeight": "32px",
+                                "fontWeight": "600"
+                        }
+                ],
+                "body-md": [
+                        "16px",
+                        {
+                                "lineHeight": "24px",
+                                "fontWeight": "400"
+                        }
+                ]
+        }
+},
+    },
+  }
+</script>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="bg-surface-container-lowest border-b border-outline-variant w-full transition-all duration-200 ease-in-out z-50">
+<div class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto h-20">
+<a class="font-headline-md text-headline-md font-bold text-primary hover:opacity-85" href="../lingoflow_welcome_vibrant_edition/code.html">LingoFlow</a>
+<nav class="hidden md:flex gap-6 h-full items-center">
+<a class="text-primary font-bold border-b-2 border-primary pb-1 font-body-md text-body-md h-full flex items-center pt-1 transition-all duration-200 ease-in-out" href="../course_catalog_colorful_discovery/code.html">Courses</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md h-full flex items-center pt-1 transition-all duration-200 ease-in-out" href="#">Resources</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md h-full flex items-center pt-1 transition-all duration-200 ease-in-out" href="#">Roadmap</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md h-full flex items-center pt-1 transition-all duration-200 ease-in-out" href="#">Community</a>
+</nav>
+<div class="flex items-center gap-4">
+<div class="relative hidden md:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface rounded-full border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all font-label-sm text-label-sm w-64" placeholder="Search..." type="text"/>
+</div>
+<button class="font-body-md text-body-md font-bold text-primary hover:text-tertiary transition-colors">Sign In</button>
+</div>
+</div>
+</header>
+<main class="flex-grow flex flex-col">
+<!-- Hero Section -->
+<section class="bg-surface-container py-12 md:py-16 border-b border-outline-variant px-margin-mobile md:px-margin-desktop">
+<div class="max-w-container-max mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+<div class="flex flex-col gap-6">
+<div class="flex items-center gap-2">
+<span class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full font-label-sm text-label-sm font-bold uppercase tracking-wider">B2 UPPER INTERMEDIATE</span>
+<span class="bg-primary text-on-primary px-3 py-1 rounded-full font-label-sm text-label-sm font-bold uppercase tracking-wider">12 WEEKS</span>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-primary">Advanced Business Arabic</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
+                        Master the complex linguistic structures and specialized vocabulary required to navigate the corporate landscape of the MENA region with confidence and cultural nuance.
+                    </p>
+<div class="flex gap-4 pt-4">
+<button class="bg-primary text-on-primary font-body-md text-body-md px-8 py-3 rounded-DEFAULT hover:bg-opacity-90 transition-all font-bold" onclick="window.location.href='../course_registration_vibrant_flow/code.html'">Enroll Now</button>
+<button class="bg-transparent border border-primary text-primary font-body-md text-body-md px-8 py-3 rounded-DEFAULT hover:bg-surface-container-low transition-all font-bold">Download Syllabus</button>
+</div>
+</div>
+<div class="w-full h-64 md:h-96 bg-surface rounded-xl border border-outline-variant overflow-hidden relative shadow-lg" data-alt="A modern, abstract digital illustration representing global business and language. Featuring clean lines, a geometric globe, and subtle Arabic calligraphy elements integrated into a sleek, corporate design. The palette uses deep navy blues, slate grays, and crisp whites to match the LingoFlow brand identity. The style is highly professional and academic.">
+<img alt="Business environment" class="w-full h-full object-cover opacity-90 mix-blend-multiply" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOb1bZEOvxpwVkqMb5HX4k4XF7-fEV1kNF0s1rtOxCUV7SQhQi3jhc9m8LyxDsF3l2vX2Uhm3ZFJPLRqpsalCcQcHEehdrbQfu6iiuU76ib33fkn_ioXApqINLVYj48hghV3Fb39o5NVZs1DwOE1UKT9gvbnVAk-hUIOlzVMw2e-NCObGQZ4nKtXvseHUTm2Oo8TLj6mtLUCHXtSTuIea-JkwTJo9g9v3xjg5FTocNEs2hx7rMtSYFNlsSt8WtmcgSus94f0BJTqs"/>
+</div>
+</div>
+</section>
+<!-- Course Details Bento Grid -->
+<section class="py-12 md:py-16 px-margin-mobile md:px-margin-desktop bg-background">
+<div class="max-w-container-max mx-auto grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Main Content Column -->
+<div class="md:col-span-8 flex flex-col gap-12">
+<!-- Overview -->
+<div class="bg-surface-container-lowest p-6 md:p-8 rounded-xl border border-outline-variant shadow-sm hover:shadow-md transition-shadow">
+<h2 class="font-headline-md text-headline-md text-primary mb-4">Course Overview</h2>
+<div class="font-body-md text-body-md text-on-surface space-y-4">
+<p>This intensive 12-week program is designed for professionals who already possess a solid foundation in Modern Standard Arabic (MSA) and wish to pivot their skills toward the business sector. We bridge the gap between academic Arabic and the pragmatic, fast-paced language used in modern Arab corporate environments.</p>
+<p>Through interactive case studies, negotiation simulations, and analysis of authentic financial documents, students will develop the cognitive clarity and linguistic reflexes needed to operate effectively at an executive level.</p>
+</div>
+<h3 class="font-body-lg text-body-lg text-primary mt-8 mb-4 font-bold">Learning Objectives</h3>
+<ul class="space-y-3">
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary mt-1">check_circle</span>
+<span class="font-body-md text-body-md text-on-surface">Conduct formal negotiations and draft binding agreements in MSA.</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary mt-1">check_circle</span>
+<span class="font-body-md text-body-md text-on-surface">Analyze and synthesize regional financial reports and market analyses.</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary mt-1">check_circle</span>
+<span class="font-body-md text-body-md text-on-surface">Deliver persuasive executive presentations tailored to cultural norms.</span>
+</li>
+</ul>
+</div>
+<!-- Curriculum -->
+<div class="bg-surface-container-lowest p-6 md:p-8 rounded-xl border border-outline-variant shadow-sm hover:shadow-md transition-shadow">
+<h2 class="font-headline-md text-headline-md text-primary mb-6">Curriculum</h2>
+<div class="space-y-4">
+<!-- Module 1 -->
+<div class="border border-outline-variant rounded-xl p-5 bg-surface-container-low hover:bg-surface-container transition-colors">
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-5">
+<div class="w-12 h-12 rounded-full bg-primary-container flex items-center justify-center font-bold text-on-primary-container font-headline-md shadow-sm">1</div>
+<div>
+<h4 class="font-body-lg text-body-lg text-primary font-bold">Corporate Communications</h4>
+<p class="font-label-md text-label-md text-on-surface-variant mt-1">Weeks 1-3 • Formal correspondence and meeting protocols</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-primary bg-primary-fixed rounded-full p-1">expand_more</span>
+</div>
+</div>
+<!-- Module 2 -->
+<div class="border border-outline-variant rounded-xl p-5 bg-surface-container-low hover:bg-surface-container transition-colors">
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-5">
+<div class="w-12 h-12 rounded-full bg-primary-container flex items-center justify-center font-bold text-on-primary-container font-headline-md shadow-sm">2</div>
+<div>
+<h4 class="font-body-lg text-body-lg text-primary font-bold">Financial Terminology &amp; Reporting</h4>
+<p class="font-label-md text-label-md text-on-surface-variant mt-1">Weeks 4-7 • Analyzing balance sheets and market trends</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-primary bg-primary-fixed rounded-full p-1">expand_more</span>
+</div>
+</div>
+<!-- Module 3 -->
+<div class="border border-outline-variant rounded-xl p-5 bg-surface opacity-80">
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-5">
+<div class="w-12 h-12 rounded-full bg-surface-variant flex items-center justify-center font-bold text-on-surface-variant font-headline-md shadow-sm border border-outline-variant">3</div>
+<div>
+<h4 class="font-body-lg text-body-lg text-on-surface font-bold">Negotiation &amp; Legal Frameworks</h4>
+<p class="font-label-md text-label-md text-on-surface-variant mt-1">Weeks 8-12 • Contracts, dispute resolution, and persuasion</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline">lock</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Sidebar Column -->
+<div class="md:col-span-4 flex flex-col gap-6">
+<!-- Instructor -->
+<div class="bg-surface-container-high p-6 md:p-8 rounded-xl border border-outline-variant shadow-sm flex flex-col items-center text-center relative overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-24 bg-primary opacity-10"></div>
+<div class="w-28 h-28 rounded-full overflow-hidden mb-5 border-4 border-surface-container-lowest z-10 shadow-md" data-alt="A professional headshot of an academic instructor in their 40s. They are wearing a sharp navy blazer over a crisp white shirt. The background is a softly blurred modern office or library setting with neutral gray and blue tones. The lighting is bright and even, conveying approachability and intellectual rigor.">
+<img alt="Instructor" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCeiVg-FktaAPF5IUmaOBlzOMcF3kZMw8wZaNwxbU2gMipxO2zBVqMsfdddByyQ8ssacwFaSyMoXMRqi_prmrO1_fgR2VzQdVPco1N1VKdiMnDioMIHZpEvzF89UeNvyyFo5Q2F9rBkSnhmalU_BqCc14GIqYGP_HsUEnWcI69b6CkMABSrSEIYrQupdi_TjHLfPXv1M4WwBRRwVqNvUjGbPfPSS2AQGL2AUyoGjG9oOjuRqU5j8neazPFGGl88HARfbGf8sGnrv0o"/>
+</div>
+<h3 class="font-body-lg text-body-lg text-primary font-bold z-10">Dr. Tariq Al-Fayed</h3>
+<p class="font-label-sm text-label-sm text-tertiary mt-1 mb-4 font-bold tracking-wider">FORMER DIPLOMAT &amp; LINGUIST</p>
+<p class="font-body-sm text-body-sm text-on-surface z-10">Dr. Al-Fayed brings 15 years of experience in cross-border negotiations and corporate communications within the MENA region, ensuring theoretical rigor meets practical application.</p>
+</div>
+<!-- Logistics & Pricing -->
+<div class="bg-surface-container-lowest p-6 md:p-8 rounded-xl border border-outline-variant shadow-sm">
+<div class="mb-6 pb-6 border-b border-outline-variant">
+<span class="font-display-lg text-display-lg text-primary block mb-1">$850</span>
+<span class="font-body-md text-body-md text-on-surface-variant font-medium">Full course access (12 weeks)</span>
+</div>
+<div class="space-y-5 mb-8">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary bg-primary-fixed p-2 rounded-full">calendar_month</span>
+<div class="font-label-md text-label-md">
+<span class="text-primary font-bold block">Next Cohort</span>
+<span class="text-on-surface-variant">September 15th, 2024</span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary bg-primary-fixed p-2 rounded-full">schedule</span>
+<div class="font-label-md text-label-md">
+<span class="text-primary font-bold block">Live Sessions</span>
+<span class="text-on-surface-variant">Tue &amp; Thu, 18:00 - 20:00 EST</span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary bg-primary-fixed p-2 rounded-full">group</span>
+<div class="font-label-md text-label-md">
+<span class="text-primary font-bold block">Class Size</span>
+<span class="text-on-surface-variant">Capped at 12 students</span>
+</div>
+</div>
+</div>
+<button class="w-full bg-tertiary-container text-on-tertiary-container font-body-lg text-body-lg px-4 py-4 rounded-lg hover:bg-opacity-90 transition-all font-bold shadow-md hover:shadow-lg" onclick="window.location.href='../course_registration_vibrant_flow/code.html'">Secure Your Spot</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container border-t border-outline-variant w-full mt-auto">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 w-full px-margin-mobile md:px-margin-desktop py-12 max-w-container-max mx-auto">
+<div class="flex flex-col gap-4">
+<a class="font-headline-md text-headline-md font-bold text-primary hover:opacity-85" href="../lingoflow_welcome_vibrant_edition/code.html">LingoFlow</a>
+<p class="font-body-md text-body-md text-on-surface-variant">© 2024 LingoFlow. All rights reserved.</p>
+</div>
+<div class="flex flex-wrap gap-6 md:justify-end items-center">
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary underline transition-all opacity-90 hover:opacity-100" href="#">Legal</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary underline transition-all opacity-90 hover:opacity-100" href="#">Support</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary underline transition-all opacity-90 hover:opacity-100" href="#">Privacy Policy</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary underline transition-all opacity-90 hover:opacity-100" href="#">Terms of Service</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary underline transition-all opacity-90 hover:opacity-100" href="#">Contact Us</a>
+</div>
+</div>
+</footer>
+</body></html>

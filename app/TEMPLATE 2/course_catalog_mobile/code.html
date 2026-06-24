@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>LingoFlow - Course Catalog</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface": "#0b1c30",
+                        "primary-fixed": "#dae2fd",
+                        "on-error-container": "#93000a",
+                        "on-error": "#ffffff",
+                        "on-surface-variant": "#45464d",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-surface": "#213145",
+                        "surface-container-highest": "#d3e4fe",
+                        "background": "#f8f9ff",
+                        "primary-container": "#131b2e",
+                        "on-primary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "inverse-primary": "#bec6e0",
+                        "error": "#ba1a1a",
+                        "surface-container": "#e5eeff",
+                        "tertiary-fixed-dim": "#adc6ff",
+                        "surface-container-high": "#dce9ff",
+                        "surface-tint": "#565e74",
+                        "surface-dim": "#cbdbf5",
+                        "secondary-fixed-dim": "#4ae176",
+                        "on-secondary-fixed": "#002109",
+                        "on-secondary": "#ffffff",
+                        "on-background": "#0b1c30",
+                        "on-tertiary-fixed-variant": "#004395",
+                        "surface-container-low": "#eff4ff",
+                        "secondary": "#006e2f",
+                        "surface": "#f8f9ff",
+                        "inverse-on-surface": "#eaf1ff",
+                        "on-secondary-fixed-variant": "#005321",
+                        "secondary-fixed": "#6bff8f",
+                        "surface-variant": "#d3e4fe",
+                        "outline-variant": "#c6c6cd",
+                        "tertiary-container": "#001a42",
+                        "primary": "#000000",
+                        "on-primary-container": "#7c839b",
+                        "on-primary-fixed": "#131b2e",
+                        "primary-fixed-dim": "#bec6e0",
+                        "on-tertiary-container": "#3980f4",
+                        "tertiary-fixed": "#d8e2ff",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "surface-bright": "#f8f9ff",
+                        "tertiary": "#000000",
+                        "secondary-container": "#6bff8f",
+                        "on-tertiary-fixed": "#001a42",
+                        "error-container": "#ffdad6",
+                        "outline": "#76777d",
+                        "on-secondary-container": "#007432"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "stack-md": "24px",
+                        "margin-mobile": "16px",
+                        "stack-lg": "48px",
+                        "container-max": "1280px",
+                        "base": "8px",
+                        "stack-sm": "12px",
+                        "gutter": "24px",
+                        "margin-desktop": "48px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["IBM Plex Sans"],
+                        "headline-md": ["IBM Plex Sans"],
+                        "code-mono": ["JetBrains Mono"],
+                        "body-md": ["IBM Plex Sans"],
+                        "headline-lg": ["IBM Plex Sans"],
+                        "body-sm": ["IBM Plex Sans"],
+                        "body-lg": ["IBM Plex Sans"],
+                        "label-caps": ["IBM Plex Sans"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["26px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "code-mono": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            -webkit-tap-highlight-color: transparent;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.filled {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen pb-[88px] pt-16 font-body-md">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-surface-dim docked full-width top-0 bg-surface-container-low dark:bg-surface-container-lowest flex justify-between items-center px-margin-mobile h-16 w-full fixed top-0 z-50">
+<button aria-label="Language selection" class="text-on-surface-variant dark:text-outline active:scale-95 duration-100 p-2 -ml-2 hover:bg-surface-variant/50 transition-colors rounded-full">
+<span class="material-symbols-outlined">language</span>
+</button>
+<h1 class="font-headline-md text-headline-md-mobile font-bold text-on-surface dark:text-on-surface">LingoFlow</h1>
+<button aria-label="Translate" class="text-on-surface-variant dark:text-outline active:scale-95 duration-100 p-2 -mr-2 hover:bg-surface-variant/50 transition-colors rounded-full">
+<span class="material-symbols-outlined">translate</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="px-margin-mobile pt-stack-sm flex flex-col gap-stack-sm">
+<!-- Filter/Category Row -->
+<div class="flex gap-base overflow-x-auto pb-2 scrollbar-hide -mx-margin-mobile px-margin-mobile">
+<button class="bg-primary text-on-primary font-label-caps text-label-caps px-4 py-2 rounded-full whitespace-nowrap active:scale-95 transition-transform">All Courses</button>
+<button class="bg-surface-container text-on-surface font-label-caps text-label-caps px-4 py-2 rounded-full whitespace-nowrap border border-outline-variant active:scale-95 transition-transform">Grammar</button>
+<button class="bg-surface-container text-on-surface font-label-caps text-label-caps px-4 py-2 rounded-full whitespace-nowrap border border-outline-variant active:scale-95 transition-transform">Vocabulary</button>
+<button class="bg-surface-container text-on-surface font-label-caps text-label-caps px-4 py-2 rounded-full whitespace-nowrap border border-outline-variant active:scale-95 transition-transform">Speaking</button>
+</div>
+<h2 class="font-headline-md text-headline-md-mobile text-on-surface mt-stack-sm mb-base">Arabic Courses</h2>
+<!-- Course List -->
+<div class="flex flex-col gap-stack-sm">
+<!-- Course Card 1 -->
+<article class="bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden flex flex-col shadow-sm hover:shadow-md transition-shadow active:scale-[0.98] duration-150 cursor-pointer" onclick="window.location.href='../register_for_course_mobile/code.html'">
+<div class="relative h-40 w-full bg-surface-container-highest">
+<img alt="Beginner Arabic Course Cover" class="w-full h-full object-cover" data-alt="A high-quality, professional photograph of a traditional Arabic lantern sitting on a wooden desk with ancient manuscripts scattered around. The lighting is warm and inviting, casting intricate geometric shadows, creating an atmosphere of deep cultural study. The color palette features rich golds, deep browns, and subtle warm whites, aligning with a corporate modern aesthetic focused on rigorous academic study." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBEKn_O0K40IGhPs3tKiaHTkBdlcmiOntKBR7JQ8d1UHCw6INkObZGkum5Lb8jJdkvkqvS29nbjHf8iOzhdNPVSMO4_jk9PufYRwgOWQSIJoQW7CTJCMJiR7dOwdaKUEoHg0sPvkR1RHjiHQBQMLwuhPiMNif1cuf3UV7-0x1MRD7VTsb2rmz0AwyhblWFsloPe_o1tvkdyXfUmmQFp220wZ0DPMByAYG77g1lPYUp-jlbtK5TjuGjR3pdbI06xVC85Pv0zYdo_ZTQ"/>
+<div class="absolute top-2 right-2 bg-surface-container-lowest text-on-surface font-label-caps text-label-caps px-2 py-1 rounded-full shadow">
+                        A1
+                    </div>
+</div>
+<div class="p-4 flex flex-col gap-2">
+<div class="flex justify-between items-start">
+<h3 class="font-headline-md text-headline-md-mobile text-on-surface line-clamp-2 leading-tight">Beginner Arabic Foundations</h3>
+<span class="font-body-md text-body-md font-bold text-primary">$49</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">person</span>
+                        Dr. Sarah Al-Fayed
+                    </p>
+<div class="flex items-center justify-between mt-2">
+<div class="flex items-center text-secondary gap-1">
+<span class="material-symbols-outlined filled text-[16px]">star</span>
+<span class="font-body-sm text-body-sm font-bold">4.8</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">(120)</span>
+</div>
+<span class="bg-secondary-container text-on-secondary-container font-label-caps text-label-caps px-2 py-1 rounded-DEFAULT">Grammar</span>
+</div>
+</div>
+</article>
+<!-- Course Card 2 -->
+<article class="bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden flex flex-col shadow-sm hover:shadow-md transition-shadow active:scale-[0.98] duration-150 cursor-pointer" onclick="window.location.href='../register_for_course_mobile/code.html'">
+<div class="relative h-40 w-full bg-surface-container-highest">
+<img alt="Intermediate Arabic Speaking Course Cover" class="w-full h-full object-cover" data-alt="A clean, modern flat-lay composition showing an open notebook, a sleek black pen, and a cup of mint tea on a pristine white marble surface. The lighting is bright, diffuse, and even, reflecting a highly structured, organized learning environment. The palette is dominated by crisp whites, cool grays, and natural green accents, perfectly fitting a professional digital learning companion interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbFTN-_mk8jkRpZi8UnOJGPaKGzYGMx5Uz9LOkZcP2SU8-BuVDbb4vIGBxbAKWgjmd01nsUqT8vng72RMcyWbia3yEr2akQGTQtTmc1Q47Mnh1-lHNav5vt-dTH0ruhIYQ5eN7i9HRxuGl3tazO6totn2MVje1yHVfk35rScsHbb8l91My0NG6g5ZDjBO2TdunO1_HQjqBoySOSlYokdhzLcNVqkolEskONMCVC-Y5JRUXcVxtLaMN-kdipjznfI3wKDvNwJSBZgA"/>
+<div class="absolute top-2 right-2 bg-surface-container-lowest text-on-surface font-label-caps text-label-caps px-2 py-1 rounded-full shadow">
+                        B1
+                    </div>
+</div>
+<div class="p-4 flex flex-col gap-2">
+<div class="flex justify-between items-start">
+<h3 class="font-headline-md text-headline-md-mobile text-on-surface line-clamp-2 leading-tight">Conversational Arabic: Intermediate</h3>
+<span class="font-body-md text-body-md font-bold text-primary">$65</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">person</span>
+                        Kareem Hassan
+                    </p>
+<div class="flex items-center justify-between mt-2">
+<div class="flex items-center text-secondary gap-1">
+<span class="material-symbols-outlined filled text-[16px]">star</span>
+<span class="font-body-sm text-body-sm font-bold">4.9</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">(85)</span>
+</div>
+<span class="bg-tertiary-container text-on-tertiary-container font-label-caps text-label-caps px-2 py-1 rounded-DEFAULT">Speaking</span>
+</div>
+</div>
+</article>
+<!-- Course Card 3 -->
+<article class="bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden flex flex-col shadow-sm hover:shadow-md transition-shadow active:scale-[0.98] duration-150 opacity-75">
+<div class="relative h-40 w-full bg-surface-container-highest">
+<div class="absolute inset-0 bg-surface-variant/50 flex items-center justify-center backdrop-blur-[2px]">
+<span class="material-symbols-outlined text-on-surface text-[32px]">lock</span>
+</div>
+<img alt="Advanced Arabic Literature Course Cover" class="w-full h-full object-cover grayscale" data-alt="An abstract, macro shot of intricately carved Arabic calligraphy on a pale stone wall. The focus is sharp on the central characters while the edges blur into a soft white background. The lighting is strong, directional sunlight creating sharp contrast, symbolizing cognitive clarity. The image uses a monochromatic scheme of whites and grays, adhering strictly to the elegant, mature UI identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBwxONAZW-l05ibuTAasep8t2DYBh0vgDzbnNLZ7ppxsVwXTowX6cTbnkbcjCf26J_8pD2CPX_FAjhQof58ADl_c87-ppBoh9SMfeUXRw27MMsqF-Hz0ZHTiyG4pD-kueGfz7QpeIDmEZziuuAXjSc9sM95-kOPCKMHzcH0KxKnq1_x3Mt6qwpMsDhguwYpl8chHLT4zlSQIsZ1wqUr_c1Fx7U4d0pskS3y42_Ux0b9kwu8b2YPHvMvcuNRxyHyBJ246kI7KuOMfy4"/>
+<div class="absolute top-2 right-2 bg-surface-container-lowest text-on-surface font-label-caps text-label-caps px-2 py-1 rounded-full shadow">
+                        C1
+                    </div>
+</div>
+<div class="p-4 flex flex-col gap-2">
+<div class="flex justify-between items-start">
+<h3 class="font-headline-md text-headline-md-mobile text-on-surface line-clamp-2 leading-tight">Advanced Literature &amp; Poetry</h3>
+<span class="font-body-md text-body-md font-bold text-primary">$89</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">person</span>
+                        Prof. Yasmin Omar
+                    </p>
+<div class="flex items-center justify-between mt-2">
+<div class="flex items-center text-secondary gap-1">
+<span class="material-symbols-outlined filled text-[16px]">star</span>
+<span class="font-body-sm text-body-sm font-bold">5.0</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">(42)</span>
+</div>
+<span class="bg-surface-container text-on-surface-variant font-label-caps text-label-caps px-2 py-1 rounded-DEFAULT border border-outline-variant">Reading</span>
+</div>
+</div>
+</article>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="bg-surface dark:bg-surface-dim docked full-width bottom-0 rounded-t-xl bg-surface-container dark:bg-surface-container-high shadow-md fixed bottom-0 w-full z-50 flex justify-around items-center px-4 py-base md:hidden">
+<button aria-label="Home" class="flex flex-col items-center justify-center text-on-surface-variant hover:opacity-80 transition-opacity active:scale-90 duration-150 w-16" onclick="window.location.href='../lingoflow_home_mobile/code.html'">
+<span class="material-symbols-outlined mb-1">home</span>
+<span class="font-label-caps text-label-caps">Home</span>
+</button>
+<button aria-label="Courses" class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1 hover:opacity-80 transition-opacity active:scale-90 duration-150 min-w-[64px]" onclick="window.location.href='../course_catalog_mobile/code.html'">
+<span class="material-symbols-outlined mb-1 filled">menu_book</span>
+<span class="font-label-caps text-label-caps">Courses</span>
+</button>
+<button aria-label="Profile" class="flex flex-col items-center justify-center text-on-surface-variant hover:opacity-80 transition-opacity active:scale-90 duration-150 w-16" onclick="window.location.href='../student_profile_mobile/code.html'">
+<span class="material-symbols-outlined mb-1">person</span>
+<span class="font-label-caps text-label-caps">Profile</span>
+</button>
+</nav>
+<script>
+        // Simple script to handle bottom nav visual selection (for demonstration if user taps)
+        document.addEventListener('DOMContentLoaded', () => {
+            const navButtons = document.querySelectorAll('nav button');
+            
+            navButtons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // This is just a visual demonstration of state change. 
+                    // In a real app, this would route to a new page.
+                    
+                    // Reset all
+                    navButtons.forEach(b => {
+                        b.className = "flex flex-col items-center justify-center text-on-surface-variant hover:opacity-80 transition-opacity active:scale-90 duration-150 w-16";
+                        const icon = b.querySelector('.material-symbols-outlined');
+                        if(icon) icon.classList.remove('filled');
+                    });
+                    
+                    // Set active
+                    this.className = "flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1 hover:opacity-80 transition-opacity active:scale-90 duration-150 min-w-[64px]";
+                    const activeIcon = this.querySelector('.material-symbols-outlined');
+                    if(activeIcon) activeIcon.classList.add('filled');
+                });
+            });
+        });
+    </script>
+</body></html>

@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Course Registration - LingoFlow</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-surface": "#0b1c30",
+                        "primary-fixed": "#dae2fd",
+                        "on-error-container": "#93000a",
+                        "on-error": "#ffffff",
+                        "on-surface-variant": "#45464d",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-surface": "#213145",
+                        "surface-container-highest": "#d3e4fe",
+                        "background": "#f8f9ff",
+                        "primary-container": "#131b2e",
+                        "on-primary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "inverse-primary": "#bec6e0",
+                        "error": "#ba1a1a",
+                        "surface-container": "#e5eeff",
+                        "tertiary-fixed-dim": "#adc6ff",
+                        "surface-container-high": "#dce9ff",
+                        "surface-tint": "#565e74",
+                        "surface-dim": "#cbdbf5",
+                        "secondary-fixed-dim": "#4ae176",
+                        "on-secondary-fixed": "#002109",
+                        "on-secondary": "#ffffff",
+                        "on-background": "#0b1c30",
+                        "on-tertiary-fixed-variant": "#004395",
+                        "surface-container-low": "#eff4ff",
+                        "secondary": "#006e2f",
+                        "surface": "#f8f9ff",
+                        "inverse-on-surface": "#eaf1ff",
+                        "on-secondary-fixed-variant": "#005321",
+                        "secondary-fixed": "#6bff8f",
+                        "surface-variant": "#d3e4fe",
+                        "outline-variant": "#c6c6cd",
+                        "tertiary-container": "#001a42",
+                        "primary": "#000000",
+                        "on-primary-container": "#7c839b",
+                        "on-primary-fixed": "#131b2e",
+                        "primary-fixed-dim": "#bec6e0",
+                        "on-tertiary-container": "#3980f4",
+                        "tertiary-fixed": "#d8e2ff",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "surface-bright": "#f8f9ff",
+                        "tertiary": "#000000",
+                        "secondary-container": "#6bff8f",
+                        "on-tertiary-fixed": "#001a42",
+                        "error-container": "#ffdad6",
+                        "outline": "#76777d",
+                        "on-secondary-container": "#007432"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    spacing: {
+                        "stack-md": "24px",
+                        "margin-mobile": "16px",
+                        "stack-lg": "48px",
+                        "container-max": "1280px",
+                        "base": "8px",
+                        "stack-sm": "12px",
+                        "gutter": "24px",
+                        "margin-desktop": "48px"
+                    },
+                    fontFamily: {
+                        "headline-lg-mobile": ["IBM Plex Sans"],
+                        "headline-md": ["IBM Plex Sans"],
+                        "code-mono": ["JetBrains Mono"],
+                        "body-md": ["IBM Plex Sans"],
+                        "headline-lg": ["IBM Plex Sans"],
+                        "body-sm": ["IBM Plex Sans"],
+                        "body-lg": ["IBM Plex Sans"],
+                        "label-caps": ["IBM Plex Sans"]
+                    },
+                    fontSize: {
+                        "headline-lg-mobile": ["26px", { lineHeight: "32px", fontWeight: "600" }],
+                        "headline-md": ["24px", { lineHeight: "32px", fontWeight: "600" }],
+                        "code-mono": ["14px", { lineHeight: "20px", fontWeight: "400" }],
+                        "body-md": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+                        "headline-lg": ["32px", { lineHeight: "40px", letterSpacing: "-0.02em", fontWeight: "600" }],
+                        "body-sm": ["14px", { lineHeight: "20px", fontWeight: "400" }],
+                        "body-lg": ["18px", { lineHeight: "28px", fontWeight: "400" }],
+                        "label-caps": ["12px", { lineHeight: "16px", letterSpacing: "0.05em", fontWeight: "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #F8FAFC; /* Enforcing design system background explicitly to ensure rendering */
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.filled {
+            font-variation-settings: 'FILL' 1;
+        }
+        
+        /* Subtle transition for tabs */
+        .tab-content {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out;
+        }
+        .tab-content.active {
+            display: block;
+            opacity: 1;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface antialiased font-body-md min-h-screen flex flex-col items-center">
+<!-- Top Navigation (Transactional intent -> Navigation suppressed per instructions, providing a simple back/close header instead to focus on canvas) -->
+<header class="w-full max-w-md bg-surface-container-lowest sticky top-0 z-40 px-margin-mobile h-16 flex items-center justify-between border-b border-outline-variant/30">
+<button aria-label="Go back" class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-variant/50 transition-colors active:scale-95 duration-100" onclick="window.location.href='../course_catalog_mobile/code.html'">
+<span class="material-symbols-outlined text-on-surface">arrow_back</span>
+</button>
+<span class="font-headline-md text-headline-md-mobile font-bold text-on-surface">Registration</span>
+<div class="w-10"></div> <!-- spacer for centering -->
+</header>
+<main class="w-full max-w-md flex-1 flex flex-col pb-stack-lg">
+<!-- Course Detail Hero/Header Section -->
+<section class="bg-surface-container-lowest px-margin-mobile py-stack-md flex flex-col gap-stack-sm shadow-sm">
+<div class="flex items-center gap-2 mb-2">
+<span class="bg-secondary-container text-on-secondary-container font-label-caps text-label-caps px-2 py-1 rounded-DEFAULT">INTENSIVE</span>
+<span class="bg-surface-variant text-on-surface-variant font-label-caps text-label-caps px-2 py-1 rounded-DEFAULT">B2 LEVEL</span>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-1">Advanced Business Mandarin</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+                Master complex negotiations, formal correspondence, and high-level corporate presentations. Designed for professionals working in cross-border contexts.
+            </p>
+<div class="flex flex-col gap-3 mt-4 pt-4 border-t border-outline-variant/30">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant" style="font-variation-settings: 'FILL' 1;">calendar_month</span>
+<div class="flex flex-col">
+<span class="font-body-md text-body-md font-semibold">Oct 15 - Dec 20</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Tuesdays &amp; Thursdays, 18:00 - 20:00 EST</span>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant" style="font-variation-settings: 'FILL' 1;">payments</span>
+<div class="flex flex-col">
+<span class="font-headline-md text-headline-md-mobile text-primary">$499.00</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Full course access + materials</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Authentication / Registration Section -->
+<section class="mt-stack-sm flex-1 bg-surface-container-lowest rounded-t-xl px-margin-mobile py-stack-md flex flex-col shadow-[0px_-4px_12px_rgba(15,23,42,0.05)]">
+<h2 class="font-headline-md text-headline-md-mobile mb-4">Account Setup</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-6">Create an account or log in to complete your enrollment.</p>
+<!-- Tabs -->
+<div class="flex w-full bg-surface-container rounded-lg p-1 mb-6">
+<button class="flex-1 py-2 text-center rounded-DEFAULT font-body-sm text-body-sm font-semibold bg-surface-container-lowest text-on-surface shadow-sm transition-all" id="tab-signup" onclick="switchTab('signup')">
+                    Sign Up
+                </button>
+<button class="flex-1 py-2 text-center rounded-DEFAULT font-body-sm text-body-sm font-medium text-on-surface-variant hover:text-on-surface transition-all" id="tab-login" onclick="switchTab('login')">
+                    Log In
+                </button>
+</div>
+<!-- Sign Up Form -->
+<div class="tab-content active flex flex-col gap-4" id="content-signup">
+<div class="flex flex-col gap-1">
+<label class="font-label-caps text-label-caps text-on-surface-variant">FULL NAME</label>
+<input class="w-full bg-surface border border-outline-variant rounded-DEFAULT px-3 py-3 font-body-md text-body-md text-on-surface focus:border-tertiary-container focus:ring-1 focus:ring-tertiary-container transition-colors outline-none" placeholder="Sarah Jenkins" type="text"/>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-caps text-label-caps text-on-surface-variant">PHONE NUMBER</label>
+<div class="flex gap-2">
+<select class="bg-surface border border-outline-variant rounded-DEFAULT px-2 py-3 font-body-md text-body-md text-on-surface focus:border-tertiary-container focus:ring-1 focus:ring-tertiary-container outline-none">
+<option>+1</option>
+<option>+44</option>
+<option>+86</option>
+</select>
+<input class="flex-1 bg-surface border border-outline-variant rounded-DEFAULT px-3 py-3 font-body-md text-body-md text-on-surface focus:border-tertiary-container focus:ring-1 focus:ring-tertiary-container transition-colors outline-none" placeholder="(555) 123-4567" type="tel"/>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-caps text-label-caps text-on-surface-variant">PASSWORD</label>
+<div class="relative">
+<input class="w-full bg-surface border border-outline-variant rounded-DEFAULT px-3 py-3 font-body-md text-body-md text-on-surface focus:border-tertiary-container focus:ring-1 focus:ring-tertiary-container transition-colors outline-none" placeholder="••••••••" type="password"/>
+<button class="absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-on-surface">
+<span class="material-symbols-outlined text-[20px]">visibility_off</span>
+</button>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-1 text-[12px]">Must be at least 8 characters.</span>
+</div>
+</div>
+<!-- Log In Form (Hidden by default) -->
+<div class="tab-content flex flex-col gap-4" id="content-login">
+<div class="flex flex-col gap-1">
+<label class="font-label-caps text-label-caps text-on-surface-variant">PHONE NUMBER</label>
+<div class="flex gap-2">
+<select class="bg-surface border border-outline-variant rounded-DEFAULT px-2 py-3 font-body-md text-body-md text-on-surface focus:border-tertiary-container focus:ring-1 focus:ring-tertiary-container outline-none">
+<option>+1</option>
+<option>+44</option>
+<option>+86</option>
+</select>
+<input class="flex-1 bg-surface border border-outline-variant rounded-DEFAULT px-3 py-3 font-body-md text-body-md text-on-surface focus:border-tertiary-container focus:ring-1 focus:ring-tertiary-container transition-colors outline-none" placeholder="(555) 123-4567" type="tel"/>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex justify-between items-center">
+<label class="font-label-caps text-label-caps text-on-surface-variant">PASSWORD</label>
+<a class="font-body-sm text-body-sm text-on-tertiary-container font-medium hover:underline text-[12px]" href="#">Forgot?</a>
+</div>
+<div class="relative">
+<input class="w-full bg-surface border border-outline-variant rounded-DEFAULT px-3 py-3 font-body-md text-body-md text-on-surface focus:border-tertiary-container focus:ring-1 focus:ring-tertiary-container transition-colors outline-none" placeholder="••••••••" type="password"/>
+<button class="absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-on-surface">
+<span class="material-symbols-outlined text-[20px]">visibility_off</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Sticky Bottom Action -->
+<div class="mt-8 pt-4 border-t border-outline-variant/30 pb-4">
+<p class="font-body-sm text-[12px] text-center text-on-surface-variant mb-4 px-4">
+                    By completing registration, you agree to our <a class="text-on-tertiary-container underline" href="#">Terms of Service</a> and <a class="text-on-tertiary-container underline" href="#">Privacy Policy</a>.
+                </p>
+<button onclick="showSuccessModal()" class="w-full bg-primary text-on-primary py-4 rounded-lg font-body-md text-body-md font-semibold hover:bg-primary/90 transition-colors active:scale-[0.98] duration-150 flex items-center justify-center gap-2">
+                    Complete Registration
+                    <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</section>
+</main>
+<div id="success-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-on-surface/50 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300">
+    <div class="bg-surface-container-lowest p-6 rounded-xl border border-surface-container shadow-2xl max-w-[320px] w-full text-center space-y-4 mx-4 transform scale-95 transition-transform duration-300" id="success-modal-card">
+        <div class="w-16 h-16 bg-secondary-container rounded-full flex items-center justify-center mx-auto">
+            <span class="material-symbols-outlined text-on-secondary-container text-3xl font-bold" style="font-variation-settings: 'FILL' 0, 'wght' 600;">check</span>
+        </div>
+        <h3 class="font-headline-md text-headline-md-mobile text-on-surface font-bold">Enrollment Successful!</h3>
+        <p class="font-body-sm text-body-sm text-on-surface-variant">Your registration is complete. Welcome to LingoFlow!</p>
+        <button class="w-full bg-primary text-on-primary py-3 rounded-lg font-body-md text-body-md font-semibold hover:bg-primary/90 transition-colors active:scale-95" onclick="closeSuccessModal()">
+            Go to Home
+        </button>
+    </div>
+</div>
+
+<script>
+        function switchTab(tabId) {
+            // Reset both tabs
+            document.getElementById('tab-signup').className = 'flex-1 py-2 text-center rounded-DEFAULT font-body-sm text-body-sm font-medium text-on-surface-variant hover:text-on-surface transition-all';
+            document.getElementById('tab-login').className = 'flex-1 py-2 text-center rounded-DEFAULT font-body-sm text-body-sm font-medium text-on-surface-variant hover:text-on-surface transition-all';
+            
+            document.getElementById('content-signup').classList.remove('active');
+            document.getElementById('content-login').classList.remove('active');
+
+            // Activate selected tab
+            document.getElementById('tab-' + tabId).className = 'flex-1 py-2 text-center rounded-DEFAULT font-body-sm text-body-sm font-semibold bg-surface-container-lowest text-on-surface shadow-sm transition-all';
+            document.getElementById('content-' + tabId).classList.add('active');
+        }
+
+        function showSuccessModal() {
+            const modal = document.getElementById('success-modal');
+            const card = document.getElementById('success-modal-card');
+            modal.classList.remove('hidden');
+            // Force a reflow
+            modal.offsetHeight;
+            modal.classList.remove('opacity-0');
+            card.classList.remove('scale-95');
+        }
+
+        function closeSuccessModal() {
+            const modal = document.getElementById('success-modal');
+            const card = document.getElementById('success-modal-card');
+            modal.classList.add('opacity-0');
+            card.classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                window.location.href = '../lingoflow_home_mobile/code.html';
+            }, 300);
+        }
+    </script>
+</body></html>

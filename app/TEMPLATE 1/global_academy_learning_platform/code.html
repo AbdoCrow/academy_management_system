@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Global Academy - Language Hubs</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&amp;family=Be+Vietnam+Pro:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-high": "#e8e8e8",
+                        "surface-tint": "#2059c0",
+                        "on-tertiary-container": "#fffbff",
+                        "inverse-surface": "#2f3131",
+                        "surface-dim": "#dadada",
+                        "status-attended": "#2D6A4F",
+                        "on-error": "#ffffff",
+                        "on-surface-variant": "#434653",
+                        "secondary-container": "#dcc9fe",
+                        "on-primary-fixed": "#001946",
+                        "inverse-primary": "#b1c5ff",
+                        "tertiary-container": "#ac6200",
+                        "surface-container-lowest": "#ffffff",
+                        "status-noshow": "#D90429",
+                        "on-primary-fixed-variant": "#00419d",
+                        "on-primary-container": "#fefcff",
+                        "on-tertiary": "#ffffff",
+                        "tertiary": "#894d00",
+                        "primary": "#1c56be",
+                        "on-secondary-container": "#615280",
+                        "surface-container": "#eeeeee",
+                        "on-background": "#1a1c1c",
+                        "hub-french-azure": "#0055A4",
+                        "secondary-fixed": "#eaddff",
+                        "on-surface": "#1a1c1c",
+                        "tertiary-fixed-dim": "#ffb875",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed-dim": "#d1bef3",
+                        "error-container": "#ffdad6",
+                        "surface-bright": "#f9f9f9",
+                        "primary-fixed-dim": "#b1c5ff",
+                        "status-upcoming": "#5080E9",
+                        "on-secondary-fixed": "#21133d",
+                        "inverse-on-surface": "#f1f1f1",
+                        "error": "#ba1a1a",
+                        "on-tertiary-fixed": "#2d1600",
+                        "surface-white": "#FFFFFF",
+                        "on-primary": "#ffffff",
+                        "outline": "#737784",
+                        "surface-container-highest": "#e2e2e2",
+                        "on-secondary": "#ffffff",
+                        "secondary": "#665785",
+                        "on-tertiary-fixed-variant": "#6b3b00",
+                        "primary-container": "#3e70d8",
+                        "tertiary-fixed": "#ffdcc0",
+                        "on-secondary-fixed-variant": "#4e3f6c",
+                        "surface-variant": "#e2e2e2",
+                        "background": "#f9f9f9",
+                        "outline-variant": "#c3c6d5",
+                        "primary-fixed": "#dae2ff",
+                        "surface-container-low": "#f3f3f3",
+                        "hub-arabic-gold": "#D4AF37",
+                        "hub-english-crimson": "#C8102E",
+                        "surface": "#f9f9f9"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-margin-sm": "16px",
+                        "section-gap": "48px",
+                        "container-margin-lg": "32px",
+                        "base": "8px",
+                        "card-padding": "20px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "label-caps": ["JetBrains Mono"],
+                        "headline-xl": ["Hanken Grotesk"],
+                        "button-text": ["Hanken Grotesk"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "body-sm": ["Be Vietnam Pro"],
+                        "body-lg": ["Be Vietnam Pro"],
+                        "headline-md": ["Hanken Grotesk"],
+                        "headline-lg-mobile": ["Hanken Grotesk"],
+                        "body-md": ["Be Vietnam Pro"]
+                    },
+                    "fontSize": {
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "headline-xl": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "button-text": ["16px", { "lineHeight": "20px", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .soft-shadow {
+            box-shadow: 0px 4px 20px rgba(18, 3, 46, 0.05);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md text-body-md min-h-screen flex flex-col pb-24 md:pb-0">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center w-full px-container-margin-sm md:px-container-margin-lg h-16 z-50 bg-surface/80 dark:bg-inverse-surface/80 docked full-width top-0 sticky backdrop-blur-xl shadow-sm text-primary dark:text-primary-fixed-dim">
+<div class="flex items-center gap-4">
+<img alt="User profile photo" class="w-8 h-8 rounded-full object-cover" data-alt="A close up portrait of a young professional woman with natural light, representing a student profile avatar in a clean modern interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDN9iqf4OzDBRy5repYTZ3O7I_XWkIjjtAu73ocQJCON1emZ4MMdeB4de8YwdtDCBAk0npFwi7Pn3UEULJZipDK-cEKUxe8KK_UliWRboWq41SVtrEI_nA7BNHKYg9umGarFUCq5V6zRrILZc5q1qhihPKMhAz1QVenS0AB-RRmCyQa6O9-Me9QgEHPV4QT8ALZxZF0oopqgjP_BgAmLom1btE3LU9Ege8wCC2HF2sCGWKlrqWus3tXVm6WgJWcCqRh_FnHYJo_zPY"/>
+<span class="text-headline-md font-headline-md font-bold text-hub-french-azure dark:text-primary-fixed-dim">Global Academy</span>
+</div>
+<!-- Desktop Nav -->
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-primary font-bold hover:bg-surface-container-high dark:hover:bg-on-surface-variant/10 transition-colors px-3 py-2 rounded-lg opacity-80 duration-150" href="../global_academy_learning_platform/code.html">Hubs</a>
+<a class="text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-on-surface-variant/10 transition-colors px-3 py-2 rounded-lg" href="../my_roadmap/code.html">Schedule</a>
+<a class="text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-on-surface-variant/10 transition-colors px-3 py-2 rounded-lg" href="../instructor_dashboard/code.html">Ledger</a>
+<a class="text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-on-surface-variant/10 transition-colors px-3 py-2 rounded-lg" href="#">Profile</a>
+</nav>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">notifications</span>
+</button>
+</header>
+<main class="flex-grow w-full max-w-[1280px] mx-auto px-container-margin-sm md:px-container-margin-lg py-section-gap">
+<!-- Hero Section -->
+<section class="mb-section-gap text-center md:text-left">
+<h1 class="font-headline-xl text-headline-xl text-on-background mb-base">Select Your Language Journey</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">Immerse yourself in a new culture. Choose from our specialized language hubs to begin your structured learning path today.</p>
+</section>
+<!-- Hubs Bento Grid -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-section-gap">
+<!-- Arabic Hub Card -->
+<div class="glass-panel soft-shadow rounded-xl overflow-hidden group cursor-pointer hover:-translate-y-1 transition-transform duration-300 border border-transparent hover:border-hub-arabic-gold/30" onclick="window.location.href='../my_roadmap/code.html'">
+<div class="h-40 bg-gradient-to-br from-hub-arabic-gold/20 to-surface relative overflow-hidden">
+<img alt="Arabic Architecture" class="w-full h-full object-cover opacity-80 mix-blend-overlay group-hover:scale-105 transition-transform duration-500" data-alt="Intricate geometric patterns of traditional Arabic architecture, bathed in warm golden sunlight, conveying a sense of rich cultural heritage and structured design." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBMsZKbQUmwISMrXUNpijPR8HcjGGX0uHIYMYgJV9_MfD6PkhK7FHB6F7s3-SZMMEY5SvhwDCN5aNLGOlloMiajIRL0boo2-5VtHnYnBXEnXXYrKaCIMSoGIuyxWtjyx8n8ltNTcU0qMaF7YUvrMru_mhlXJ5mgbV7fRZnHaionHhJLzQmuCW_FE5dzUIg2x7ZWMLMGcUY7DjvHDEJcjoj2mVSNnPSmIch0qFN4I-I2fvu2f_-7BEMjBjtO9ApmJEkJLlBehQHq64A"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-white to-transparent"></div>
+<span class="absolute top-4 right-4 bg-hub-arabic-gold text-surface-white font-label-caps text-label-caps px-3 py-1 rounded-full">Arabic</span>
+</div>
+<div class="p-card-padding">
+<div class="flex items-center gap-3 mb-3">
+<div class="w-10 h-10 rounded-full bg-hub-arabic-gold/10 flex items-center justify-center text-hub-arabic-gold">
+<span class="material-symbols-outlined">mosque</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Arabic Hub</h2>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-4">Master Modern Standard Arabic and regional dialects through immersive cultural contexts.</p>
+<div class="flex items-center justify-between mt-auto">
+<span class="text-sm font-medium text-hub-arabic-gold">Explore Hub →</span>
+</div>
+</div>
+</div>
+<!-- English Hub Card -->
+<div class="glass-panel soft-shadow rounded-xl overflow-hidden group cursor-pointer hover:-translate-y-1 transition-transform duration-300 border border-transparent hover:border-hub-english-crimson/30" onclick="window.location.href='../my_roadmap/code.html'">
+<div class="h-40 bg-gradient-to-br from-hub-english-crimson/20 to-surface relative overflow-hidden">
+<img alt="London Streets" class="w-full h-full object-cover opacity-80 mix-blend-overlay group-hover:scale-105 transition-transform duration-500" data-alt="A classic red telephone box on a bustling London street corner with historical architecture, captured in soft daylight representing professional English learning." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAKISHanMEvuKgHSAqmJNbBY6QnBwX0XElppPXdb0bSoeR5AVu1Z6FTtibT70t5jfkFhOt0aTAFTHlJ_S3FhqcxCqMK_0tVuIQh3-pQ0hgsfjopIXbKR_GCmZKqYzkcnpqaIPKQTzB2DeVX-EGwnnD9oaVE-5m3lpOEQiIIrUHgUInRLiEhQMRmbKgItwr74qiuzMLZZqqcOjoLMHOXD1w1_2DwgiVlcFlPES3PRN8wiLvNuJHJReRY8x5zlBa630sr5yBPeME8iJ4"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-white to-transparent"></div>
+<span class="absolute top-4 right-4 bg-hub-english-crimson text-surface-white font-label-caps text-label-caps px-3 py-1 rounded-full">English</span>
+</div>
+<div class="p-card-padding">
+<div class="flex items-center gap-3 mb-3">
+<div class="w-10 h-10 rounded-full bg-hub-english-crimson/10 flex items-center justify-center text-hub-english-crimson">
+<span class="material-symbols-outlined">menu_book</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface">English Hub</h2>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-4">Advance your global career with comprehensive English proficiency and business communication.</p>
+<div class="flex items-center justify-between mt-auto">
+<span class="text-sm font-medium text-hub-english-crimson">Explore Hub →</span>
+</div>
+</div>
+</div>
+<!-- French Hub Card -->
+<div class="glass-panel soft-shadow rounded-xl overflow-hidden group cursor-pointer hover:-translate-y-1 transition-transform duration-300 border border-transparent hover:border-hub-french-azure/30" onclick="window.location.href='../my_roadmap/code.html'">
+<div class="h-40 bg-gradient-to-br from-hub-french-azure/20 to-surface relative overflow-hidden">
+<img alt="Parisian View" class="w-full h-full object-cover opacity-80 mix-blend-overlay group-hover:scale-105 transition-transform duration-500" data-alt="A view of the Eiffel Tower framed by elegant Parisian balconies under a clear blue sky, evoking a sense of refined French culture and advanced learning." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDyzu7_JPJmUzam94ZOhEThq71ZAEooi48WsiB-8Uj7_wHZLyHixx6VXLxenhGR4O4FrNHbzp1pXCIh-NSNkFzXHwCw2URIHSQyKh_yBtO-eJ8161F9ZMjtIpqxXDzEWw93ywXHVa4lnncXKBaSlgX05yqREBlCkws2XaYpy9tUUvi4cV42dOM4dikhWXqoz3L4H7Lh3lRLj3lWzNC-9KFKCTzgT9-Ht0TndI_fSm71sPcU4HCnCt4K5U_LickXNQZaoT_0YoK2Oqg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-white to-transparent"></div>
+<span class="absolute top-4 right-4 bg-hub-french-azure text-surface-white font-label-caps text-label-caps px-3 py-1 rounded-full">French</span>
+</div>
+<div class="p-card-padding">
+<div class="flex items-center gap-3 mb-3">
+<div class="w-10 h-10 rounded-full bg-hub-french-azure/10 flex items-center justify-center text-hub-french-azure">
+<span class="material-symbols-outlined">translate</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface">French Hub</h2>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-4">Dive into the nuances of the French language, from conversational fluency to literary analysis.</p>
+<div class="flex items-center justify-between mt-auto">
+<span class="text-sm font-medium text-hub-french-azure">Explore Hub →</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Featured Courses List -->
+<section>
+<div class="flex justify-between items-end mb-6">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-2">Featured Courses</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Upcoming live sessions across all hubs.</p>
+</div>
+<button class="font-button-text text-button-text text-primary hover:text-primary-fixed-variant transition-colors">View Schedule</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Course Item 1 -->
+<div class="glass-panel soft-shadow rounded-xl p-card-padding border border-surface-variant flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start mb-3">
+<span class="bg-hub-arabic-gold/10 text-hub-arabic-gold font-label-caps text-label-caps px-2 py-1 rounded">Arabic</span>
+<span class="bg-status-upcoming text-surface-white font-label-caps text-label-caps px-3 py-1 rounded-full">Upcoming</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">Conversational MSA - Level 2</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-4">Focus on daily interactions and practical vocabulary building in Modern Standard Arabic.</p>
+</div>
+<div class="flex items-center justify-between border-t border-surface-variant pt-4">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">schedule</span>
+<span class="font-body-sm text-body-sm">Today, 14:00 GMT</span>
+</div>
+<button class="bg-primary text-on-primary font-button-text text-button-text px-4 py-2 rounded-lg hover:bg-primary-fixed-variant transition-colors">Book</button>
+</div>
+</div>
+<!-- Course Item 2 -->
+<div class="glass-panel soft-shadow rounded-xl p-card-padding border border-surface-variant flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start mb-3">
+<span class="bg-hub-english-crimson/10 text-hub-english-crimson font-label-caps text-label-caps px-2 py-1 rounded">English</span>
+<span class="bg-status-upcoming text-surface-white font-label-caps text-label-caps px-3 py-1 rounded-full">Upcoming</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">Business Idioms &amp; Phrasal Verbs</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-4">Enhance professional communication with essential corporate terminology.</p>
+</div>
+<div class="flex items-center justify-between border-t border-surface-variant pt-4">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">schedule</span>
+<span class="font-body-sm text-body-sm">Tomorrow, 09:00 GMT</span>
+</div>
+<button class="bg-primary text-on-primary font-button-text text-button-text px-4 py-2 rounded-lg hover:bg-primary-fixed-variant transition-colors">Book</button>
+</div>
+</div>
+<!-- Course Item 3 -->
+<div class="glass-panel soft-shadow rounded-xl p-card-padding border border-surface-variant flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start mb-3">
+<span class="bg-hub-french-azure/10 text-hub-french-azure font-label-caps text-label-caps px-2 py-1 rounded">French</span>
+<span class="bg-status-upcoming text-surface-white font-label-caps text-label-caps px-3 py-1 rounded-full">Upcoming</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">Phonetics Workshop: Vowels</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-4">Mastering the subtle differences in French nasal vowels and pronunciation mechanics.</p>
+</div>
+<div class="flex items-center justify-between border-t border-surface-variant pt-4">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">schedule</span>
+<span class="font-body-sm text-body-sm">Wed, 16:00 GMT</span>
+</div>
+<button class="bg-primary text-on-primary font-button-text text-button-text px-4 py-2 rounded-lg hover:bg-primary-fixed-variant transition-colors">Book</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center pt-2 pb-safe px-4 bg-surface/80 dark:bg-inverse-surface/80 backdrop-blur-xl shadow-lg rounded-t-xl">
+<a class="flex flex-col items-center justify-center bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary rounded-full px-5 py-1 scale-95 duration-200" href="../global_academy_learning_platform/code.html">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">language</span>
+<span class="font-label-caps text-label-caps mt-1">Hubs</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-5 py-1 hover:text-primary transition-all" href="../my_roadmap/code.html">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">calendar_month</span>
+<span class="font-label-caps text-label-caps mt-1">Schedule</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-5 py-1 hover:text-primary transition-all" href="../instructor_dashboard/code.html">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">account_balance_wallet</span>
+<span class="font-label-caps text-label-caps mt-1">Ledger</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-5 py-1 hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">person</span>
+<span class="font-label-caps text-label-caps mt-1">Profile</span>
+</a>
+</nav>
+<style>
+        /* Safe area padding for mobile bottom nav */
+        .pb-safe {
+            padding-bottom: env(safe-area-inset-bottom, 16px);
+        }
+    </style>
+</body></html>
